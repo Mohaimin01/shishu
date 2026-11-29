@@ -21,7 +21,7 @@ const EXPECTED: Record<string, { letters: number; first: string; last: string }>
   ur: { letters: 39, first: "ا", last: "ے" },
   hi: { letters: 46, first: "अ", last: "ह" },
   zh: { letters: 20, first: "一", last: "好" },
-  ja: { letters: 92, first: "あ", last: "ン" },
+  ja: { letters: 142, first: "あ", last: "ポ" }, // 92 basic + 50 dakuten/handakuten (25 sounds × hira+kata)
 };
 
 describe("bundled language packs", () => {

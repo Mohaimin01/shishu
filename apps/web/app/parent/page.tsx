@@ -22,10 +22,10 @@ import type { LanguagePack, WordItem } from "@shishu/content-schema";
 
 const CO_PLAY = [
   "Say the letter sound together out loud, then clap once. (আওয়াজ মিলিয়ে বল, তারপর একবার হাততালি।)",
-  "Ask 'what color next?' and let them choose from the palette.",
-  "After coloring a letter, write it with a finger in the air too.",
-  "Find the real thing at home — a glass of water, an apple — and say the word twice.",
-  "Count stairs or toes while counting numbers on screen.",
+  "Ask 'what color next?' and let them choose from the palette. (‘এরপর কোন রঙ?’ — বাচ্চাকে পছন্দ করতে দিন।)",
+  "After coloring a letter, write it with a finger in the air too. (অক্ষর রঙ করার পরে হাত নাড়িয়ে বাতাসে আঁকুন।)",
+  "Find the real thing at home — a glass of water, an apple — and say the word twice. (বাড়ির আসল জিনিস খুঁজুন — এক গ্লাস পানি, একটা আপেল — শব্দটা দু'বার বলুন।)",
+  "Count stairs or toes while counting numbers on screen. (স্ক্রিনে সংখ্যা গোনার সময় সিঁড়ি বা আঙুল গুনুন।)",
 ];
 
 function dayMinutes(m: number): string {
@@ -117,6 +117,35 @@ export default function ParentPage() {
   }, [s.activeLangs.join(","), s.childId]);
 
   const rotateTip = () => setTip((t) => (t + 1) % CO_PLAY.length);
+
+  // family word choices: concept tables (any active lane) with 2+ variants of the same language
+  const familyChoices = useMemo(() => {
+    const out: { conceptId: string; emoji: string; choices: { label: string; region?: string }[] }[] = [];
+    for (const code of activeCodes) {
+      const p = packets()[code] ?? dlPacks.find((x) => x.code === code);
+      if (!p) continue;
+      for (const t of p.conceptTables) {
+        if (out.some((o) => o.conceptId === t.conceptId)) continue;
+        const byLang = new Map<string, typeof t.variants>();
+        for (const v of t.variants) {
+          const list = byLang.get(v.lang) ?? [];
+          list.push(v);
+          byLang.set(v.lang, list);
+        }
+        for (const [, list] of byLang) {
+          if (list.length >= 2 && !out.some((o) => o.conceptId === t.conceptId)) {
+            const w = p.words.find((x) => x.conceptId === t.conceptId);
+            out.push({
+              conceptId: t.conceptId,
+              emoji: w?.emoji ?? "💬",
+              choices: list.map((v) => ({ label: v.label, region: v.region })),
+            });
+          }
+        }
+      }
+    }
+    return out;
+  }, [activeCodes.join(","), dlPacks]);
 
   const addLane = (code: string) => {
     if (activeCodes.includes(code)) return;
@@ -286,11 +315,17 @@ const downloadPack = async () => {
               <span className="font-bengali"> অ্যাপটি শুধু বীজ; ঘরের ভাষা হলো মাটি।</span>
             </p>
           )}
+          {activeCodes.includes("bn") && (
+            <p className="text-xs text-muted mt-2">
+              <span aria-hidden>🔊</span> No Bangla sounds? Install a Bangla voice: phone Settings →
+              Text-to-speech → add বাংলা. <span className="font-bengali">উচ্চারণ শুনতে না পেলে ফোনের সেটিংসে Text-to-speech-এ বাংলা ভয়েস যোগ করুন।</span>
+            </p>
+          )}
         </section>
 
         {s.showMinutes && (
           <section className="card" aria-label="learning minutes today">
-            <p className="text-sm text-muted">Learning minutes so far today</p>
+            <p className="text-sm text-muted">Learning minutes so far today <span className="font-bengali">· আজকের শেখার সময়</span></p>
             <p className="text-2xl font-bold">{Math.round(minutes)}</p>
           </section>
         )}
@@ -492,7 +527,7 @@ const downloadPack = async () => {
             )}
             {phrase && (
               <p className="text-base mt-2 flex items-center gap-2">
-                <span className="text-muted text-xs uppercase tracking-wide">In a sentence</span>
+                <span className="text-muted text-xs uppercase tracking-wide">In a sentence <span className="font-bengali normal-case">· বাক্যে</span></span>
                 <span className={`font-semibold ${textClass(phrase.text)}`}>{phrase.text}</span>
                 <button
                   onClick={() => speakOrPlay(phrase.text, activeCodes[0], phrase.audioUrl)}
@@ -692,11 +727,51 @@ const downloadPack = async () => {
           )}
         </section>
 
+        {/* Family words — which word YOUR house says; identity is the default, others stay respected */}
+        {familyChoices.length > 0 && (
+          <section className="card">
+            <h2 className="text-sm text-muted uppercase tracking-wide font-semibold mb-2">
+              Family words <span className="font-bengali font-normal">· বাড়ির শব্দ</span>
+            </h2>
+            <p className="text-xs text-muted mb-3">
+              Some words have more than one home. Pick the one your family says — it leads everywhere;
+              the others stay, named softly, never corrected.
+              <span className="font-bengali"> আপনাদের বাড়ির শব্দটি বেছে নিন — বাকিগুলোও থাকবে, সম্মানের সাথে।</span>
+            </p>
+            <ul className="flex flex-col gap-3">
+              {familyChoices.map(({ conceptId, emoji, choices }) => (
+                <li key={conceptId} className="bg-bg rounded-2xl px-3 py-2">
+                  <span className="text-sm font-semibold"><span aria-hidden>{emoji}</span> {conceptId}</span>
+                  <div className="flex flex-wrap gap-2 mt-2" role="radiogroup" aria-label={`family word for ${conceptId}`}>
+                    {choices.map((v) => (
+                      <button
+                        key={v.label}
+                        role="radio"
+                        aria-checked={s.familyWords[conceptId] === v.label}
+                        onClick={() => s.set({ familyWords: { ...s.familyWords, [conceptId]: v.label } })}
+                        className={`px-3 min-h-[44px] rounded-2xl text-sm transition duration-gentle ${textClass(v.label)} ${
+                          s.familyWords[conceptId] === v.label
+                            ? "bg-primary text-white"
+                            : "bg-surface text-text ring-1 ring-text/10"
+                        }`}
+                      >
+                        {v.label}
+                        {v.region && <span className={`text-xs ml-1 ${s.familyWords[conceptId] === v.label ? "text-white/80" : "text-muted"}`}>{v.region}</span>}
+                      </button>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Community packs — parent-gated downloads, offline after save */}
         <section className="card">
-          <h2 className="text-sm text-muted uppercase tracking-wide font-semibold mb-3">Community language packs</h2>
+          <h2 className="text-sm text-muted uppercase tracking-wide font-semibold mb-3">Community language packs <span className="font-bengali font-normal">· কমিউনিটি প্যাক</span></h2>
           <p className="text-xs text-muted mb-2">
             Paste a pack URL (https://…pack.json). It&apos;s checked, saved on this device, and works offline after. No accounts, nothing uploaded.
+            <span className="font-bengali"> লিংক দিন — প্যাকটি ফোনেই থাকবে, অফলাইনেও চলবে।</span>
           </p>
           <div className="flex gap-2">
             <input
@@ -734,18 +809,19 @@ const downloadPack = async () => {
           <h2 className="text-sm text-muted uppercase tracking-wide font-semibold mb-2">Play together <span className="font-bengali font-normal">· একসাথে</span></h2>
           <p className="text-base">{CO_PLAY[tip]}</p>
           <button onClick={rotateTip} className="mt-3 text-sm text-primary underline underline-offset-4">
-            another idea
+            another idea <span className="font-bengali">· আরেকটা পরামর্শ</span>
           </button>
         </section>
 
         <section className="text-xs text-muted leading-relaxed">
-          <p className="mb-1 font-semibold text-text">Why no ads?</p>
+          <p className="mb-1 font-semibold text-text">Why no ads? <span className="font-bengali font-normal">· বিজ্ঞাপন কেন নেই?</span></p>
           <p>
             Shishu is free, open source, and funded by donations. No AdSense, no auto ads. Sponsor messages
             (only if someone contacts us directly) show after a level ends — never on top of play.
+            <span className="font-bengali"> অ্যাপটি সম্পূর্ণ বিনামূল্যে — কোনো বিজ্ঞাপন নেই, কখনোই নয়।</span>
           </p>
-          <p className="mt-2">Progress stays on this device unless you choose to sync. No accounts required.</p>
-          <p className="mt-2">Want to add your language? Read <span className="font-mono">docs/PACKS.md</span> in the repo — one JSON file per language.</p>
+          <p className="mt-2">Progress stays on this device unless you choose to sync. No accounts required. <span className="font-bengali">অগ্রগতি এই ফোনেই থাকে — অ্যাকাউন্ট লাগে না।</span></p>
+          <p className="mt-2">Want to add your language? Read <span className="font-mono">docs/PACKS.md</span> in the repo — one JSON file per language. <span className="font-bengali">নিজের ভাষা যোগ করতে চান? একটি JSON ফাইলই যথেষ্ট।</span></p>
         </section>
       </div>
     </main>

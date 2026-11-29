@@ -15,6 +15,44 @@ budget ~3 weeks for that lane, or start the closed test early.
 - [ ] Short description ≤80 chars: *"Gentle multilingual first-words play — offline, no ads, made for ages 2–6."*
 - [ ] Full description (lead with: your language belongs to your family; community packs; board-guided design)
 
+## 1a. Listing copy (final — paste into Play Console)
+
+**Title (≤30 chars):** `Shishu — Bengali Kids Learning`
+
+**Short description (≤80 chars):**
+```
+Gentle multilingual first words — 14 languages, offline, no ads, ages 2–6.
+```
+
+**Full description:**
+```
+Your family's languages belong to your family.
+
+Shishu is a calm first-words app for little ones (ages 2–6) and their grown-ups:
+color, trace and hear letters, build first sentences, and learn one meaning across
+several languages at once — বাংলা, English, हिन्दी, اردو, العربية, Español, and more
+(14 bundled languages; any language can be added by the community).
+
+WORD ROWS — FOR OLDER KIDS & GROWN-UPS
+One meaning, many languages, side by side: 300 ranked meanings with pronunciations,
+a spaced-repetition review queue, graded mini-stories in five levels, printable
+sheets, an Anki export and a multilingual passport. Learn gently, grow together.
+
+MADE FOR BANGLADESHI FAMILIES
+- মা's own voice: record family words once — her voice plays before any machine voice
+- Family words: পানি or জল or বারি — pick what YOUR house says; every variant respected
+- Grown-ups panel fully bilingual (English · বাংলা)
+
+NO ADS. NO ACCOUNTS. NO SERVER.
+Everything stays on your device and works offline. Back up progress with one file.
+Designed with a review board of educators, child psychologists and parents.
+
+Free and open source (MIT). Donation-funded, forever.
+```
+
+**Bengali side-load guide** for non-Play families: `docs/INSTALL-BN.md` (link it from the
+README and any share sheet).
+
 ## 2. Policies (must be answered exactly)
 
 - [ ] **Data safety form:** "No data collected, no data shared" — true today (all data IndexedDB/localStorage on device; no accounts, no analytics, no ads SDK)

@@ -10,6 +10,8 @@ type SettingsState = {
   lang: string; // legacy single-language (kept for pkg migration)
   activeLangs: string[]; // language lanes, home language FIRST
   laneNames: Record<string, string>; // editable, e.g. { bn: "মা's ভাষা" }
+  /** the word YOUR family says, per concept — identity is the default, variants shown respectfully (board P1) */
+  familyWords: Record<string, string>; // conceptId → chosen variant label
   stage: Stage;
   age: number;
   sound: boolean;
@@ -33,6 +35,7 @@ export const useSettings = create<SettingsState>()(
       lang: "en",
       activeLangs: DEFAULT_ACTIVE,
       laneNames: {},
+      familyWords: {},
       stage: "toddler",
       age: 3,
       sound: true,
@@ -44,8 +47,8 @@ export const useSettings = create<SettingsState>()(
     }),
     {
       name: "shishu-settings",
-      version: 2,
-      // v2: single `lang` became ordered `activeLangs`; nothing else moved.
+      version: 3,
+      // v2: single `lang` became ordered `activeLangs`; v3 added `familyWords`. Nothing else moved.
       migrate: (state: unknown, version: number) => {
         const s = (state ?? {}) as Partial<SettingsState> & { lang?: string };
         if (version < 2 && (!Array.isArray(s.activeLangs) || s.activeLangs.length === 0)) {
@@ -54,6 +57,7 @@ export const useSettings = create<SettingsState>()(
           s.activeLangs = merged;
         }
         if (!Array.isArray(s.activeLangs) || s.activeLangs.length === 0) s.activeLangs = DEFAULT_ACTIVE;
+        if (!s.familyWords || typeof s.familyWords !== "object") s.familyWords = {};
         return s as unknown as SettingsState;
       },
       onRehydrateStorage: () => (state) => {

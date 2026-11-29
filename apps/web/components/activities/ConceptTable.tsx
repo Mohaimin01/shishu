@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { chime } from "@/lib/audio";
 import { playWordAudio } from "@/lib/wordaudio";
 import { recordExposure } from "@/lib/progress";
@@ -21,10 +21,19 @@ export default function ConceptTable({ lang, itemId, onDone }: {
   const p = getPack(lang);
   const sound = useSettings((s) => s.sound);
   const childId = useSettings((s) => s.childId);
+  const familyWords = useSettings((s) => s.familyWords);
 
   const table = p.conceptTables.find((t) => t.conceptId === itemId);
   const word = p.words.find((w) => w.conceptId === itemId);
-  const variants = (table?.variants ?? []).slice(0, 6);
+  // the family's own word leads (identity = default); the other variants follow respectfully
+  const variants = useMemo(() => {
+    const list = (table?.variants ?? []).slice(0, 6);
+    const chosen = familyWords[itemId];
+    if (!chosen) return list;
+    const mine = list.find((v) => v.label === chosen);
+    if (!mine) return list;
+    return [mine, ...list.filter((v) => v !== mine)];
+  }, [table, familyWords, itemId]);
 
   const [idx, setIdx] = useState(0);
   const [round, setRound] = useState(0);

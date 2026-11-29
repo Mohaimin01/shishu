@@ -86,8 +86,12 @@ supports the ambition; the review documents what realistic expectations look lik
 ## Content growth
 
 - More bundled languages: every one is one JSON pack + one lexicon TSV (see [CONTRIBUTING.md](../CONTRIBUTING.md)).
-- Dakuten kana, Tamil/Hangul alphabets, and more scripts in the tracing/colouring set.
+- ~~Dakuten kana~~ — **shipped v0.5.0**: the Japanese pack carries all 25 dakuten/handakuten sounds
+  in both hiragana and katakana (142 letters, was 92).
+- Tamil/Hangul alphabets, and more scripts in the tracing/colouring set — waiting on native
+  contributors (a new script needs a native hand, per the board's “never invent a word” rule).
 - Recorded native audio per letter and word (`audioUrl` fields are ready and waiting for files).
+- Illustrations: the `image` field is live in the schema — PRs drop in without code changes.
 
 ## Engineering backlog (P0)
 
@@ -101,3 +105,14 @@ supports the ambition; the review documents what realistic expectations look lik
 - ~~Multilingual passport~~ — **shipped v0.4.0**: a printable passport — one stamp per chosen language
   (meanings heard, mastered after three good reviews, stories to read), the garden line, and the
   widest single meaning carried across languages.
+- ~~First-run family-word picker~~ — **shipped v0.5.0**: Grown-ups → “Family words · বাড়ির শব্দ” picks
+  which variant YOUR house says (পানি/জল/বারি); the chosen word leads every activity and the
+  others stay, named softly, never corrected (settings v3).
+- ~~Bengali UI strings complete in Parent dashboard~~ — **shipped v0.5.0**: every grown-ups label
+  is now bilingual English · বাংলা, including the co-play tips and the no-ads note, plus the
+  cheap-Android TTS hint the board logged as a risk.
+- ~~Play listing copy + Bengali side-load guide~~ — **shipped v0.5.0**: final listing copy in
+  [PLAY-STORE.md](PLAY-STORE.md) §1a and the fully-Bengali side-load guide
+  [INSTALL-BN.md](INSTALL-BN.md) (PWA-first, APK path, Play-Protect steps, TTS fix).
+- Remaining (needs the owner's hands, not code): $25 Play Console fee + 20-tester closed test,
+  screenshots and the demo video, a signed AAB keystore.

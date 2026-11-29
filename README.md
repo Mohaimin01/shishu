@@ -86,8 +86,8 @@ snapshot never includes family voice recordings, and our server still tracks not
 
 ## Guides
 
-- Install on a phone: [docs/INSTALL.md](./docs/INSTALL.md) — PWA or side-load APK
-- Google Play launch checklist: [docs/PLAY-STORE.md](./docs/PLAY-STORE.md)
+- Install on a phone: [docs/INSTALL.md](./docs/INSTALL.md) — PWA or side-load APK · বাংলা গাইড: [docs/INSTALL-BN.md](./docs/INSTALL-BN.md)
+- Google Play launch checklist + listing copy: [docs/PLAY-STORE.md](./docs/PLAY-STORE.md)
 
 ## Monetization
 
