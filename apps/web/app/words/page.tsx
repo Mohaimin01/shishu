@@ -8,10 +8,11 @@ import {
 import { loadCatalogue, loadLanguage, type LangMeta } from "@/lib/lexicon";
 import { useWords } from "@/lib/wordsStore";
 import { useGamify, levelOf } from "@/lib/gamify";
-import { useReview, summarize } from "@/lib/review";
+import { useReview, summarize, perLang } from "@/lib/review";
 import { useBadges, computeBadgeStats } from "@/lib/badgesStore";
 import { loadReadings } from "@/lib/readings";
 import type { Reading } from "@shishu/core";
+import { planDose, dayIndexNow } from "@shishu/core";
 import SetupPanel from "@/components/words/SetupPanel";
 import WordTable from "@/components/words/WordTable";
 import StudyMode from "@/components/words/StudyMode";
@@ -21,9 +22,12 @@ import WordsStats from "@/components/words/WordsStats";
 import ReviewQueue from "@/components/words/ReviewQueue";
 import StoryRows from "@/components/words/StoryRows";
 import ThemeMap from "@/components/words/ThemeMap";
+import WorldWalk from "@/components/words/WorldWalk";
+import Passport from "@/components/words/Passport";
+import DoseLine from "@/components/words/DoseLine";
 import BadgeLine from "@/components/words/BadgeLine";
 
-type Mode = "table" | "study" | "review" | "read" | "map" | "print";
+type Mode = "table" | "study" | "review" | "read" | "map" | "walk" | "passport" | "print";
 
 function download(name: string, body: string, type: string) {
   const url = URL.createObjectURL(new Blob([`\uFEFF${body}`], { type }));
@@ -115,6 +119,21 @@ export default function WordsPage() {
 
   const names = Object.fromEntries(metas.map((m) => [m.code, m.nativeName]));
 
+  // dose engine v2: today's family-aware plan — a pure core function, stable for the day
+  const [dayIndex] = useState(() => dayIndexNow());
+  const dose = useMemo(
+    () => planDose(concepts, known, columns, w.rowsPerDay, dayIndex),
+    [concepts, known, columns, w.rowsPerDay, dayIndex],
+  );
+
+  // passport stamps: per-language review progress and stories available
+  const langProgress = useMemo(() => perLang(reviewCards, columns), [reviewCards, columns]);
+  const storiesByLang = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const r of readings) counts[r.lang] = (counts[r.lang] ?? 0) + 1;
+    return counts;
+  }, [readings]);
+
   // badges: evaluate on every meaningful change; the store only keeps the new visitors
   const syncBadges = useCallback(() => {
     const st = useWords.getState();
@@ -166,6 +185,8 @@ export default function WordsPage() {
     { id: "review", label: "Review" },
     { id: "read", label: "Read" },
     { id: "map", label: "Map" },
+    { id: "walk", label: "Walk" },
+    { id: "passport", label: "Passport" },
     { id: "print", label: "Print" },
   ];
 
@@ -269,12 +290,15 @@ export default function WordsPage() {
         )}
 
         {ready && mode === "study" && (
-          <StudyMode
-            rows={allRows} metas={byCode} readable={w.readable} showRoman={w.showRoman}
-            known={known} rowsPerDay={w.rowsPerDay}
-            onPerDay={(n) => w.set({ rowsPerDay: n })}
-            onKnown={learnRow}
-          />
+          <div className="grid gap-4">
+            <DoseLine dose={dose} nativeName={names[w.native] ?? w.native} names={names} />
+            <StudyMode
+              rows={allRows} metas={byCode} readable={w.readable} showRoman={w.showRoman}
+              known={known} rowsPerDay={w.rowsPerDay}
+              onPerDay={(n) => w.set({ rowsPerDay: n })}
+              onKnown={learnRow}
+            />
+          </div>
         )}
 
         {ready && mode === "review" && (
@@ -295,6 +319,20 @@ export default function WordsPage() {
         {ready && mode === "map" && (
           <ThemeMap
             concepts={concepts} known={known} native={w.native} langs={langs} showRoman={w.showRoman}
+          />
+        )}
+
+        {ready && mode === "walk" && (
+          <WorldWalk
+            concepts={concepts} known={known} columns={columns} langs={langs} showRoman={w.showRoman}
+          />
+        )}
+
+        {ready && mode === "passport" && (
+          <Passport
+            columns={columns} langs={langs} concepts={concepts} known={known}
+            perLang={langProgress} storiesByLang={storiesByLang}
+            seeds={g.xp} streak={g.streak} totalRows={allRows.length}
           />
         )}
 

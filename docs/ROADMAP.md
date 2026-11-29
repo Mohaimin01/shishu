@@ -91,5 +91,13 @@ supports the ambition; the review documents what realistic expectations look lik
 
 ## Engineering backlog (P0)
 
-- Dose engine v2 (family-clustering aware), World Walk scene, multilingual passport — from the
-  board review, in priority order.
+- ~~Dose engine v2 (family-clustering aware)~~ — **shipped v0.4.0**: `@shishu/core` dose module clusters
+  the learner's languages by family, picks the next unlearned meanings by rank, and rotates the
+  family that holds the day's audio emphasis; the Study tab shows the plan with the honest note
+  (the app seeds vocabulary, the environment grows it).
+- ~~World Walk scene~~ — **shipped v0.4.0**: the nine garden themes become stops on a village walk;
+  every learned word waits at its stop and, when tapped, says hello in each chosen language, native
+  language first. Unlearned meanings are a quiet "friends to meet" count — an invitation, never a to-do list.
+- ~~Multilingual passport~~ — **shipped v0.4.0**: a printable passport — one stamp per chosen language
+  (meanings heard, mastered after three good reviews, stories to read), the garden line, and the
+  widest single meaning carried across languages.
