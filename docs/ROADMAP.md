@@ -116,3 +116,13 @@ supports the ambition; the review documents what realistic expectations look lik
   [INSTALL-BN.md](INSTALL-BN.md) (PWA-first, APK path, Play-Protect steps, TTS fix).
 - Remaining (needs the owner's hands, not code): $25 Play Console fee + 20-tester closed test,
   screenshots and the demo video, a signed AAB keystore.
+
+## Layer 3 — listening & production practice
+
+- **Listening drills — shipped v0.6.0**: the Listen tab in Word Rows speaks a target-language
+  word (device TTS today, `audioUrl` recordings when they exist) and the learner picks the
+  meaning in their own language. Two-strike rule, first-try hits feed the SM-2 queue and earn a
+  seed. First slice of Layer 3 — sentence mining (cloze from the graded stories) is next.
+- **Grown-up front door — shipped v0.6.0**: first run asks who is learning — a grown-up lands
+  straight in Word Rows (study · listen · review · read), the little-ones home stays untouched
+  one link away. The app no longer presents itself as only a child's playroom.

@@ -25,9 +25,10 @@ import ThemeMap from "@/components/words/ThemeMap";
 import WorldWalk from "@/components/words/WorldWalk";
 import Passport from "@/components/words/Passport";
 import DoseLine from "@/components/words/DoseLine";
+import ListenDrill from "@/components/words/ListenDrill";
 import BadgeLine from "@/components/words/BadgeLine";
 
-type Mode = "table" | "study" | "review" | "read" | "map" | "walk" | "passport" | "print";
+type Mode = "table" | "study" | "listen" | "review" | "read" | "map" | "walk" | "passport" | "print";
 
 function download(name: string, body: string, type: string) {
   const url = URL.createObjectURL(new Blob([`\uFEFF${body}`], { type }));
@@ -182,6 +183,7 @@ export default function WordsPage() {
   const tabs: { id: Mode; label: string }[] = [
     { id: "table", label: "Table" },
     { id: "study", label: "Study" },
+    { id: "listen", label: "Listen" },
     { id: "review", label: "Review" },
     { id: "read", label: "Read" },
     { id: "map", label: "Map" },
@@ -299,6 +301,10 @@ export default function WordsPage() {
               onKnown={learnRow}
             />
           </div>
+        )}
+
+        {ready && mode === "listen" && (
+          <ListenDrill rows={allRows} native={w.native} targets={w.targets} names={names} />
         )}
 
         {ready && mode === "review" && (

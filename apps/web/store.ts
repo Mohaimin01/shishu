@@ -18,6 +18,8 @@ type SettingsState = {
   capMin: number; // gentle session cap (0 = none)
   showMinutes: boolean; // visible "learning minutes" (hideable)
   childId: string;
+  /** who opened the app first: "child" keeps the little-ones home, "grownup" opens the language path */
+  learner?: "child" | "grownup";
   lastActivity: LastActivity; // powering one-tap Continue on home
   set: (patch: Partial<Omit<SettingsState, "set">>) => void;
 };
@@ -42,6 +44,7 @@ export const useSettings = create<SettingsState>()(
       capMin: 15,
       showMinutes: true,
       childId: "",
+      learner: undefined,
       lastActivity: null,
       set: (patch) => set(patch),
     }),
