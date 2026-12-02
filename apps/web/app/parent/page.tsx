@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import GardenParent from "@/components/garden/GardenParent";
 import { useSettings, weeklyTargetFor } from "@/store";
 import { useGamify, levelOf } from "@/lib/gamify";
 import { applyBackup, buildBackup, downloadBackup, parseBackup } from "@/lib/backup";
@@ -331,6 +332,8 @@ const downloadPack = async () => {
         )}
 
         {/* Garden — the child's gentle celebration stats, visible to grown-ups */}
+        <GardenParent />
+
         <section className="card" aria-label="garden progress">
           <h2 className="text-sm text-muted uppercase tracking-wide font-semibold mb-3">
             Garden <span className="font-bengali font-normal">· বাগান</span>

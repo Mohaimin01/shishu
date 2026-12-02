@@ -1,0 +1,814 @@
+[
+ {
+  "id": "sci-sun-star",
+  "emoji": "☀️",
+  "level": 1,
+  "q": {
+   "bn": "সূর্য কী?",
+   "en": "What is the Sun?"
+  },
+  "a": {
+   "bn": "একটি তারা",
+   "en": "A star"
+  },
+  "d": {
+   "bn": [
+    "একটি গ্রহ",
+    "একটি চাঁদ",
+    "একটি মেঘ"
+   ],
+   "en": [
+    "A planet",
+    "A moon",
+    "A cloud"
+   ]
+  },
+  "why": {
+   "bn": "সূর্য একটি বিশাল তারা। সে নিজে আলো দেয়।",
+   "en": "The Sun is a huge star. It makes its own light."
+  }
+ },
+ {
+  "id": "sci-plant-needs",
+  "emoji": "🌱",
+  "level": 1,
+  "q": {
+   "bn": "গাছের বেড়ে ওঠার জন্য কোনটি দরকার?",
+   "en": "What does a plant need to grow?"
+  },
+  "a": {
+   "bn": "সূর্যের আলো",
+   "en": "Sunlight"
+  },
+  "d": {
+   "bn": [
+    "অন্ধকার",
+    "ধোঁয়া",
+    "প্লাস্টিক"
+   ],
+   "en": [
+    "Darkness",
+    "Smoke",
+    "Plastic"
+   ]
+  },
+  "why": {
+   "bn": "গাছ আলো আর পানি দিয়ে নিজের খাবার বানায়।",
+   "en": "Plants use light and water to make their own food."
+  }
+ },
+ {
+  "id": "sci-ice-melts",
+  "emoji": "🧊",
+  "level": 1,
+  "q": {
+   "bn": "বরফ গলে গেলে কী হয়?",
+   "en": "What does ice turn into when it melts?"
+  },
+  "a": {
+   "bn": "পানি",
+   "en": "Water"
+  },
+  "d": {
+   "bn": [
+    "ধোঁয়া",
+    "মাটি",
+    "বাতাস"
+   ],
+   "en": [
+    "Smoke",
+    "Soil",
+    "Air"
+   ]
+  },
+  "why": {
+   "bn": "গরমে বরফ গলে পানি হয়ে যায়।",
+   "en": "When ice gets warm it melts into water."
+  }
+ },
+ {
+  "id": "sci-boiling",
+  "emoji": "♨️",
+  "level": 2,
+  "q": {
+   "bn": "পানি খুব গরম হলে কী হয়?",
+   "en": "What happens when water gets very hot?"
+  },
+  "a": {
+   "bn": "বাষ্প হয়ে উড়ে যায়",
+   "en": "It turns into steam"
+  },
+  "d": {
+   "bn": [
+    "বরফ হয়ে যায়",
+    "মাটি হয়ে যায়",
+    "তেল হয়ে যায়"
+   ],
+   "en": [
+    "It turns into ice",
+    "It turns into soil",
+    "It turns into oil"
+   ]
+  },
+  "why": {
+   "bn": "খুব গরমে পানি বাষ্প হয়ে বাতাসে মিশে যায়।",
+   "en": "Very hot water becomes steam and rises into the air."
+  }
+ },
+ {
+  "id": "sci-day-night",
+  "emoji": "🌍",
+  "level": 2,
+  "q": {
+   "bn": "দিন আর রাত কেন হয়?",
+   "en": "Why do we have day and night?"
+  },
+  "a": {
+   "bn": "পৃথিবী নিজের চারদিকে ঘোরে",
+   "en": "The Earth spins around"
+  },
+  "d": {
+   "bn": [
+    "সূর্য ঘুমিয়ে পড়ে",
+    "মেঘ সূর্যকে ঢেকে দেয়",
+    "চাঁদ সূর্যকে নিভিয়ে দেয়"
+   ],
+   "en": [
+    "The Sun goes to sleep",
+    "Clouds cover the Sun",
+    "The Moon switches off the Sun"
+   ]
+  },
+  "why": {
+   "bn": "পৃথিবী ঘোরে। যে দিকে সূর্যের আলো পড়ে সেখানে দিন, অন্য দিকে রাত।",
+   "en": "The Earth spins. The side facing the Sun has day, the other side has night."
+  }
+ },
+ {
+  "id": "sci-moon-light",
+  "emoji": "🌙",
+  "level": 2,
+  "q": {
+   "bn": "চাঁদের কি নিজের আলো আছে?",
+   "en": "Does the Moon make its own light?"
+  },
+  "a": {
+   "bn": "না, সে সূর্যের আলো ফিরিয়ে দেয়",
+   "en": "No, it reflects sunlight"
+  },
+  "d": {
+   "bn": [
+    "হ্যাঁ, সে নিজে জ্বলে",
+    "হ্যাঁ, তার ভেতরে বাতি আছে",
+    "চাঁদে আগুন জ্বলছে"
+   ],
+   "en": [
+    "Yes, it burns by itself",
+    "Yes, it has a lamp inside",
+    "Yes, there is a fire on it"
+   ]
+  },
+  "why": {
+   "bn": "চাঁদ সূর্যের আলো ফিরিয়ে দেয়, তাই আমরা তাকে উজ্জ্বল দেখি।",
+   "en": "The Moon bounces sunlight back, so it looks bright to us."
+  }
+ },
+ {
+  "id": "sci-eight-planets",
+  "emoji": "🪐",
+  "level": 1,
+  "q": {
+   "bn": "সৌরজগতে কয়টি গ্রহ আছে?",
+   "en": "How many planets are in our solar system?"
+  },
+  "a": {
+   "bn": "৮টি",
+   "en": "8"
+  },
+  "d": {
+   "bn": [
+    "৫টি",
+    "১০টি",
+    "১২টি"
+   ],
+   "en": [
+    "5",
+    "10",
+    "12"
+   ]
+  },
+  "why": {
+   "bn": "সূর্যের চারদিকে ৮টি গ্রহ ঘোরে।",
+   "en": "Eight planets travel around the Sun."
+  }
+ },
+ {
+  "id": "sci-biggest-planet",
+  "emoji": "🪐",
+  "level": 2,
+  "q": {
+   "bn": "সবচেয়ে বড় গ্রহ কোনটি?",
+   "en": "Which planet is the biggest?"
+  },
+  "a": {
+   "bn": "বৃহস্পতি",
+   "en": "Jupiter"
+  },
+  "d": {
+   "bn": [
+    "পৃথিবী",
+    "মঙ্গল",
+    "বুধ"
+   ],
+   "en": [
+    "Earth",
+    "Mars",
+    "Mercury"
+   ]
+  },
+  "why": {
+   "bn": "বৃহস্পতি এত বড় যে তার ভেতরে অনেকগুলো পৃথিবী ঢুকে যায়।",
+   "en": "Jupiter is so big that many Earths could fit inside."
+  }
+ },
+ {
+  "id": "sci-red-planet",
+  "emoji": "🔴",
+  "level": 1,
+  "q": {
+   "bn": "কোন গ্রহকে লাল গ্রহ বলে?",
+   "en": "Which planet is called the Red Planet?"
+  },
+  "a": {
+   "bn": "মঙ্গল",
+   "en": "Mars"
+  },
+  "d": {
+   "bn": [
+    "শুক্র",
+    "শনি",
+    "বুধ"
+   ],
+   "en": [
+    "Venus",
+    "Saturn",
+    "Mercury"
+   ]
+  },
+  "why": {
+   "bn": "মঙ্গলের মাটিতে মরচের মতো লাল ধুলো আছে।",
+   "en": "Mars has rusty red dust on its ground."
+  }
+ },
+ {
+  "id": "sci-saturn-rings",
+  "emoji": "🪐",
+  "level": 1,
+  "q": {
+   "bn": "কোন গ্রহের বলয় সবচেয়ে বিখ্যাত?",
+   "en": "Which planet is famous for its rings?"
+  },
+  "a": {
+   "bn": "শনি",
+   "en": "Saturn"
+  },
+  "d": {
+   "bn": [
+    "মঙ্গল",
+    "বুধ",
+    "পৃথিবী"
+   ],
+   "en": [
+    "Mars",
+    "Mercury",
+    "Earth"
+   ]
+  },
+  "why": {
+   "bn": "শনির বলয় বরফ আর পাথরের কণা দিয়ে তৈরি।",
+   "en": "Saturn's rings are made of ice and rock pieces."
+  }
+ },
+ {
+  "id": "sci-mammal",
+  "emoji": "🐄",
+  "level": 1,
+  "q": {
+   "bn": "কোন প্রাণী বাচ্চাকে দুধ খাওয়ায়?",
+   "en": "Which animal feeds its babies milk?"
+  },
+  "a": {
+   "bn": "গরু",
+   "en": "Cow"
+  },
+  "d": {
+   "bn": [
+    "মাছ",
+    "কাক",
+    "সাপ"
+   ],
+   "en": [
+    "Fish",
+    "Crow",
+    "Snake"
+   ]
+  },
+  "why": {
+   "bn": "যারা বাচ্চাকে দুধ খাওয়ায় তাদের স্তন্যপায়ী প্রাণী বলে।",
+   "en": "Animals that feed milk to their babies are called mammals."
+  }
+ },
+ {
+  "id": "sci-feathers",
+  "emoji": "🐦",
+  "level": 1,
+  "q": {
+   "bn": "কোন প্রাণীর শরীরে পালক আছে?",
+   "en": "Which animal has feathers?"
+  },
+  "a": {
+   "bn": "পাখি",
+   "en": "Bird"
+  },
+  "d": {
+   "bn": [
+    "মাছ",
+    "হাতি",
+    "ব্যাঙ"
+   ],
+   "en": [
+    "Fish",
+    "Elephant",
+    "Frog"
+   ]
+  },
+  "why": {
+   "bn": "সব পাখির শরীরে পালক থাকে।",
+   "en": "All birds have feathers."
+  }
+ },
+ {
+  "id": "sci-fish-breath",
+  "emoji": "🐟",
+  "level": 2,
+  "q": {
+   "bn": "মাছ পানির নিচে কীভাবে শ্বাস নেয়?",
+   "en": "How does a fish breathe under water?"
+  },
+  "a": {
+   "bn": "ফুলকা দিয়ে",
+   "en": "With gills"
+  },
+  "d": {
+   "bn": [
+    "নাক দিয়ে",
+    "কান দিয়ে",
+    "লেজ দিয়ে"
+   ],
+   "en": [
+    "With a nose",
+    "With ears",
+    "With its tail"
+   ]
+  },
+  "why": {
+   "bn": "ফুলকা পানি থেকে বাতাস আলাদা করে নেয়।",
+   "en": "Gills take the air out of the water."
+  }
+ },
+ {
+  "id": "sci-caterpillar",
+  "emoji": "🦋",
+  "level": 2,
+  "q": {
+   "bn": "প্রজাপতি হওয়ার আগে সে কী ছিল?",
+   "en": "What was a butterfly before it became a butterfly?"
+  },
+  "a": {
+   "bn": "শুঁয়োপোকা",
+   "en": "A caterpillar"
+  },
+  "d": {
+   "bn": [
+    "মাছ",
+    "কেঁচো",
+    "পিঁপড়া"
+   ],
+   "en": [
+    "A fish",
+    "A worm",
+    "An ant"
+   ]
+  },
+  "why": {
+   "bn": "শুঁয়োপোকা গুটির ভেতরে বদলে গিয়ে প্রজাপতি হয়।",
+   "en": "A caterpillar changes inside a cocoon and comes out as a butterfly."
+  }
+ },
+ {
+  "id": "sci-smell",
+  "emoji": "👃",
+  "level": 1,
+  "q": {
+   "bn": "আমরা কী দিয়ে গন্ধ পাই?",
+   "en": "What do we smell with?"
+  },
+  "a": {
+   "bn": "নাক",
+   "en": "Nose"
+  },
+  "d": {
+   "bn": [
+    "কান",
+    "চোখ",
+    "হাত"
+   ],
+   "en": [
+    "Ears",
+    "Eyes",
+    "Hands"
+   ]
+  },
+  "why": {
+   "bn": "নাক বাতাসের গন্ধ চিনতে পারে।",
+   "en": "Our nose can tell smells in the air."
+  }
+ },
+ {
+  "id": "sci-heart",
+  "emoji": "🫀",
+  "level": 2,
+  "q": {
+   "bn": "শরীরে রক্ত পাম্প করে কোনটি?",
+   "en": "Which part pumps blood around the body?"
+  },
+  "a": {
+   "bn": "হৃৎপিণ্ড",
+   "en": "Heart"
+  },
+  "d": {
+   "bn": [
+    "পাকস্থলী",
+    "ফুসফুস",
+    "মস্তিষ্ক"
+   ],
+   "en": [
+    "Stomach",
+    "Lungs",
+    "Brain"
+   ]
+  },
+  "why": {
+   "bn": "হৃৎপিণ্ড সারাক্ষণ টুপ টুপ করে রক্ত পাঠায়।",
+   "en": "The heart beats all day and night to send blood around."
+  }
+ },
+ {
+  "id": "sci-lungs",
+  "emoji": "🫁",
+  "level": 2,
+  "q": {
+   "bn": "শ্বাস নেওয়ার কাজ করে কোনটি?",
+   "en": "Which part helps us breathe?"
+  },
+  "a": {
+   "bn": "ফুসফুস",
+   "en": "Lungs"
+  },
+  "d": {
+   "bn": [
+    "হৃৎপিণ্ড",
+    "পাকস্থলী",
+    "কিডনি"
+   ],
+   "en": [
+    "Heart",
+    "Stomach",
+    "Kidneys"
+   ]
+  },
+  "why": {
+   "bn": "ফুসফুস বাতাস থেকে অক্সিজেন নেয়।",
+   "en": "Lungs take oxygen from the air."
+  }
+ },
+ {
+  "id": "sci-brush-teeth",
+  "emoji": "🪥",
+  "level": 1,
+  "q": {
+   "bn": "দাঁত ভালো রাখতে কী করা উচিত?",
+   "en": "What keeps our teeth healthy?"
+  },
+  "a": {
+   "bn": "দিনে দুইবার ব্রাশ করা",
+   "en": "Brushing twice a day"
+  },
+  "d": {
+   "bn": [
+    "কখনো ব্রাশ না করা",
+    "শুধু মিষ্টি খাওয়া",
+    "রাতে ব্রাশ ছেড়ে দেওয়া"
+   ],
+   "en": [
+    "Never brushing",
+    "Eating only sweets",
+    "Skipping brushing at night"
+   ]
+  },
+  "why": {
+   "bn": "সকালে আর রাতে ব্রাশ করলে দাঁত পোকা থেকে ভালো থাকে।",
+   "en": "Brushing morning and night protects teeth from decay."
+  }
+ },
+ {
+  "id": "sci-magnet",
+  "emoji": "🧲",
+  "level": 2,
+  "q": {
+   "bn": "চুম্বক কোনটিকে টানে?",
+   "en": "What does a magnet pull?"
+  },
+  "a": {
+   "bn": "লোহার পেরেক",
+   "en": "An iron nail"
+  },
+  "d": {
+   "bn": [
+    "কাগজ",
+    "কাঠের চামচ",
+    "রবারের বল"
+   ],
+   "en": [
+    "Paper",
+    "A wooden spoon",
+    "A rubber ball"
+   ]
+  },
+  "why": {
+   "bn": "চুম্বক লোহাকে টানে।",
+   "en": "Magnets pull things made of iron."
+  }
+ },
+ {
+  "id": "sci-float",
+  "emoji": "🪵",
+  "level": 2,
+  "q": {
+   "bn": "কোনটি পানিতে ভাসে?",
+   "en": "Which one floats on water?"
+  },
+  "a": {
+   "bn": "কাঠের টুকরো",
+   "en": "A piece of wood"
+  },
+  "d": {
+   "bn": [
+    "পাথর",
+    "লোহার পেরেক",
+    "কাচের গুলি"
+   ],
+   "en": [
+    "A stone",
+    "An iron nail",
+    "A glass marble"
+   ]
+  },
+  "why": {
+   "bn": "কাঠ হালকা, তাই পানিতে ভাসে।",
+   "en": "Wood is light for its size, so it floats."
+  }
+ },
+ {
+  "id": "sci-shadow",
+  "emoji": "🌳",
+  "level": 2,
+  "q": {
+   "bn": "ছায়া কীভাবে তৈরি হয়?",
+   "en": "How is a shadow made?"
+  },
+  "a": {
+   "bn": "আলো আটকে গেলে",
+   "en": "When something blocks light"
+  },
+  "d": {
+   "bn": [
+    "বাতাস বইলে",
+    "শব্দ হলে",
+    "পানি পড়লে"
+   ],
+   "en": [
+    "When wind blows",
+    "When there is a sound",
+    "When water falls"
+   ]
+  },
+  "why": {
+   "bn": "কিছু আলো আটকে দিলে তার পেছনে ছায়া পড়ে।",
+   "en": "When something blocks light, a shadow forms behind it."
+  }
+ },
+ {
+  "id": "sci-rainbow",
+  "emoji": "🌈",
+  "level": 2,
+  "q": {
+   "bn": "রংধনু কখন দেখা যায়?",
+   "en": "When can we see a rainbow?"
+  },
+  "a": {
+   "bn": "বৃষ্টির পর রোদ উঠলে",
+   "en": "When the Sun shines after rain"
+  },
+  "d": {
+   "bn": [
+    "অন্ধকার রাতে",
+    "ঘন কুয়াশায় ঘরের ভেতরে",
+    "শুকনো মাঠে"
+   ],
+   "en": [
+    "On a dark night",
+    "Inside a foggy room",
+    "On dry ground"
+   ]
+  },
+  "why": {
+   "bn": "সূর্যের আলো বৃষ্টির ফোঁটায় ভেঙে সাত রং হয়।",
+   "en": "Sunlight bends in raindrops and splits into colours."
+  }
+ },
+ {
+  "id": "sci-rain-source",
+  "emoji": "🌧️",
+  "level": 1,
+  "q": {
+   "bn": "বৃষ্টির পানি কোথা থেকে আসে?",
+   "en": "Where does rain come from?"
+  },
+  "a": {
+   "bn": "মেঘ থেকে",
+   "en": "From clouds"
+  },
+  "d": {
+   "bn": [
+    "চাঁদ থেকে",
+    "গাছের পাতা থেকে",
+    "রাস্তা থেকে"
+   ],
+   "en": [
+    "From the Moon",
+    "From tree leaves",
+    "From the road"
+   ]
+  },
+  "why": {
+   "bn": "নদী-সাগরের পানি বাষ্প হয়ে মেঘ হয়, তারপর বৃষ্টি হয়ে নামে।",
+   "en": "Water rises as vapour, forms clouds, then falls as rain."
+  }
+ },
+ {
+  "id": "sci-recycle",
+  "emoji": "♻️",
+  "level": 1,
+  "q": {
+   "bn": "ব্যবহার করা বোতল নিয়ে কী করা ভালো?",
+   "en": "What is a good thing to do with an old bottle?"
+  },
+  "a": {
+   "bn": "রিসাইকেল করা",
+   "en": "Recycle it"
+  },
+  "d": {
+   "bn": [
+    "নদীতে ফেলা",
+    "মাটিতে ছুড়ে ফেলা",
+    "আগুনে পোড়ানো"
+   ],
+   "en": [
+    "Throw it in the river",
+    "Throw it on the ground",
+    "Burn it"
+   ]
+  },
+  "why": {
+   "bn": "রিসাইকেল করলে নতুন জিনিস বানানো যায়, আর পৃথিবী পরিষ্কার থাকে।",
+   "en": "Recycling makes new things and keeps the Earth clean."
+  }
+ },
+ {
+  "id": "sci-bees",
+  "emoji": "🐝",
+  "level": 1,
+  "q": {
+   "bn": "মৌমাছি আমাদের কী দেয়?",
+   "en": "What do bees give us?"
+  },
+  "a": {
+   "bn": "মধু",
+   "en": "Honey"
+  },
+  "d": {
+   "bn": [
+    "দুধ",
+    "ডিম",
+    "রেশম"
+   ],
+   "en": [
+    "Milk",
+    "Eggs",
+    "Silk"
+   ]
+  },
+  "why": {
+   "bn": "মৌমাছি ফুলের রস দিয়ে মধু বানায়।",
+   "en": "Bees make honey from flower nectar."
+  }
+ },
+ {
+  "id": "sci-earth-shape",
+  "emoji": "🌍",
+  "level": 1,
+  "q": {
+   "bn": "পৃথিবীর আকার কেমন?",
+   "en": "What shape is the Earth?"
+  },
+  "a": {
+   "bn": "গোল, বলের মতো",
+   "en": "Round, like a ball"
+  },
+  "d": {
+   "bn": [
+    "চ্যাপ্টা থালার মতো",
+    "চৌকো বাক্সের মতো",
+    "তিনকোনা"
+   ],
+   "en": [
+    "Flat like a plate",
+    "Square like a box",
+    "Like a triangle"
+   ]
+  },
+  "why": {
+   "bn": "পৃথিবী প্রায় গোল বলের মতো।",
+   "en": "The Earth is shaped almost like a ball."
+  }
+ },
+ {
+  "id": "sci-national-flower",
+  "emoji": "🌸",
+  "level": 1,
+  "q": {
+   "bn": "বাংলাদেশের জাতীয় ফুল কোনটি?",
+   "en": "Which is the national flower of Bangladesh?"
+  },
+  "a": {
+   "bn": "শাপলা",
+   "en": "Water lily (Shapla)"
+  },
+  "d": {
+   "bn": [
+    "গোলাপ",
+    "জবা",
+    "রজনীগন্ধা"
+   ],
+   "en": [
+    "Rose",
+    "Hibiscus",
+    "Tuberose"
+   ]
+  },
+  "why": {
+   "bn": "শাপলা পানিতে ফোটে।",
+   "en": "The shapla grows in water."
+  }
+ },
+ {
+  "id": "sci-national-bird",
+  "emoji": "🐦",
+  "level": 1,
+  "q": {
+   "bn": "বাংলাদেশের জাতীয় পাখি কোনটি?",
+   "en": "Which is the national bird of Bangladesh?"
+  },
+  "a": {
+   "bn": "দোয়েল",
+   "en": "Magpie-robin (Doel)"
+  },
+  "d": {
+   "bn": [
+    "কাক",
+    "চড়ুই",
+    "ময়না"
+   ],
+   "en": [
+    "Crow",
+    "Sparrow",
+    "Myna"
+   ]
+  },
+  "why": {
+   "bn": "দোয়েল সুন্দর গান গায়।",
+   "en": "The doel sings beautifully."
+  }
+ }
+]

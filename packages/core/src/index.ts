@@ -7,3 +7,4 @@ export * from "./badges";
 export * from "./reading";
 export * from "./themes";
 export * from "./dose";
+export * from "./garden";

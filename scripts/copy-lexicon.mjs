@@ -27,6 +27,9 @@ const copyDir = (fromRel, toRel, pattern) => {
 const n = copyDir("content-packs/lexicon", "apps/web/public/lexicon", /\.(tsv|json)$/);
 console.log(`lexicon: copied ${n} files -> apps/web/public/lexicon`);
 
+const qz = copyDir("content-packs/quiz", "apps/web/public/quiz", /\.json$/);
+console.log(`quiz: copied ${qz} files -> apps/web/public/quiz`);
+
 const r = copyDir("content-packs/readings", "apps/web/public/readings", /\.tsv$/);
 // the manifest tells the app which story files exist (a new story language needs no code change)
 fs.writeFileSync(

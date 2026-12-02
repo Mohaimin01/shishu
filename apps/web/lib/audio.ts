@@ -133,3 +133,24 @@ export function speakOrPlay(text: string, langCode: string, audioUrl?: string): 
   }
   return speak(text, langCode);
 }
+
+/** Browsers load speech voices lazily; wait (briefly) so we know what this phone can say. */
+export function voicesReady(timeoutMs = 900): Promise<void> {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return Promise.resolve();
+  const synth = window.speechSynthesis;
+  if (synth.getVoices().length > 0) return Promise.resolve();
+  return new Promise((resolve) => {
+    const done = () => { synth.removeEventListener?.("voiceschanged", done); resolve(); };
+    synth.addEventListener?.("voiceschanged", done);
+    setTimeout(done, timeoutMs);
+  });
+}
+
+/** True only if this phone can really speak the language (English is assumed when voices are unknown). */
+export function hasVoice(langCode: string): boolean {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+  const all = window.speechSynthesis.getVoices();
+  if (all.length === 0) return langCode === "en";
+  const base = (SPEECH_LANG[langCode] ?? langCode).split("-")[0].toLowerCase();
+  return all.some((v) => v.lang.toLowerCase().startsWith(base));
+}
