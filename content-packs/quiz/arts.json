@@ -1,0 +1,640 @@
+[
+ {
+  "id": "art-mix-orange",
+  "emoji": "🟧",
+  "level": 1,
+  "q": {
+   "bn": "লাল আর হলুদ মেশালে কোন রং হয়?",
+   "en": "What colour do red and yellow make?"
+  },
+  "a": {
+   "bn": "কমলা",
+   "en": "Orange"
+  },
+  "d": {
+   "bn": [
+    "সবুজ",
+    "বেগুনি",
+    "নীল"
+   ],
+   "en": [
+    "Green",
+    "Purple",
+    "Blue"
+   ]
+  },
+  "why": {
+   "bn": "লাল আর হলুদ মিশে কমলা হয়।",
+   "en": "Red and yellow mix to make orange."
+  }
+ },
+ {
+  "id": "art-mix-green",
+  "emoji": "🟩",
+  "level": 1,
+  "q": {
+   "bn": "নীল আর হলুদ মেশালে কোন রং হয়?",
+   "en": "What colour do blue and yellow make?"
+  },
+  "a": {
+   "bn": "সবুজ",
+   "en": "Green"
+  },
+  "d": {
+   "bn": [
+    "কমলা",
+    "বেগুনি",
+    "লাল"
+   ],
+   "en": [
+    "Orange",
+    "Purple",
+    "Red"
+   ]
+  },
+  "why": {
+   "bn": "নীল আর হলুদ মিশে সবুজ হয়।",
+   "en": "Blue and yellow mix to make green."
+  }
+ },
+ {
+  "id": "art-mix-purple",
+  "emoji": "🟪",
+  "level": 1,
+  "q": {
+   "bn": "লাল আর নীল মেশালে কোন রং হয়?",
+   "en": "What colour do red and blue make?"
+  },
+  "a": {
+   "bn": "বেগুনি",
+   "en": "Purple"
+  },
+  "d": {
+   "bn": [
+    "সবুজ",
+    "কমলা",
+    "হলুদ"
+   ],
+   "en": [
+    "Green",
+    "Orange",
+    "Yellow"
+   ]
+  },
+  "why": {
+   "bn": "লাল আর নীল মিশে বেগুনি হয়।",
+   "en": "Red and blue mix to make purple."
+  }
+ },
+ {
+  "id": "art-primary",
+  "emoji": "🎨",
+  "level": 2,
+  "q": {
+   "bn": "কোন রংটি অন্য রং মিশিয়ে বানানো যায় না?",
+   "en": "Which colour cannot be made by mixing other colours?"
+  },
+  "a": {
+   "bn": "হলুদ",
+   "en": "Yellow"
+  },
+  "d": {
+   "bn": [
+    "সবুজ",
+    "কমলা",
+    "বেগুনি"
+   ],
+   "en": [
+    "Green",
+    "Orange",
+    "Purple"
+   ]
+  },
+  "why": {
+   "bn": "লাল, হলুদ আর নীল হলো মূল রং। এদের থেকেই অন্য রং হয়।",
+   "en": "Red, yellow and blue are the primary colours. Other colours come from them."
+  }
+ },
+ {
+  "id": "art-warm",
+  "emoji": "🔥",
+  "level": 2,
+  "q": {
+   "bn": "কোনটি উষ্ণ (গরম) রং?",
+   "en": "Which is a warm colour?"
+  },
+  "a": {
+   "bn": "লাল",
+   "en": "Red"
+  },
+  "d": {
+   "bn": [
+    "নীল",
+    "সবুজ",
+    "বেগুনি"
+   ],
+   "en": [
+    "Blue",
+    "Green",
+    "Purple"
+   ]
+  },
+  "why": {
+   "bn": "লাল, কমলা আর হলুদ আগুন আর রোদের মতো উষ্ণ রং।",
+   "en": "Red, orange and yellow feel warm like fire and sunshine."
+  }
+ },
+ {
+  "id": "art-grey",
+  "emoji": "⚪",
+  "level": 2,
+  "q": {
+   "bn": "সাদা আর কালো মেশালে কী হয়?",
+   "en": "What do white and black make together?"
+  },
+  "a": {
+   "bn": "ধূসর",
+   "en": "Grey"
+  },
+  "d": {
+   "bn": [
+    "লাল",
+    "হলুদ",
+    "সবুজ"
+   ],
+   "en": [
+    "Red",
+    "Yellow",
+    "Green"
+   ]
+  },
+  "why": {
+   "bn": "সাদা আর কালো মিশে ধূসর হয়।",
+   "en": "White and black mix to make grey."
+  }
+ },
+ {
+  "id": "art-circle",
+  "emoji": "⭕",
+  "level": 1,
+  "q": {
+   "bn": "কোন আকারে কোনো কোণ নেই?",
+   "en": "Which shape has no corners?"
+  },
+  "a": {
+   "bn": "বৃত্ত",
+   "en": "Circle"
+  },
+  "d": {
+   "bn": [
+    "ত্রিভুজ",
+    "বর্গ",
+    "আয়তক্ষেত্র"
+   ],
+   "en": [
+    "Triangle",
+    "Square",
+    "Rectangle"
+   ]
+  },
+  "why": {
+   "bn": "বৃত্ত গোল, তাই তার কোনো কোণ নেই।",
+   "en": "A circle is round, so it has no corners."
+  }
+ },
+ {
+  "id": "art-triangle",
+  "emoji": "🔺",
+  "level": 1,
+  "q": {
+   "bn": "ত্রিভুজের কয়টি বাহু?",
+   "en": "How many sides does a triangle have?"
+  },
+  "a": {
+   "bn": "৩টি",
+   "en": "3"
+  },
+  "d": {
+   "bn": [
+    "২টি",
+    "৪টি",
+    "৫টি"
+   ],
+   "en": [
+    "2",
+    "4",
+    "5"
+   ]
+  },
+  "why": {
+   "bn": "ত্রি মানে তিন।",
+   "en": "A triangle always has three sides."
+  }
+ },
+ {
+  "id": "art-pattern",
+  "emoji": "🔴",
+  "level": 1,
+  "q": {
+   "bn": "লাল, নীল, লাল, নীল, ... এরপর কোন রং?",
+   "en": "Red, blue, red, blue, ... what colour comes next?"
+  },
+  "a": {
+   "bn": "লাল",
+   "en": "Red"
+  },
+  "d": {
+   "bn": [
+    "নীল",
+    "হলুদ",
+    "সবুজ"
+   ],
+   "en": [
+    "Blue",
+    "Yellow",
+    "Green"
+   ]
+  },
+  "why": {
+   "bn": "নকশা বারবার ফিরে আসে: লাল, নীল, লাল, নীল, লাল।",
+   "en": "The pattern repeats: red, blue, red, blue, red."
+  }
+ },
+ {
+  "id": "art-symmetry",
+  "emoji": "🦋",
+  "level": 2,
+  "q": {
+   "bn": "প্রজাপতির দুই ডানা কেমন দেখতে?",
+   "en": "What do a butterfly's two wings look like?"
+  },
+  "a": {
+   "bn": "দুটো একই রকম",
+   "en": "Both the same"
+  },
+  "d": {
+   "bn": [
+    "একদম আলাদা",
+    "একটি ছোট, একটি বড়",
+    "একটিই ডানা"
+   ],
+   "en": [
+    "Completely different",
+    "One small, one big",
+    "Only one wing"
+   ]
+  },
+  "why": {
+   "bn": "মাঝখান থেকে ভাঁজ করলে দুই দিক মিলে যায়। একে প্রতিসম বলে।",
+   "en": "Fold it down the middle and both sides match. That is symmetry."
+  }
+ },
+ {
+  "id": "art-alpona",
+  "emoji": "🌸",
+  "level": 2,
+  "q": {
+   "bn": "আলপনা সাধারণত কী দিয়ে আঁকা হয়?",
+   "en": "What is alpona usually drawn with?"
+  },
+  "a": {
+   "bn": "চালের গুঁড়োর গোলা",
+   "en": "Rice-flour paste"
+  },
+  "d": {
+   "bn": [
+    "পেনসিলের কালি",
+    "কয়লা",
+    "চকলেট"
+   ],
+   "en": [
+    "Pencil ink",
+    "Charcoal",
+    "Chocolate"
+   ]
+  },
+  "why": {
+   "bn": "বাংলার উৎসবে ঘর আর উঠোন সাজাতে আলপনা আঁকা হয়।",
+   "en": "Alpona decorates homes and courtyards at Bengali festivals."
+  }
+ },
+ {
+  "id": "art-nakshi-kantha",
+  "emoji": "🧵",
+  "level": 2,
+  "q": {
+   "bn": "নকশি কাঁথা কী?",
+   "en": "What is a nakshi kantha?"
+  },
+  "a": {
+   "bn": "সুতোয় নকশা তোলা কাঁথা",
+   "en": "A quilt stitched with pretty designs"
+  },
+  "d": {
+   "bn": [
+    "মাটির পুতুল",
+    "কাগজের নৌকা",
+    "কাঠের খেলনা"
+   ],
+   "en": [
+    "A clay doll",
+    "A paper boat",
+    "A wooden toy"
+   ]
+  },
+  "why": {
+   "bn": "পুরোনো কাপড়ের ওপর সুতো দিয়ে ছবি সেলাই করে নকশি কাঁথা হয়।",
+   "en": "Old cloth is stitched with thread pictures to make a nakshi kantha."
+  }
+ },
+ {
+  "id": "art-ektara",
+  "emoji": "🎸",
+  "level": 2,
+  "q": {
+   "bn": "একতারায় কয়টি তার থাকে?",
+   "en": "How many strings does an ektara have?"
+  },
+  "a": {
+   "bn": "একটি",
+   "en": "One"
+  },
+  "d": {
+   "bn": [
+    "দুটি",
+    "পাঁচটি",
+    "একটিও না"
+   ],
+   "en": [
+    "Two",
+    "Five",
+    "None"
+   ]
+  },
+  "why": {
+   "bn": "একতারা মানে এক তার। বাউল গানে এটি বাজানো হয়।",
+   "en": "Ektara means one string. Baul singers play it."
+  }
+ },
+ {
+  "id": "art-tabla",
+  "emoji": "🥁",
+  "level": 2,
+  "q": {
+   "bn": "তবলা কীভাবে বাজানো হয়?",
+   "en": "How is a tabla played?"
+  },
+  "a": {
+   "bn": "হাত দিয়ে চাপড় মেরে",
+   "en": "By tapping with the hands"
+  },
+  "d": {
+   "bn": [
+    "ফুঁ দিয়ে",
+    "ধনুক দিয়ে ঘষে",
+    "চাবি টিপে"
+   ],
+   "en": [
+    "By blowing",
+    "By rubbing with a bow",
+    "By pressing keys"
+   ]
+  },
+  "why": {
+   "bn": "তবলা দুটো ছোট ঢোল। আঙুল আর তালু দিয়ে বাজে।",
+   "en": "The tabla is a pair of small drums played with fingers and palms."
+  }
+ },
+ {
+  "id": "art-flute",
+  "emoji": "🪈",
+  "level": 1,
+  "q": {
+   "bn": "বাঁশি কীভাবে বাজানো হয়?",
+   "en": "How do we play a flute?"
+  },
+  "a": {
+   "bn": "ফুঁ দিয়ে",
+   "en": "By blowing"
+  },
+  "d": {
+   "bn": [
+    "চাপড় মেরে",
+    "টেনে",
+    "ঘষে"
+   ],
+   "en": [
+    "By slapping",
+    "By pulling",
+    "By rubbing"
+   ]
+  },
+  "why": {
+   "bn": "বাঁশিতে ফুঁ দিলে বাতাস কেঁপে সুর বের হয়।",
+   "en": "Blowing makes the air inside shake and sing."
+  }
+ },
+ {
+  "id": "art-paint-tools",
+  "emoji": "🖌️",
+  "level": 1,
+  "q": {
+   "bn": "ছবি আঁকতে কোনটি দরকার?",
+   "en": "What do we use to paint a picture?"
+  },
+  "a": {
+   "bn": "তুলি আর রং",
+   "en": "A brush and paint"
+  },
+  "d": {
+   "bn": [
+    "চামচ আর থালা",
+    "চিরুনি আর আয়না",
+    "ছাতা আর জুতো"
+   ],
+   "en": [
+    "A spoon and plate",
+    "A comb and mirror",
+    "An umbrella and shoes"
+   ]
+  },
+  "why": {
+   "bn": "তুলি রং ডুবিয়ে কাগজে ছবি আঁকে।",
+   "en": "A brush dipped in paint makes pictures on paper."
+  }
+ },
+ {
+  "id": "art-potter",
+  "emoji": "🏺",
+  "level": 1,
+  "q": {
+   "bn": "কুমোর মাটি দিয়ে কী বানান?",
+   "en": "What does a potter make from clay?"
+  },
+  "a": {
+   "bn": "হাঁড়ি আর কলস",
+   "en": "Pots and jars"
+  },
+  "d": {
+   "bn": [
+    "জামা",
+    "বই",
+    "কলম"
+   ],
+   "en": [
+    "Clothes",
+    "Books",
+    "Pens"
+   ]
+  },
+  "why": {
+   "bn": "কুমোর মাটি ঘুরিয়ে হাঁড়ি-কলস বানিয়ে আগুনে পোড়ান।",
+   "en": "A potter shapes clay on a wheel and bakes it hard."
+  }
+ },
+ {
+  "id": "art-origami",
+  "emoji": "📄",
+  "level": 2,
+  "q": {
+   "bn": "কাগজ ভাঁজ করে জিনিস বানানোর শিল্পকে কী বলে?",
+   "en": "What is the art of folding paper called?"
+  },
+  "a": {
+   "bn": "অরিগামি",
+   "en": "Origami"
+  },
+  "d": {
+   "bn": [
+    "আলপনা",
+    "কোলাজ",
+    "গান"
+   ],
+   "en": [
+    "Alpona",
+    "Collage",
+    "Song"
+   ]
+  },
+  "why": {
+   "bn": "অরিগামি জাপানের কাগজ ভাঁজের শিল্প।",
+   "en": "Origami is the Japanese art of paper folding."
+  }
+ },
+ {
+  "id": "art-collage",
+  "emoji": "✂️",
+  "level": 2,
+  "q": {
+   "bn": "কাগজ ছিঁড়ে বা কেটে আঠা দিয়ে জুড়ে ছবি বানানোকে কী বলে?",
+   "en": "What do we call a picture made by sticking cut or torn paper?"
+  },
+  "a": {
+   "bn": "কোলাজ",
+   "en": "Collage"
+  },
+  "d": {
+   "bn": [
+    "অরিগামি",
+    "আলপনা",
+    "নাচ"
+   ],
+   "en": [
+    "Origami",
+    "Alpona",
+    "Dance"
+   ]
+  },
+  "why": {
+   "bn": "কোলাজে অনেক টুকরো জুড়ে একটা ছবি হয়।",
+   "en": "A collage joins many pieces into one picture."
+  }
+ },
+ {
+  "id": "art-dance",
+  "emoji": "💃",
+  "level": 1,
+  "q": {
+   "bn": "সুরের তালে তালে শরীর নাড়ালে তাকে কী বলে?",
+   "en": "What do we call moving our body to music?"
+  },
+  "a": {
+   "bn": "নাচ",
+   "en": "Dance"
+  },
+  "d": {
+   "bn": [
+    "ঘুম",
+    "রান্না",
+    "পড়া"
+   ],
+   "en": [
+    "Sleep",
+    "Cooking",
+    "Reading"
+   ]
+  },
+  "why": {
+   "bn": "নাচ হলো তালে তালে আনন্দ প্রকাশ।",
+   "en": "Dance is joy that moves with the rhythm."
+  }
+ },
+ {
+  "id": "art-starry-night",
+  "emoji": "🌌",
+  "level": 3,
+  "q": {
+   "bn": "'স্টারি নাইট' ছবিটি কে এঁকেছিলেন?",
+   "en": "Who painted 'The Starry Night'?"
+  },
+  "a": {
+   "bn": "ভিনসেন্ট ভ্যান গখ",
+   "en": "Vincent van Gogh"
+  },
+  "d": {
+   "bn": [
+    "পাবলো পিকাসো",
+    "ক্লদ মোনে",
+    "মাইকেলেঞ্জেলো"
+   ],
+   "en": [
+    "Pablo Picasso",
+    "Claude Monet",
+    "Michelangelo"
+   ]
+  },
+  "why": {
+   "bn": "ভ্যান গখ ঘূর্ণি-তোলা নীল আকাশে তারা এঁকেছিলেন।",
+   "en": "Van Gogh painted swirling stars in a deep blue sky."
+  }
+ },
+ {
+  "id": "art-mona-lisa",
+  "emoji": "🖼️",
+  "level": 3,
+  "q": {
+   "bn": "'মোনালিসা' ছবিটি কে এঁকেছিলেন?",
+   "en": "Who painted the 'Mona Lisa'?"
+  },
+  "a": {
+   "bn": "লিওনার্দো দা ভিঞ্চি",
+   "en": "Leonardo da Vinci"
+  },
+  "d": {
+   "bn": [
+    "ভিনসেন্ট ভ্যান গখ",
+    "পাবলো পিকাসো",
+    "ক্লদ মোনে"
+   ],
+   "en": [
+    "Vincent van Gogh",
+    "Pablo Picasso",
+    "Claude Monet"
+   ]
+  },
+  "why": {
+   "bn": "মোনালিসার রহস্যময় হাসি বিশ্ববিখ্যাত।",
+   "en": "The Mona Lisa is famous for her mysterious smile."
+  }
+ }
+]

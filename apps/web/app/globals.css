@@ -62,3 +62,38 @@
   table { font-size: 11pt; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ---------- Seed Garden: a calm starry sky ---------- */
+.sky {
+  background:
+    radial-gradient(1.2px 1.2px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 12%, #ffffffcc 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 44% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 38%, #ffffffaa 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 22% 46%, #ffffffbb 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 8% 72%, #ffffffcc 50%, transparent 51%),
+    radial-gradient(1px 1px at 55% 64%, #ffffff99 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 85% 80%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 35% 90%, #ffffffaa 50%, transparent 51%),
+    linear-gradient(180deg, #0b1230 0%, #1a2150 55%, #2b2a5e 100%);
+  color: #f4f6ff;
+}
+.glass {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px rgba(5, 8, 30, 0.35);
+}
+.glass-btn { transition: transform 160ms ease, background 160ms ease, opacity 200ms ease; }
+.glass-btn:active:not(:disabled) { transform: scale(0.97); }
+.glow-correct { background: rgba(120, 220, 160, 0.28) !important; border-color: rgba(150, 240, 185, 0.9) !important; box-shadow: 0 0 22px rgba(120, 220, 160, 0.55); }
+.dim-option { opacity: 0.35; }
+@keyframes confetti-fall {
+  0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--dx), 160px, 0) rotate(var(--rot)); opacity: 0; }
+}
+.confetti-bit { position: absolute; top: 0; width: 8px; height: 12px; border-radius: 2px; animation: confetti-fall 900ms ease-out forwards; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fade-up 260ms ease-out both; }

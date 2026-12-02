@@ -3,7 +3,7 @@
 import Dexie, { type Table } from "dexie";
 import type { ProgressEntry } from "@shishu/core";
 import type { LanguagePack } from "@shishu/content-schema";
-import type { LexiconLanguage } from "@shishu/core";
+import type { CardState, LexiconLanguage } from "@shishu/core";
 
 export type SessionRow = {
   day: string; // YYYY-MM-DD local (total, all lanes)
@@ -31,6 +31,7 @@ export class ShishuDB extends Dexie {
   packs!: Table<LanguagePack, string>; // downloaded community packs
   familyaudio!: Table<FamilyAudio, string>;
   lexicons!: Table<LexiconLanguage, string>; // word-list languages added by the learner / community
+  garden!: Table<CardState, string>; // Seed Garden: one memory card per question item
 
   constructor() {
     super("shishu");
@@ -61,6 +62,16 @@ export class ShishuDB extends Dexie {
       packs: "code",
       familyaudio: "key",
       lexicons: "code",
+    });
+    // v5: Seed Garden memory cards
+    this.version(5).stores({
+      progress: "id, childId, lang, updatedAt",
+      sessions: "day",
+      lanelog: "key, day, lang",
+      packs: "code",
+      familyaudio: "key",
+      lexicons: "code",
+      garden: "key, dueAt",
     });
   }
 }

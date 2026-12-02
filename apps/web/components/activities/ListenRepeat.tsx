@@ -32,10 +32,17 @@ export default function ListenRepeat({ lang, itemId, onDone }: {
   const urlRef = useRef<string | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const echoedRef = useRef(false);
+  const aliveRef = useRef(true);
 
-  useEffect(() => () => { // stop everything on unmount
-    streamRef.current?.getTracks().forEach((t) => t.stop());
-    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => { // stop everything on unmount — and never play a recording on the NEXT screen
+      aliveRef.current = false;
+      if (recRef.current?.state === "recording") recRef.current.stop();
+      streamRef.current?.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    };
   }, []);
 
   const markEcho = () => {
@@ -61,6 +68,7 @@ export default function ListenRepeat({ lang, itemId, onDone }: {
       rec.onstop = () => {
         streamRef.current?.getTracks().forEach((t) => t.stop());
         streamRef.current = null;
+        if (!aliveRef.current) return; // the child already left this screen
         const blob = new Blob(chunksRef.current, { type: rec.mimeType || "audio/webm" });
         blobRef.current = blob;
         urlRef.current = URL.createObjectURL(blob);
@@ -69,7 +77,8 @@ export default function ListenRepeat({ lang, itemId, onDone }: {
         // gentle instant echo so the child hears themselves right away
         const a = new Audio(urlRef.current);
         a.onended = () => markEcho();
-        void a.play().catch(() => {});
+        // if the browser blocks auto-play the child can still tap "my voice"; don't leave them stuck
+        void a.play().catch(() => markEcho());
       };
       recRef.current = rec;
       rec.start();

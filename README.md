@@ -48,6 +48,12 @@ Garden rewards stay gentle: 🌱 seeds, 🔥 streaks and five visitor badges (�
 once and never expire. Study a few rows a day and the words you meet will click when you then
 watch a film or listen to a speaker of the language.
 
+## Seed Garden 🌱
+
+A calm, starry-sky game for children: 8-question rounds across **languages, science and arts**. Plants grow only
+when a child *remembers* something after a gap (spaced repetition), mistakes are safe, and the garden rests after a
+few rounds a day. See [docs/GARDEN.md](./docs/GARDEN.md).
+
 ## Quick start
 
 Requires Node.js 20+. The package manager is npm (CI and `package-lock.json` are npm-based):
