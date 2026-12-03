@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { dayKey, roundsLeft, summarize, todayLog, type CardState, type Item, type ScriptId, type Subject } from "@shishu/core";
+import { dayKey, gardenPlants, roundsLeft, summarize, type CardState, type Item, type ScriptId, type Subject } from "@shishu/core";
 import { hasVoice, voicesReady } from "@/lib/audio";
 import { loadLanguageItems, loadQuizItems, loadStates } from "@/lib/gardenData";
 import { useGarden } from "@/lib/gardenStore";
@@ -50,6 +50,7 @@ export default function GardenPage() {
 
   const all = useMemo(() => [...byKind.language, ...byKind.science, ...byKind.arts], [byKind]);
   const summary = useMemo(() => summarize(all, states), [all, states, tick]); // eslint-disable-line react-hooks/exhaustive-deps
+  const plants = useMemo(() => gardenPlants(all, states), [all, states, tick]); // eslint-disable-line react-hooks/exhaustive-deps
   const today = dayKey();
   const left = roundsLeft(g.day, today, g.roundsPerDay);
 
@@ -82,6 +83,7 @@ export default function GardenPage() {
       setUiLang={(l) => g.set({ uiLang: l })}
       seeds={g.seeds}
       summary={summary}
+      plants={plants}
       roundsLeft={left}
       roundsMax={g.roundsPerDay}
       onPlay={(s) => { setRoundId((n) => n + 1); setRound(s); }}

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   makeQuestion, planRound, applyAnswer, newState, stageOf, scoreRound, roundsLeft, todayLog, dayKey,
-  summarize, modeFor, shuffle, ROUND_SIZE, type Item, type CardState, type Choice,
+  summarize, modeFor, shuffle, ROUND_SIZE, gardenPlants, learningEvidence, type Item, type CardState, type Choice,
 } from "./garden";
 import { parseConceptsTsv } from "./words";
 
@@ -216,6 +216,30 @@ describe("seeds, days and limits", () => {
     expect(sum.language.stages).toEqual([1, 1, 1, 0, 0]);
     expect(sum.language.thirsty).toBe(1);
     expect(sum.language.total).toBe(3);
+  });
+});
+
+describe("the picture of the garden", () => {
+  const now = 50 * DAY;
+  const mk = (n: number, peak: 0 | 1 | 2 | 3 | 4, due = false): [string, CardState] =>
+    [`language:w${n}`, { ...newState(`language:w${n}`), peak, reps: peak, dueAt: due ? now - 1 : now + DAY }];
+  const states = Object.fromEntries([mk(0, 4), mk(1, 1, true), mk(2, 3), mk(3, 0), mk(4, 2, true)]);
+
+  it("draws only what has grown, tallest first, and marks the thirsty ones", () => {
+    const plants = gardenPlants(items.slice(0, 6), states, now);
+    expect(plants.map((p) => p.stage)).toEqual([4, 3, 2, 1]);
+    expect(plants.find((p) => p.stage === 1)!.thirsty).toBe(true);
+    expect(plants.find((p) => p.stage === 4)!.thirsty).toBe(false);
+  });
+
+  it("keeps the picture calm: never more than the cap", () => {
+    const many = Object.fromEntries(Array.from({ length: 30 }, (_, n) => mk(n, 2)));
+    expect(gardenPlants(items, many, now, 12)).toHaveLength(12);
+  });
+
+  it("reports honest learning evidence for parents", () => {
+    expect(learningEvidence(states)).toEqual({ met: 5, remembered: 3, strong: 2, trees: 1 });
+    expect(learningEvidence({})).toEqual({ met: 0, remembered: 0, strong: 0, trees: 0 });
   });
 });
 

@@ -636,5 +636,1310 @@
    "bn": "মোনালিসার রহস্যময় হাসি বিশ্ববিখ্যাত।",
    "en": "The Mona Lisa is famous for her mysterious smile."
   }
+ },
+ {
+  "id": "art-mix-pink",
+  "emoji": "🩷",
+  "level": 2,
+  "q": {
+   "bn": "লাল আর সাদা মেশালে কী রং হয়?",
+   "en": "What do red and white make?"
+  },
+  "a": {
+   "bn": "গোলাপি",
+   "en": "Pink"
+  },
+  "d": {
+   "bn": [
+    "কমলা",
+    "বেগুনি",
+    "সবুজ"
+   ],
+   "en": [
+    "Orange",
+    "Purple",
+    "Green"
+   ]
+  },
+  "why": {
+   "bn": "লালে সাদা মেশালে হালকা লাল, অর্থাৎ গোলাপি হয়।",
+   "en": "Adding white to red makes a lighter red: pink."
+  }
+ },
+ {
+  "id": "art-mix-light-blue",
+  "emoji": "🩵",
+  "level": 2,
+  "q": {
+   "bn": "নীল আর সাদা মেশালে কী রং হয়?",
+   "en": "What do blue and white make?"
+  },
+  "a": {
+   "bn": "হালকা নীল",
+   "en": "Light blue"
+  },
+  "d": {
+   "bn": [
+    "কমলা",
+    "লাল",
+    "হলুদ"
+   ],
+   "en": [
+    "Orange",
+    "Red",
+    "Yellow"
+   ]
+  },
+  "why": {
+   "bn": "সাদা মেশালে যেকোনো রং হালকা হয়।",
+   "en": "White makes any colour lighter."
+  }
+ },
+ {
+  "id": "art-mix-brown",
+  "emoji": "🟫",
+  "level": 3,
+  "q": {
+   "bn": "লাল আর সবুজ মেশালে সাধারণত কোন রং হয়?",
+   "en": "What do red and green usually make?"
+  },
+  "a": {
+   "bn": "বাদামি",
+   "en": "Brown"
+  },
+  "d": {
+   "bn": [
+    "গোলাপি",
+    "বেগুনি",
+    "কমলা"
+   ],
+   "en": [
+    "Pink",
+    "Purple",
+    "Orange"
+   ]
+  },
+  "why": {
+   "bn": "বিপরীত রং মেশালে বাদামি বা ধূসর হয়।",
+   "en": "Mixing opposite colours makes brown or grey."
+  }
+ },
+ {
+  "id": "art-cool-colour",
+  "emoji": "🧊",
+  "level": 2,
+  "q": {
+   "bn": "কোনটি শীতল (ঠান্ডা) রং?",
+   "en": "Which is a cool colour?"
+  },
+  "a": {
+   "bn": "নীল",
+   "en": "Blue"
+  },
+  "d": {
+   "bn": [
+    "লাল",
+    "কমলা",
+    "হলুদ"
+   ],
+   "en": [
+    "Red",
+    "Orange",
+    "Yellow"
+   ]
+  },
+  "why": {
+   "bn": "নীল, সবুজ আর বেগুনি ঠান্ডা রং — পানি আর আকাশের মতো।",
+   "en": "Blue, green and purple are cool, like water and sky."
+  }
+ },
+ {
+  "id": "art-sunset-colours",
+  "emoji": "🌇",
+  "level": 2,
+  "q": {
+   "bn": "সূর্যাস্তের আকাশ আঁকতে কোন রংগুলো বেশি লাগে?",
+   "en": "Which colours help paint a sunset?"
+  },
+  "a": {
+   "bn": "কমলা, লাল আর গোলাপি",
+   "en": "Orange, red and pink"
+  },
+  "d": {
+   "bn": [
+    "শুধু সবুজ",
+    "শুধু ধূসর",
+    "শুধু বাদামি"
+   ],
+   "en": [
+    "Only green",
+    "Only grey",
+    "Only brown"
+   ]
+  },
+  "why": {
+   "bn": "সূর্যাস্তের আকাশ উষ্ণ রঙে ভরে যায়।",
+   "en": "A sunset sky fills with warm colours."
+  }
+ },
+ {
+  "id": "art-portrait",
+  "emoji": "🖼️",
+  "level": 3,
+  "q": {
+   "bn": "মানুষের মুখের ছবিকে কী বলে?",
+   "en": "What do we call a picture of a person's face?"
+  },
+  "a": {
+   "bn": "প্রতিকৃতি (পোর্ট্রেট)",
+   "en": "A portrait"
+  },
+  "d": {
+   "bn": [
+    "দৃশ্যছবি (ল্যান্ডস্কেপ)",
+    "নকশা",
+    "মানচিত্র"
+   ],
+   "en": [
+    "A landscape",
+    "A pattern",
+    "A map"
+   ]
+  },
+  "why": {
+   "bn": "মানুষের ছবির নাম প্রতিকৃতি।",
+   "en": "A picture of a person is called a portrait."
+  }
+ },
+ {
+  "id": "art-landscape",
+  "emoji": "🏞️",
+  "level": 3,
+  "q": {
+   "bn": "পাহাড়, নদী বা মাঠের ছবিকে কী বলে?",
+   "en": "What do we call a picture of hills, rivers or fields?"
+  },
+  "a": {
+   "bn": "দৃশ্যছবি (ল্যান্ডস্কেপ)",
+   "en": "A landscape"
+  },
+  "d": {
+   "bn": [
+    "প্রতিকৃতি (পোর্ট্রেট)",
+    "কোলাজ",
+    "মূর্তি"
+   ],
+   "en": [
+    "A portrait",
+    "A collage",
+    "A statue"
+   ]
+  },
+  "why": {
+   "bn": "প্রকৃতির দৃশ্যের ছবিকে ল্যান্ডস্কেপ বলে।",
+   "en": "A picture of nature's view is a landscape."
+  }
+ },
+ {
+  "id": "art-square-sides",
+  "emoji": "🟦",
+  "level": 1,
+  "q": {
+   "bn": "বর্গের কয়টি বাহু?",
+   "en": "How many sides does a square have?"
+  },
+  "a": {
+   "bn": "৪টি",
+   "en": "4"
+  },
+  "d": {
+   "bn": [
+    "৩টি",
+    "৫টি",
+    "৬টি"
+   ],
+   "en": [
+    "3",
+    "5",
+    "6"
+   ]
+  },
+  "why": {
+   "bn": "বর্গের চারটি বাহুই সমান।",
+   "en": "A square has four equal sides."
+  }
+ },
+ {
+  "id": "art-star-points",
+  "emoji": "⭐",
+  "level": 1,
+  "q": {
+   "bn": "সাধারণ তারা ⭐-এর কয়টি ডগা থাকে?",
+   "en": "How many points does a usual star ⭐ have?"
+  },
+  "a": {
+   "bn": "৫টি",
+   "en": "5"
+  },
+  "d": {
+   "bn": [
+    "৩টি",
+    "৪টি",
+    "৮টি"
+   ],
+   "en": [
+    "3",
+    "4",
+    "8"
+   ]
+  },
+  "why": {
+   "bn": "এই তারাটির পাঁচটি ডগা।",
+   "en": "This star has five points."
+  }
+ },
+ {
+  "id": "art-honeycomb",
+  "emoji": "🐝",
+  "level": 3,
+  "q": {
+   "bn": "মৌচাকের ঘরগুলো কোন আকারের?",
+   "en": "What shape are the cells of a honeycomb?"
+  },
+  "a": {
+   "bn": "ষড়ভুজ (৬ বাহু)",
+   "en": "Hexagon (6 sides)"
+  },
+  "d": {
+   "bn": [
+    "বৃত্ত",
+    "ত্রিভুজ",
+    "বর্গ"
+   ],
+   "en": [
+    "Circle",
+    "Triangle",
+    "Square"
+   ]
+  },
+  "why": {
+   "bn": "ষড়ভুজ গায়ে গায়ে লেগে ফাঁক ছাড়া জায়গা ভরে ফেলে।",
+   "en": "Hexagons fit together without gaps."
+  }
+ },
+ {
+  "id": "art-pattern-dots",
+  "emoji": "🔵",
+  "level": 1,
+  "q": {
+   "bn": "🔵🔴🔵🔴🔵 — এরপর কোনটি?",
+   "en": "🔵🔴🔵🔴🔵 — what comes next?"
+  },
+  "a": {
+   "bn": "🔴",
+   "en": "🔴"
+  },
+  "d": {
+   "bn": [
+    "🔵",
+    "🟡",
+    "🟢"
+   ],
+   "en": [
+    "🔵",
+    "🟡",
+    "🟢"
+   ]
+  },
+  "why": {
+   "bn": "নকশা এভাবে বারবার ফিরে আসে।",
+   "en": "The pattern repeats again and again."
+  }
+ },
+ {
+  "id": "art-pattern-three",
+  "emoji": "🔺",
+  "level": 2,
+  "q": {
+   "bn": "🔺⬛⭕🔺⬛⭕🔺⬛ — এরপর কোনটি?",
+   "en": "🔺⬛⭕🔺⬛⭕🔺⬛ — what comes next?"
+  },
+  "a": {
+   "bn": "⭕",
+   "en": "⭕"
+  },
+  "d": {
+   "bn": [
+    "🔺",
+    "⬛",
+    "🟡"
+   ],
+   "en": [
+    "🔺",
+    "⬛",
+    "🟡"
+   ]
+  },
+  "why": {
+   "bn": "তিনটি আকার ঘুরেফিরে আসছে।",
+   "en": "Three shapes keep taking turns."
+  }
+ },
+ {
+  "id": "art-fold-heart",
+  "emoji": "❤️",
+  "level": 2,
+  "q": {
+   "bn": "হৃদয়ের আকার মাঝখান থেকে ভাঁজ করলে কী হয়?",
+   "en": "If you fold a heart shape down the middle, what happens?"
+  },
+  "a": {
+   "bn": "দুই দিক মিলে যায়",
+   "en": "Both sides match"
+  },
+  "d": {
+   "bn": [
+    "একদিক ছোট হয়",
+    "একদিক ছিঁড়ে যায়",
+    "কিছুই বোঝা যায় না"
+   ],
+   "en": [
+    "One side is smaller",
+    "One side tears",
+    "You cannot tell"
+   ]
+  },
+  "why": {
+   "bn": "দুই দিক একই রকম হলে তাকে প্রতিসম বলে।",
+   "en": "When both sides match, it is symmetrical."
+  }
+ },
+ {
+  "id": "art-dhol",
+  "emoji": "🥁",
+  "level": 1,
+  "q": {
+   "bn": "ঢোল কীভাবে বাজানো হয়?",
+   "en": "How is a dhol played?"
+  },
+  "a": {
+   "bn": "কাঠি বা হাত দিয়ে পিটিয়ে",
+   "en": "By hitting it with sticks or hands"
+  },
+  "d": {
+   "bn": [
+    "ফুঁ দিয়ে",
+    "তার টেনে",
+    "চাবি টিপে"
+   ],
+   "en": [
+    "By blowing",
+    "By plucking strings",
+    "By pressing keys"
+   ]
+  },
+  "why": {
+   "bn": "ঢোল পিটিয়ে বাজাতে হয়।",
+   "en": "A dhol is played by hitting it."
+  }
+ },
+ {
+  "id": "art-harmonium",
+  "emoji": "🎹",
+  "level": 3,
+  "q": {
+   "bn": "হারমোনিয়ামে সুর বের হয় কীভাবে?",
+   "en": "How does a harmonium make its sound?"
+  },
+  "a": {
+   "bn": "বাতাস পাম্প করে আর চাবি টিপে",
+   "en": "By pumping air and pressing keys"
+  },
+  "d": {
+   "bn": [
+    "ধনুক ঘষে",
+    "শুধু ফুঁ দিয়ে",
+    "পানি ঢেলে"
+   ],
+   "en": [
+    "By rubbing a bow",
+    "By only blowing",
+    "By pouring water"
+   ]
+  },
+  "why": {
+   "bn": "হারমোনিয়ামের ভেতরে বাতাস পাম্প করলে পর্দা কেঁপে সুর হয়।",
+   "en": "Pumped air makes the reeds inside vibrate and sing."
+  }
+ },
+ {
+  "id": "art-violin",
+  "emoji": "🎻",
+  "level": 3,
+  "q": {
+   "bn": "বেহালা বাজানো হয় কী দিয়ে?",
+   "en": "What do we use to play a violin?"
+  },
+  "a": {
+   "bn": "ধনুক (বো)",
+   "en": "A bow"
+  },
+  "d": {
+   "bn": [
+    "কাঠি",
+    "ফুঁ",
+    "চামচ"
+   ],
+   "en": [
+    "Sticks",
+    "Blowing",
+    "A spoon"
+   ]
+  },
+  "why": {
+   "bn": "ধনুক তারে ঘষলে বেহালা সুর তোলে।",
+   "en": "Drawing a bow across the strings makes the violin sing."
+  }
+ },
+ {
+  "id": "art-guitar",
+  "emoji": "🎸",
+  "level": 2,
+  "q": {
+   "bn": "গিটারে সুর বের হয় কীভাবে?",
+   "en": "How does a guitar make music?"
+  },
+  "a": {
+   "bn": "তার টেনে বা বাজিয়ে",
+   "en": "By strumming strings"
+  },
+  "d": {
+   "bn": [
+    "ফুঁ দিয়ে",
+    "ঢোলের মতো পিটিয়ে",
+    "পানিতে ডুবিয়ে"
+   ],
+   "en": [
+    "By blowing",
+    "By hitting like a drum",
+    "By dipping in water"
+   ]
+  },
+  "why": {
+   "bn": "গিটারের তার কাঁপলে সুর হয়।",
+   "en": "Strings shake and make music."
+  }
+ },
+ {
+  "id": "art-whisper",
+  "emoji": "🔊",
+  "level": 1,
+  "q": {
+   "bn": "ফিসফিস করে কথা বললে শব্দ কেমন হয়?",
+   "en": "What is a whisper like?"
+  },
+  "a": {
+   "bn": "খুব আস্তে",
+   "en": "Very quiet"
+  },
+  "d": {
+   "bn": [
+    "খুব জোরে",
+    "বজ্রের মতো",
+    "ঢোলের মতো"
+   ],
+   "en": [
+    "Very loud",
+    "Like thunder",
+    "Like a drum"
+   ]
+  },
+  "why": {
+   "bn": "ফিসফিস মানে নিচু গলায় আস্তে বলা।",
+   "en": "To whisper is to speak very softly."
+  }
+ },
+ {
+  "id": "art-clap-beat",
+  "emoji": "👏",
+  "level": 1,
+  "q": {
+   "bn": "গানের তাল বোঝার জন্য কী করা যায়?",
+   "en": "What can we do to feel the beat of a song?"
+  },
+  "a": {
+   "bn": "হাততালি দেওয়া",
+   "en": "Clap along"
+  },
+  "d": {
+   "bn": [
+    "ঘুমিয়ে পড়া",
+    "কান ঢাকা",
+    "দৌড়ে পালানো"
+   ],
+   "en": [
+    "Fall asleep",
+    "Cover our ears",
+    "Run away"
+   ]
+  },
+  "why": {
+   "bn": "তালে তালে হাততালি দিলে গান আরও মজার হয়।",
+   "en": "Clapping with the beat makes a song more fun."
+  }
+ },
+ {
+  "id": "art-baul-ektara",
+  "emoji": "🎶",
+  "level": 2,
+  "q": {
+   "bn": "বাউল গানের সঙ্গে সাধারণত কোন বাদ্যযন্ত্র বাজে?",
+   "en": "Which instrument often goes with Baul songs?"
+  },
+  "a": {
+   "bn": "একতারা",
+   "en": "The ektara"
+  },
+  "d": {
+   "bn": [
+    "পিয়ানো",
+    "ড্রাম সেট",
+    "ইলেকট্রিক গিটার"
+   ],
+   "en": [
+    "Piano",
+    "A drum kit",
+    "Electric guitar"
+   ]
+  },
+  "why": {
+   "bn": "বাউলেরা একতারা বাজিয়ে গান গায়।",
+   "en": "Bauls sing and play the ektara."
+  }
+ },
+ {
+  "id": "art-anthem",
+  "emoji": "🇧🇩",
+  "level": 1,
+  "q": {
+   "bn": "বাংলাদেশের জাতীয় সংগীত কোনটি?",
+   "en": "What is the national anthem of Bangladesh?"
+  },
+  "a": {
+   "bn": "আমার সোনার বাংলা",
+   "en": "Amar Shonar Bangla"
+  },
+  "d": {
+   "bn": [
+    "চল চল চল",
+    "ধনধান্য পুষ্পে ভরা",
+    "খাঁচার ভিতর অচিন পাখি"
+   ],
+   "en": [
+    "Chal Chal Chal",
+    "Dhono Dhanno Pushpe Bhora",
+    "Khanchar Bhitor Achin Pakhi"
+   ]
+  },
+  "why": {
+   "bn": "আমার সোনার বাংলা আমাদের প্রিয় জাতীয় সংগীত।",
+   "en": "Amar Shonar Bangla is our dear national anthem."
+  }
+ },
+ {
+  "id": "art-tagore",
+  "emoji": "📚",
+  "level": 3,
+  "q": {
+   "bn": "'গীতাঞ্জলি'র জন্য কে নোবেল পুরস্কার পেয়েছিলেন?",
+   "en": "Who won the Nobel Prize for 'Gitanjali'?"
+  },
+  "a": {
+   "bn": "রবীন্দ্রনাথ ঠাকুর",
+   "en": "Rabindranath Tagore"
+  },
+  "d": {
+   "bn": [
+    "কাজী নজরুল ইসলাম",
+    "জীবনানন্দ দাশ",
+    "সুকান্ত ভট্টাচার্য"
+   ],
+   "en": [
+    "Kazi Nazrul Islam",
+    "Jibanananda Das",
+    "Sukanta Bhattacharya"
+   ]
+  },
+  "why": {
+   "bn": "রবীন্দ্রনাথ ঠাকুর ১৯১৩ সালে সাহিত্যে নোবেল পেয়েছিলেন।",
+   "en": "Tagore won the Nobel Prize in Literature in 1913."
+  }
+ },
+ {
+  "id": "art-nazrul",
+  "emoji": "🎤",
+  "level": 3,
+  "q": {
+   "bn": "'বিদ্রোহী কবি' বলা হয় কাকে?",
+   "en": "Who is called the 'Rebel Poet'?"
+  },
+  "a": {
+   "bn": "কাজী নজরুল ইসলাম",
+   "en": "Kazi Nazrul Islam"
+  },
+  "d": {
+   "bn": [
+    "রবীন্দ্রনাথ ঠাকুর",
+    "জসীমউদ্দীন",
+    "মাইকেল মধুসূদন দত্ত"
+   ],
+   "en": [
+    "Rabindranath Tagore",
+    "Jasimuddin",
+    "Michael Madhusudan Dutt"
+   ]
+  },
+  "why": {
+   "bn": "নজরুল তাঁর তেজি কবিতা আর গানের জন্য বিখ্যাত।",
+   "en": "Nazrul is famous for his fiery poems and songs."
+  }
+ },
+ {
+  "id": "art-kite",
+  "emoji": "🪁",
+  "level": 1,
+  "q": {
+   "bn": "ঘুড়ি ওড়ে কীসের সাহায্যে?",
+   "en": "What helps a kite fly?"
+  },
+  "a": {
+   "bn": "বাতাস",
+   "en": "Wind"
+  },
+  "d": {
+   "bn": [
+    "পানি",
+    "মাটি",
+    "আগুন"
+   ],
+   "en": [
+    "Water",
+    "Soil",
+    "Fire"
+   ]
+  },
+  "why": {
+   "bn": "বাতাস ঘুড়িকে ওপরে ভাসিয়ে রাখে।",
+   "en": "Wind lifts a kite into the sky."
+  }
+ },
+ {
+  "id": "art-rickshaw-art",
+  "emoji": "🛺",
+  "level": 2,
+  "q": {
+   "bn": "বাংলাদেশের রিকশা কীসের জন্য বিখ্যাত?",
+   "en": "What are Bangladeshi rickshaws famous for?"
+  },
+  "a": {
+   "bn": "রঙিন ছবি আঁকা সাজের জন্য",
+   "en": "Their colourful painted art"
+  },
+  "d": {
+   "bn": [
+    "শুধু ধূসর রঙের জন্য",
+    "ডানা থাকার জন্য",
+    "পানিতে চলার জন্য"
+   ],
+   "en": [
+    "Being plain grey",
+    "Having wings",
+    "Driving on water"
+   ]
+  },
+  "why": {
+   "bn": "রিকশার পেছনে আর হুডে শিল্পীরা সুন্দর ছবি আঁকেন।",
+   "en": "Artists paint beautiful pictures on the back and hood of rickshaws."
+  }
+ },
+ {
+  "id": "art-weaver",
+  "emoji": "🧶",
+  "level": 2,
+  "q": {
+   "bn": "তাঁতি কী বোনেন?",
+   "en": "What does a weaver make?"
+  },
+  "a": {
+   "bn": "কাপড়",
+   "en": "Cloth"
+  },
+  "d": {
+   "bn": [
+    "মাটির হাঁড়ি",
+    "কাগজের নৌকা",
+    "লোহার পেরেক"
+   ],
+   "en": [
+    "Clay pots",
+    "Paper boats",
+    "Iron nails"
+   ]
+  },
+  "why": {
+   "bn": "তাঁতি সুতো দিয়ে কাপড় বোনেন।",
+   "en": "A weaver weaves thread into cloth."
+  }
+ },
+ {
+  "id": "art-jamdani",
+  "emoji": "🧵",
+  "level": 3,
+  "q": {
+   "bn": "ঢাকাই জামদানি কী?",
+   "en": "What is a Dhaka jamdani?"
+  },
+  "a": {
+   "bn": "নকশা বোনা সুন্দর শাড়ি",
+   "en": "A beautifully woven patterned sari"
+  },
+  "d": {
+   "bn": [
+    "এক ধরনের মিষ্টি",
+    "একটি বাদ্যযন্ত্র",
+    "একটি নৌকা"
+   ],
+   "en": [
+    "A kind of sweet",
+    "A musical instrument",
+    "A boat"
+   ]
+  },
+  "why": {
+   "bn": "জামদানির নকশা হাতে বোনা হয় — এটি বাংলার গর্ব।",
+   "en": "Jamdani patterns are woven by hand — a pride of Bengal."
+  }
+ },
+ {
+  "id": "art-patachitra",
+  "emoji": "🎨",
+  "level": 3,
+  "q": {
+   "bn": "পটচিত্র কী?",
+   "en": "What is a patachitra?"
+  },
+  "a": {
+   "bn": "গল্প বলা লম্বা আঁকা পট",
+   "en": "A long painted scroll that tells a story"
+  },
+  "d": {
+   "bn": [
+    "মাটির গান",
+    "ফুলের মালা",
+    "কাঠের নৌকা"
+   ],
+   "en": [
+    "A clay song",
+    "A flower garland",
+    "A wooden boat"
+   ]
+  },
+  "why": {
+   "bn": "পটুয়ারা পট দেখিয়ে গান গেয়ে গল্প বলেন।",
+   "en": "Patuas sing and show the scroll to tell a story."
+  }
+ },
+ {
+  "id": "art-terracotta",
+  "emoji": "🧱",
+  "level": 3,
+  "q": {
+   "bn": "টেরাকোটা কী দিয়ে তৈরি?",
+   "en": "What is terracotta made of?"
+  },
+  "a": {
+   "bn": "পোড়ামাটি",
+   "en": "Baked clay"
+  },
+  "d": {
+   "bn": [
+    "কাচ",
+    "কাপড়",
+    "কাগজ"
+   ],
+   "en": [
+    "Glass",
+    "Cloth",
+    "Paper"
+   ]
+  },
+  "why": {
+   "bn": "মাটিতে নকশা করে পুড়িয়ে টেরাকোটা হয়।",
+   "en": "Clay is shaped, then baked, to make terracotta."
+  }
+ },
+ {
+  "id": "art-sculptor",
+  "emoji": "🗿",
+  "level": 2,
+  "q": {
+   "bn": "ভাস্কর কী দিয়ে মূর্তি বানান?",
+   "en": "What can a sculptor make statues from?"
+  },
+  "a": {
+   "bn": "পাথর বা মাটি",
+   "en": "Stone or clay"
+  },
+  "d": {
+   "bn": [
+    "পানি",
+    "ধোঁয়া",
+    "আলো"
+   ],
+   "en": [
+    "Water",
+    "Smoke",
+    "Light"
+   ]
+  },
+  "why": {
+   "bn": "ভাস্কর পাথর কেটে বা মাটি দিয়ে মূর্তি গড়েন।",
+   "en": "A sculptor carves stone or shapes clay."
+  }
+ },
+ {
+  "id": "art-mural",
+  "emoji": "🏛️",
+  "level": 3,
+  "q": {
+   "bn": "দেয়ালে আঁকা বড় ছবিকে কী বলে?",
+   "en": "What do we call a big painting on a wall?"
+  },
+  "a": {
+   "bn": "দেয়ালচিত্র (মুরাল)",
+   "en": "A mural"
+  },
+  "d": {
+   "bn": [
+    "কোলাজ",
+    "প্রতিকৃতি",
+    "ফ্রেম"
+   ],
+   "en": [
+    "A collage",
+    "A portrait",
+    "A frame"
+   ]
+  },
+  "why": {
+   "bn": "দেয়ালচিত্র পথচারীরাও দেখতে পান।",
+   "en": "Everyone passing by can enjoy a mural."
+  }
+ },
+ {
+  "id": "art-canvas",
+  "emoji": "🖼️",
+  "level": 2,
+  "q": {
+   "bn": "তেলরঙে ছবি আঁকা হয় সাধারণত কীসের ওপর?",
+   "en": "What do artists often paint oil colours on?"
+  },
+  "a": {
+   "bn": "ক্যানভাস",
+   "en": "Canvas"
+  },
+  "d": {
+   "bn": [
+    "পানি",
+    "বালি",
+    "ধোঁয়া"
+   ],
+   "en": [
+    "Water",
+    "Sand",
+    "Smoke"
+   ]
+  },
+  "why": {
+   "bn": "ক্যানভাস শক্ত কাপড়, রং ধরে রাখে ভালো।",
+   "en": "Canvas is strong cloth that holds paint well."
+  }
+ },
+ {
+  "id": "art-crayon",
+  "emoji": "🖍️",
+  "level": 1,
+  "q": {
+   "bn": "ক্রেয়ন দিয়ে কী করা হয়?",
+   "en": "What do we do with crayons?"
+  },
+  "a": {
+   "bn": "রং করা",
+   "en": "Colouring in"
+  },
+  "d": {
+   "bn": [
+    "রান্না করা",
+    "গান গাওয়া",
+    "ঘুমানো"
+   ],
+   "en": [
+    "Cooking",
+    "Singing",
+    "Sleeping"
+   ]
+  },
+  "why": {
+   "bn": "ক্রেয়ন দিয়ে ছবিতে রং করা মজার।",
+   "en": "Colouring with crayons is fun."
+  }
+ },
+ {
+  "id": "art-camera",
+  "emoji": "📷",
+  "level": 2,
+  "q": {
+   "bn": "ক্যামেরা দিয়ে কী তোলা হয়?",
+   "en": "What do we take with a camera?"
+  },
+  "a": {
+   "bn": "ছবি (ফটো)",
+   "en": "Photographs"
+  },
+  "d": {
+   "bn": [
+    "গান",
+    "গল্প",
+    "রান্না"
+   ],
+   "en": [
+    "Songs",
+    "Stories",
+    "Meals"
+   ]
+  },
+  "why": {
+   "bn": "ক্যামেরা মুহূর্তের ছবি ধরে রাখে।",
+   "en": "A camera keeps a moment as a picture."
+  }
+ },
+ {
+  "id": "art-play",
+  "emoji": "🎭",
+  "level": 2,
+  "q": {
+   "bn": "মঞ্চে গল্প অভিনয় করে দেখানোকে কী বলে?",
+   "en": "What do we call acting out a story on a stage?"
+  },
+  "a": {
+   "bn": "নাটক",
+   "en": "A play (drama)"
+  },
+  "d": {
+   "bn": [
+    "রান্না",
+    "খেলাধুলা",
+    "ঘুম"
+   ],
+   "en": [
+    "Cooking",
+    "Sports",
+    "Sleep"
+   ]
+  },
+  "why": {
+   "bn": "নাটকে অভিনেতারা গল্পের চরিত্র হয়ে ওঠেন।",
+   "en": "In a play, actors become the characters of a story."
+  }
+ },
+ {
+  "id": "art-puppet",
+  "emoji": "🧸",
+  "level": 1,
+  "q": {
+   "bn": "পুতুলনাচে পুতুলকে কে নাচায়?",
+   "en": "Who makes a puppet dance?"
+  },
+  "a": {
+   "bn": "পুতুলওয়ালা",
+   "en": "A puppeteer"
+  },
+  "d": {
+   "bn": [
+    "বাতাস",
+    "চাঁদ",
+    "বৃষ্টি"
+   ],
+   "en": [
+    "The wind",
+    "The Moon",
+    "The rain"
+   ]
+  },
+  "why": {
+   "bn": "পুতুলওয়ালা সুতো বা হাত নেড়ে পুতুল নাচান।",
+   "en": "A puppeteer moves strings or hands to make it dance."
+  }
+ },
+ {
+  "id": "art-poem",
+  "emoji": "📜",
+  "level": 1,
+  "q": {
+   "bn": "ছন্দ মিলিয়ে লেখা লেখাকে কী বলে?",
+   "en": "What do we call writing with rhymes and rhythm?"
+  },
+  "a": {
+   "bn": "কবিতা",
+   "en": "A poem"
+  },
+  "d": {
+   "bn": [
+    "রান্নার রেসিপি",
+    "চিঠির ঠিকানা",
+    "খবর"
+   ],
+   "en": [
+    "A recipe",
+    "An address",
+    "The news"
+   ]
+  },
+  "why": {
+   "bn": "কবিতায় শব্দ ছন্দে ছন্দে সাজানো থাকে।",
+   "en": "A poem arranges words with rhythm."
+  }
+ },
+ {
+  "id": "art-sketch",
+  "emoji": "✏️",
+  "level": 1,
+  "q": {
+   "bn": "পেনসিল দিয়ে হালকা করে দ্রুত আঁকাকে কী বলে?",
+   "en": "What do we call a quick drawing made with a pencil?"
+  },
+  "a": {
+   "bn": "স্কেচ",
+   "en": "A sketch"
+  },
+  "d": {
+   "bn": [
+    "ধাঁধা",
+    "গল্প",
+    "গান"
+   ],
+   "en": [
+    "A riddle",
+    "A story",
+    "A song"
+   ]
+  },
+  "why": {
+   "bn": "স্কেচ মানে হালকা টানে আঁকা ছবি।",
+   "en": "A sketch is a quick, light drawing."
+  }
+ },
+ {
+  "id": "art-crane",
+  "emoji": "🕊️",
+  "level": 3,
+  "q": {
+   "bn": "জাপানে কাগজের কোন পাখি শান্তির প্রতীক?",
+   "en": "Which paper bird is a symbol of peace in Japan?"
+  },
+  "a": {
+   "bn": "সারস (ক্রেন)",
+   "en": "The crane"
+  },
+  "d": {
+   "bn": [
+    "কাক",
+    "চড়ুই",
+    "ময়ূর"
+   ],
+   "en": [
+    "The crow",
+    "The sparrow",
+    "The peacock"
+   ]
+  },
+  "why": {
+   "bn": "কাগজ ভাঁজ করে হাজার সারস বানানো শান্তির কামনা।",
+   "en": "Folding paper cranes is a wish for peace."
+  }
+ },
+ {
+  "id": "art-monet",
+  "emoji": "🪷",
+  "level": 3,
+  "q": {
+   "bn": "শাপলা বা পদ্মের পুকুরের ছবি এঁকে কে বিখ্যাত?",
+   "en": "Who is famous for painting water-lily ponds?"
+  },
+  "a": {
+   "bn": "ক্লদ মোনে",
+   "en": "Claude Monet"
+  },
+  "d": {
+   "bn": [
+    "ভিনসেন্ট ভ্যান গখ",
+    "লিওনার্দো দা ভিঞ্চি",
+    "পাবলো পিকাসো"
+   ],
+   "en": [
+    "Vincent van Gogh",
+    "Leonardo da Vinci",
+    "Pablo Picasso"
+   ]
+  },
+  "why": {
+   "bn": "মোনে তাঁর বাগানের জলপদ্ম বারবার এঁকেছেন।",
+   "en": "Monet painted the water lilies in his garden again and again."
+  }
+ },
+ {
+  "id": "art-zainul",
+  "emoji": "🎨",
+  "level": 3,
+  "q": {
+   "bn": "বাংলাদেশের চারুকলার পথিকৃৎ হিসেবে কাকে ডাকা হয়?",
+   "en": "Who is called a pioneer of art in Bangladesh?"
+  },
+  "a": {
+   "bn": "শিল্পাচার্য জয়নুল আবেদিন",
+   "en": "Shilpacharya Zainul Abedin"
+  },
+  "d": {
+   "bn": [
+    "রবীন্দ্রনাথ ঠাকুর",
+    "কাজী নজরুল ইসলাম",
+    "জসীমউদ্দীন"
+   ],
+   "en": [
+    "Rabindranath Tagore",
+    "Kazi Nazrul Islam",
+    "Jasimuddin"
+   ]
+  },
+  "why": {
+   "bn": "জয়নুল আবেদিন ঢাকায় চারুকলা প্রতিষ্ঠান গড়ে তুলেছিলেন।",
+   "en": "Zainul Abedin helped found the art institute in Dhaka."
+  }
+ },
+ {
+  "id": "art-boishakh",
+  "emoji": "🎉",
+  "level": 1,
+  "q": {
+   "bn": "পহেলা বৈশাখে মানুষ কোন রঙের পোশাক বেশি পরে?",
+   "en": "Which colours are common for Pohela Boishakh?"
+  },
+  "a": {
+   "bn": "লাল আর সাদা",
+   "en": "Red and white"
+  },
+  "d": {
+   "bn": [
+    "শুধু কালো",
+    "শুধু ধূসর",
+    "শুধু বাদামি"
+   ],
+   "en": [
+    "Only black",
+    "Only grey",
+    "Only brown"
+   ]
+  },
+  "why": {
+   "bn": "লাল-সাদা পোশাকে বাংলা নববর্ষ আরও রঙিন হয়।",
+   "en": "Red and white clothes make the Bengali New Year colourful."
+  }
+ },
+ {
+  "id": "art-colour-wheel",
+  "emoji": "🎡",
+  "level": 3,
+  "q": {
+   "bn": "রঙের চাকায় লালের ঠিক উল্টো দিকে কোন রং থাকে?",
+   "en": "On the colour wheel, which colour is opposite red?"
+  },
+  "a": {
+   "bn": "সবুজ",
+   "en": "Green"
+  },
+  "d": {
+   "bn": [
+    "কমলা",
+    "বেগুনি",
+    "নীল"
+   ],
+   "en": [
+    "Orange",
+    "Purple",
+    "Blue"
+   ]
+  },
+  "why": {
+   "bn": "উল্টো দিকের দুই রং পাশাপাশি রাখলে খুব উজ্জ্বল দেখায়।",
+   "en": "Opposite colours look very bright side by side."
+  }
+ },
+ {
+  "id": "art-add-white",
+  "emoji": "🌗",
+  "level": 2,
+  "q": {
+   "bn": "কোনো রঙের সঙ্গে সাদা মেশালে রংটি কেমন হয়?",
+   "en": "What happens to a colour when we add white?"
+  },
+  "a": {
+   "bn": "হালকা হয়",
+   "en": "It gets lighter"
+  },
+  "d": {
+   "bn": [
+    "গাঢ় হয়",
+    "উড়ে যায়",
+    "কালো হয়ে যায়"
+   ],
+   "en": [
+    "It gets darker",
+    "It flies away",
+    "It turns black"
+   ]
+  },
+  "why": {
+   "bn": "সাদা যত বেশি, রং তত হালকা।",
+   "en": "The more white, the lighter the colour."
+  }
+ },
+ {
+  "id": "art-wavy",
+  "emoji": "〰️",
+  "level": 1,
+  "q": {
+   "bn": "ঢেউয়ের মতো বাঁকা রেখাকে কী বলে?",
+   "en": "What do we call a wavy line?"
+  },
+  "a": {
+   "bn": "ঢেউ খেলানো রেখা",
+   "en": "A wavy line"
+  },
+  "d": {
+   "bn": [
+    "সোজা রেখা",
+    "বিন্দু",
+    "বৃত্ত"
+   ],
+   "en": [
+    "A straight line",
+    "A dot",
+    "A circle"
+   ]
+  },
+  "why": {
+   "bn": "ঢেউ খেলানো রেখা নদীর ঢেউয়ের মতো বাঁকে বাঁকে চলে।",
+   "en": "A wavy line bends like river waves."
+  }
  }
 ]

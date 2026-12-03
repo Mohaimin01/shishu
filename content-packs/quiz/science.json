@@ -810,5 +810,1687 @@
    "bn": "দোয়েল সুন্দর গান গায়।",
    "en": "The doel sings beautifully."
   }
+ },
+ {
+  "id": "sci-bat-mammal",
+  "emoji": "🦇",
+  "level": 3,
+  "q": {
+   "bn": "বাদুড় কোন ধরনের প্রাণী?",
+   "en": "What kind of animal is a bat?"
+  },
+  "a": {
+   "bn": "স্তন্যপায়ী প্রাণী",
+   "en": "A mammal"
+  },
+  "d": {
+   "bn": [
+    "পাখি",
+    "মাছ",
+    "পোকা"
+   ],
+   "en": [
+    "A bird",
+    "A fish",
+    "An insect"
+   ]
+  },
+  "why": {
+   "bn": "বাদুড় উড়তে পারে, কিন্তু সে বাচ্চাকে দুধ খাওয়ায়। তাই সে স্তন্যপায়ী।",
+   "en": "A bat can fly, but it feeds milk to its babies, so it is a mammal."
+  }
+ },
+ {
+  "id": "sci-spider-legs",
+  "emoji": "🕷️",
+  "level": 2,
+  "q": {
+   "bn": "মাকড়সার কয়টি পা?",
+   "en": "How many legs does a spider have?"
+  },
+  "a": {
+   "bn": "৮টি",
+   "en": "8"
+  },
+  "d": {
+   "bn": [
+    "৪টি",
+    "৬টি",
+    "১০টি"
+   ],
+   "en": [
+    "4",
+    "6",
+    "10"
+   ]
+  },
+  "why": {
+   "bn": "পোকার ৬টি পা, মাকড়সার ৮টি।",
+   "en": "Insects have 6 legs, spiders have 8."
+  }
+ },
+ {
+  "id": "sci-ant-legs",
+  "emoji": "🐜",
+  "level": 2,
+  "q": {
+   "bn": "পিঁপড়ার কয়টি পা?",
+   "en": "How many legs does an ant have?"
+  },
+  "a": {
+   "bn": "৬টি",
+   "en": "6"
+  },
+  "d": {
+   "bn": [
+    "৪টি",
+    "৮টি",
+    "২টি"
+   ],
+   "en": [
+    "4",
+    "8",
+    "2"
+   ]
+  },
+  "why": {
+   "bn": "সব পোকার ছয়টি পা থাকে।",
+   "en": "All insects have six legs."
+  }
+ },
+ {
+  "id": "sci-tadpole",
+  "emoji": "🐸",
+  "level": 3,
+  "q": {
+   "bn": "ব্যাঙাচি বড় হয়ে কী হয়?",
+   "en": "What does a tadpole grow into?"
+  },
+  "a": {
+   "bn": "ব্যাঙ",
+   "en": "A frog"
+  },
+  "d": {
+   "bn": [
+    "মাছ",
+    "সাপ",
+    "টিকটিকি"
+   ],
+   "en": [
+    "A fish",
+    "A snake",
+    "A lizard"
+   ]
+  },
+  "why": {
+   "bn": "ব্যাঙাচির লেজ ঝরে গিয়ে পা গজায়, তারপর সে ব্যাঙ হয়।",
+   "en": "A tadpole loses its tail and grows legs to become a frog."
+  }
+ },
+ {
+  "id": "sci-egg-chick",
+  "emoji": "🥚",
+  "level": 1,
+  "q": {
+   "bn": "মুরগির ডিম থেকে কী বের হয়?",
+   "en": "What comes out of a hen's egg?"
+  },
+  "a": {
+   "bn": "মুরগির ছানা",
+   "en": "A chick"
+  },
+  "d": {
+   "bn": [
+    "বিড়ালছানা",
+    "কুকুরছানা",
+    "মাছ"
+   ],
+   "en": [
+    "A kitten",
+    "A puppy",
+    "A fish"
+   ]
+  },
+  "why": {
+   "bn": "মুরগি ডিমে তা দিলে ছানা বের হয়।",
+   "en": "A hen keeps her eggs warm until the chicks hatch."
+  }
+ },
+ {
+  "id": "sci-camel-hump",
+  "emoji": "🐪",
+  "level": 3,
+  "q": {
+   "bn": "উটের কুঁজে কী জমা থাকে?",
+   "en": "What does a camel store in its hump?"
+  },
+  "a": {
+   "bn": "চর্বি",
+   "en": "Fat"
+  },
+  "d": {
+   "bn": [
+    "পানি",
+    "বালি",
+    "দুধ"
+   ],
+   "en": [
+    "Water",
+    "Sand",
+    "Milk"
+   ]
+  },
+  "why": {
+   "bn": "খাবার না পেলে কুঁজের চর্বি উটকে শক্তি দেয়।",
+   "en": "Hump fat gives a camel energy when food is hard to find."
+  }
+ },
+ {
+  "id": "sci-national-animal",
+  "emoji": "🐅",
+  "level": 1,
+  "q": {
+   "bn": "বাংলাদেশের জাতীয় পশু কোনটি?",
+   "en": "What is the national animal of Bangladesh?"
+  },
+  "a": {
+   "bn": "রয়েল বেঙ্গল টাইগার",
+   "en": "Royal Bengal tiger"
+  },
+  "d": {
+   "bn": [
+    "হাতি",
+    "হরিণ",
+    "সিংহ"
+   ],
+   "en": [
+    "Elephant",
+    "Deer",
+    "Lion"
+   ]
+  },
+  "why": {
+   "bn": "সুন্দরবনে রয়েল বেঙ্গল টাইগার থাকে।",
+   "en": "Royal Bengal tigers live in the Sundarbans."
+  }
+ },
+ {
+  "id": "sci-sundarbans",
+  "emoji": "🌳",
+  "level": 2,
+  "q": {
+   "bn": "সুন্দরবন কোন ধরনের বন?",
+   "en": "What kind of forest is the Sundarbans?"
+  },
+  "a": {
+   "bn": "ম্যানগ্রোভ বন",
+   "en": "A mangrove forest"
+  },
+  "d": {
+   "bn": [
+    "মরুভূমির বন",
+    "পাহাড়ি বন",
+    "বরফের বন"
+   ],
+   "en": [
+    "A desert forest",
+    "A mountain forest",
+    "A snow forest"
+   ]
+  },
+  "why": {
+   "bn": "সুন্দরবনের গাছ জোয়ার-ভাটার নোনা পানিতে জন্মায়।",
+   "en": "Mangrove trees grow in salty tidal water."
+  }
+ },
+ {
+  "id": "sci-national-fruit",
+  "emoji": "🍈",
+  "level": 1,
+  "q": {
+   "bn": "বাংলাদেশের জাতীয় ফল কোনটি?",
+   "en": "Which is the national fruit of Bangladesh?"
+  },
+  "a": {
+   "bn": "কাঁঠাল",
+   "en": "Jackfruit"
+  },
+  "d": {
+   "bn": [
+    "আম",
+    "কলা",
+    "লিচু"
+   ],
+   "en": [
+    "Mango",
+    "Banana",
+    "Lychee"
+   ]
+  },
+  "why": {
+   "bn": "কাঁঠাল অনেক বড় ফল হয়।",
+   "en": "A jackfruit can grow very big."
+  }
+ },
+ {
+  "id": "sci-seed-grows",
+  "emoji": "🌰",
+  "level": 1,
+  "q": {
+   "bn": "বীজ থেকে কী গজায়?",
+   "en": "What grows from a seed?"
+  },
+  "a": {
+   "bn": "নতুন চারা",
+   "en": "A new plant"
+  },
+  "d": {
+   "bn": [
+    "পাথর",
+    "প্লাস্টিক",
+    "বরফ"
+   ],
+   "en": [
+    "A stone",
+    "Plastic",
+    "Ice"
+   ]
+  },
+  "why": {
+   "bn": "বীজ পানি আর মাটি পেলে চারা হয়ে ওঠে।",
+   "en": "With water and soil, a seed grows into a new plant."
+  }
+ },
+ {
+  "id": "sci-roots",
+  "emoji": "🌿",
+  "level": 2,
+  "q": {
+   "bn": "গাছের শিকড় কী করে?",
+   "en": "What do a plant's roots do?"
+  },
+  "a": {
+   "bn": "মাটি থেকে পানি টেনে নেয়",
+   "en": "Take in water from the soil"
+  },
+  "d": {
+   "bn": [
+    "ফুল ফোটায়",
+    "গান গায়",
+    "আলো বানায়"
+   ],
+   "en": [
+    "Make flowers",
+    "Sing songs",
+    "Make light"
+   ]
+  },
+  "why": {
+   "bn": "শিকড় গাছকে মাটিতে ধরে রাখে আর পানি দেয়।",
+   "en": "Roots hold the plant in the soil and drink water."
+  }
+ },
+ {
+  "id": "sci-leaves-food",
+  "emoji": "🍃",
+  "level": 2,
+  "q": {
+   "bn": "গাছের কোন অংশ সূর্যের আলো থেকে খাবার বানায়?",
+   "en": "Which part of a plant makes food from sunlight?"
+  },
+  "a": {
+   "bn": "পাতা",
+   "en": "Leaves"
+  },
+  "d": {
+   "bn": [
+    "শিকড়",
+    "কাণ্ড",
+    "কাঁটা"
+   ],
+   "en": [
+    "Roots",
+    "Stem",
+    "Thorns"
+   ]
+  },
+  "why": {
+   "bn": "পাতার সবুজ রং আলো ধরে খাবার বানায়।",
+   "en": "The green in leaves catches light to make food."
+  }
+ },
+ {
+  "id": "sci-apple-seeds",
+  "emoji": "🍎",
+  "level": 1,
+  "q": {
+   "bn": "আপেলের ভেতরে কী থাকে?",
+   "en": "What is inside an apple?"
+  },
+  "a": {
+   "bn": "বীজ",
+   "en": "Seeds"
+  },
+  "d": {
+   "bn": [
+    "পাথর",
+    "ডিম",
+    "কাগজ"
+   ],
+   "en": [
+    "Stones",
+    "Eggs",
+    "Paper"
+   ]
+  },
+  "why": {
+   "bn": "ফলের ভেতরের বীজ থেকে নতুন গাছ হয়।",
+   "en": "New trees grow from the seeds inside fruit."
+  }
+ },
+ {
+  "id": "sci-trees-oxygen",
+  "emoji": "🌳",
+  "level": 2,
+  "q": {
+   "bn": "গাছ আমাদের জন্য কোন বাতাস ছাড়ে?",
+   "en": "Which gas do trees give out for us to breathe?"
+  },
+  "a": {
+   "bn": "অক্সিজেন",
+   "en": "Oxygen"
+  },
+  "d": {
+   "bn": [
+    "ধোঁয়া",
+    "গ্যাসের গন্ধ",
+    "কাদা"
+   ],
+   "en": [
+    "Smoke",
+    "A gas smell",
+    "Mud"
+   ]
+  },
+  "why": {
+   "bn": "গাছ পাতা দিয়ে অক্সিজেন ছাড়ে, যা আমরা শ্বাসে নিই।",
+   "en": "Trees give out oxygen through their leaves, and we breathe it in."
+  }
+ },
+ {
+  "id": "sci-bones",
+  "emoji": "🦴",
+  "level": 2,
+  "q": {
+   "bn": "আমাদের শরীরকে শক্ত আর সোজা রাখে কোনটি?",
+   "en": "What keeps our body strong and upright?"
+  },
+  "a": {
+   "bn": "হাড়",
+   "en": "Bones"
+  },
+  "d": {
+   "bn": [
+    "চুল",
+    "নখ",
+    "ফুসফুস"
+   ],
+   "en": [
+    "Hair",
+    "Nails",
+    "Lungs"
+   ]
+  },
+  "why": {
+   "bn": "হাড় আমাদের শরীরের কাঠামো।",
+   "en": "Bones are the frame of our body."
+  }
+ },
+ {
+  "id": "sci-eyes-see",
+  "emoji": "👁️",
+  "level": 1,
+  "q": {
+   "bn": "আমরা কী দিয়ে দেখি?",
+   "en": "What do we see with?"
+  },
+  "a": {
+   "bn": "চোখ",
+   "en": "Eyes"
+  },
+  "d": {
+   "bn": [
+    "কান",
+    "নাক",
+    "জিভ"
+   ],
+   "en": [
+    "Ears",
+    "Nose",
+    "Tongue"
+   ]
+  },
+  "why": {
+   "bn": "চোখ আলো ধরে আমাদের দেখতে দেয়।",
+   "en": "Our eyes catch light so we can see."
+  }
+ },
+ {
+  "id": "sci-ears-hear",
+  "emoji": "👂",
+  "level": 1,
+  "q": {
+   "bn": "আমরা কী দিয়ে শুনি?",
+   "en": "What do we hear with?"
+  },
+  "a": {
+   "bn": "কান",
+   "en": "Ears"
+  },
+  "d": {
+   "bn": [
+    "চোখ",
+    "হাত",
+    "পা"
+   ],
+   "en": [
+    "Eyes",
+    "Hands",
+    "Feet"
+   ]
+  },
+  "why": {
+   "bn": "কান শব্দ ধরে মস্তিষ্কে পাঠায়।",
+   "en": "Ears catch sounds and send them to the brain."
+  }
+ },
+ {
+  "id": "sci-tongue-taste",
+  "emoji": "👅",
+  "level": 1,
+  "q": {
+   "bn": "স্বাদ বুঝি কোনটি দিয়ে?",
+   "en": "What do we taste with?"
+  },
+  "a": {
+   "bn": "জিভ",
+   "en": "Tongue"
+  },
+  "d": {
+   "bn": [
+    "কান",
+    "চোখ",
+    "কনুই"
+   ],
+   "en": [
+    "Ears",
+    "Eyes",
+    "Elbow"
+   ]
+  },
+  "why": {
+   "bn": "জিভ মিষ্টি, টক, নোনতা আর তেতো স্বাদ চেনে।",
+   "en": "The tongue knows sweet, sour, salty and bitter."
+  }
+ },
+ {
+  "id": "sci-baby-teeth",
+  "emoji": "🦷",
+  "level": 2,
+  "q": {
+   "bn": "দুধদাঁত পড়ে গেলে কী গজায়?",
+   "en": "What grows after baby teeth fall out?"
+  },
+  "a": {
+   "bn": "নতুন স্থায়ী দাঁত",
+   "en": "New permanent teeth"
+  },
+  "d": {
+   "bn": [
+    "আরও দুধদাঁত",
+    "পাথরের দাঁত",
+    "কিছুই না"
+   ],
+   "en": [
+    "More baby teeth",
+    "Stone teeth",
+    "Nothing at all"
+   ]
+  },
+  "why": {
+   "bn": "স্থায়ী দাঁত সারা জীবনের জন্য, তাই তার যত্ন নিতে হবে।",
+   "en": "Permanent teeth must last a lifetime, so we take good care of them."
+  }
+ },
+ {
+  "id": "sci-sweets-teeth",
+  "emoji": "🍬",
+  "level": 2,
+  "q": {
+   "bn": "বেশি মিষ্টি খেলে কীসের ক্ষতি হতে পারে?",
+   "en": "What can too many sweets harm?"
+  },
+  "a": {
+   "bn": "দাঁত",
+   "en": "Teeth"
+  },
+  "d": {
+   "bn": [
+    "নখ",
+    "চুল",
+    "কনুই"
+   ],
+   "en": [
+    "Nails",
+    "Hair",
+    "Elbows"
+   ]
+  },
+  "why": {
+   "bn": "মিষ্টি খেয়ে ব্রাশ না করলে দাঁতে পোকা ধরতে পারে।",
+   "en": "Sweets left on teeth can cause holes called cavities."
+  }
+ },
+ {
+  "id": "sci-wash-hands",
+  "emoji": "🧼",
+  "level": 1,
+  "q": {
+   "bn": "খাওয়ার আগে কী করা উচিত?",
+   "en": "What should we do before eating?"
+  },
+  "a": {
+   "bn": "সাবান দিয়ে হাত ধোয়া",
+   "en": "Wash hands with soap"
+  },
+  "d": {
+   "bn": [
+    "জুতো খোলা",
+    "চুল আঁচড়ানো",
+    "গান শোনা"
+   ],
+   "en": [
+    "Take off shoes",
+    "Comb hair",
+    "Listen to a song"
+   ]
+  },
+  "why": {
+   "bn": "সাবানে হাত ধুলে জীবাণু চলে যায়।",
+   "en": "Soap washes germs away."
+  }
+ },
+ {
+  "id": "sci-enough-sleep",
+  "emoji": "😴",
+  "level": 1,
+  "q": {
+   "bn": "শরীর ভালো থাকতে কী দরকার?",
+   "en": "What helps our body stay healthy?"
+  },
+  "a": {
+   "bn": "পর্যাপ্ত ঘুম",
+   "en": "Enough sleep"
+  },
+  "d": {
+   "bn": [
+    "সারারাত জেগে থাকা",
+    "শুধু মিষ্টি খাওয়া",
+    "কখনো না খেলা"
+   ],
+   "en": [
+    "Staying up all night",
+    "Eating only sweets",
+    "Never playing"
+   ]
+  },
+  "why": {
+   "bn": "ঘুমের সময় শরীর বিশ্রাম নেয় আর বড় হয়।",
+   "en": "Our body rests and grows while we sleep."
+  }
+ },
+ {
+  "id": "sci-best-drink",
+  "emoji": "🥤",
+  "level": 1,
+  "q": {
+   "bn": "রোজ কোন পানীয় সবচেয়ে ভালো?",
+   "en": "Which drink is best for every day?"
+  },
+  "a": {
+   "bn": "পানি",
+   "en": "Water"
+  },
+  "d": {
+   "bn": [
+    "কোল্ড ড্রিংক",
+    "বেশি চিনির শরবত",
+    "বেশি চিনির চা"
+   ],
+   "en": [
+    "Fizzy drinks",
+    "Very sugary juice",
+    "Very sugary tea"
+   ]
+  },
+  "why": {
+   "bn": "পানি শরীরকে সতেজ রাখে, আর দাঁতেরও ক্ষতি করে না।",
+   "en": "Water keeps us fresh and is kind to our teeth."
+  }
+ },
+ {
+  "id": "sci-heart-run",
+  "emoji": "💓",
+  "level": 2,
+  "q": {
+   "bn": "দৌড়ালে হৃৎপিণ্ড কেমন চলে?",
+   "en": "What does your heart do when you run?"
+  },
+  "a": {
+   "bn": "আরও জোরে ধুকধুক করে",
+   "en": "Beats faster"
+  },
+  "d": {
+   "bn": [
+    "বন্ধ হয়ে যায়",
+    "ঘুমিয়ে পড়ে",
+    "থেমে থাকে"
+   ],
+   "en": [
+    "Stops",
+    "Falls asleep",
+    "Stays still"
+   ]
+  },
+  "why": {
+   "bn": "দৌড়ালে শরীর বেশি অক্সিজেন চায়, তাই হৃৎপিণ্ড দ্রুত চলে।",
+   "en": "When we run, the body needs more oxygen, so the heart beats faster."
+  }
+ },
+ {
+  "id": "sci-sun-rises",
+  "emoji": "🌅",
+  "level": 1,
+  "q": {
+   "bn": "সূর্য কোন দিকে ওঠে?",
+   "en": "In which direction does the Sun rise?"
+  },
+  "a": {
+   "bn": "পূর্ব",
+   "en": "East"
+  },
+  "d": {
+   "bn": [
+    "পশ্চিম",
+    "উত্তর",
+    "দক্ষিণ"
+   ],
+   "en": [
+    "West",
+    "North",
+    "South"
+   ]
+  },
+  "why": {
+   "bn": "সূর্য পূর্ব দিকে ওঠে।",
+   "en": "The Sun rises in the east."
+  }
+ },
+ {
+  "id": "sci-sun-sets",
+  "emoji": "🌇",
+  "level": 1,
+  "q": {
+   "bn": "সূর্য কোন দিকে ডোবে?",
+   "en": "In which direction does the Sun set?"
+  },
+  "a": {
+   "bn": "পশ্চিম",
+   "en": "West"
+  },
+  "d": {
+   "bn": [
+    "পূর্ব",
+    "উত্তর",
+    "দক্ষিণ"
+   ],
+   "en": [
+    "East",
+    "North",
+    "South"
+   ]
+  },
+  "why": {
+   "bn": "সূর্য পশ্চিম দিকে ডোবে।",
+   "en": "The Sun sets in the west."
+  }
+ },
+ {
+  "id": "sci-nearest-star",
+  "emoji": "⭐",
+  "level": 2,
+  "q": {
+   "bn": "পৃথিবীর সবচেয়ে কাছের তারা কোনটি?",
+   "en": "Which star is closest to the Earth?"
+  },
+  "a": {
+   "bn": "সূর্য",
+   "en": "The Sun"
+  },
+  "d": {
+   "bn": [
+    "চাঁদ",
+    "শুক্র",
+    "ধ্রুবতারা"
+   ],
+   "en": [
+    "The Moon",
+    "Venus",
+    "The North Star"
+   ]
+  },
+  "why": {
+   "bn": "সূর্যও একটি তারা, আর সে আমাদের সবচেয়ে কাছে।",
+   "en": "The Sun is a star too, and it is the closest one to us."
+  }
+ },
+ {
+  "id": "sci-moon-orbit",
+  "emoji": "🌙",
+  "level": 3,
+  "q": {
+   "bn": "চাঁদ কিসের চারদিকে ঘোরে?",
+   "en": "What does the Moon travel around?"
+  },
+  "a": {
+   "bn": "পৃথিবী",
+   "en": "The Earth"
+  },
+  "d": {
+   "bn": [
+    "সূর্য",
+    "মঙ্গল",
+    "শনি"
+   ],
+   "en": [
+    "The Sun",
+    "Mars",
+    "Saturn"
+   ]
+  },
+  "why": {
+   "bn": "চাঁদ পৃথিবীর চারদিকে ঘোরে।",
+   "en": "The Moon travels around the Earth."
+  }
+ },
+ {
+  "id": "sci-earth-orbit",
+  "emoji": "🌍",
+  "level": 3,
+  "q": {
+   "bn": "পৃথিবী কিসের চারদিকে ঘোরে?",
+   "en": "What does the Earth travel around?"
+  },
+  "a": {
+   "bn": "সূর্য",
+   "en": "The Sun"
+  },
+  "d": {
+   "bn": [
+    "চাঁদ",
+    "মঙ্গল",
+    "বৃহস্পতি"
+   ],
+   "en": [
+    "The Moon",
+    "Mars",
+    "Jupiter"
+   ]
+  },
+  "why": {
+   "bn": "পৃথিবী সূর্যের চারদিকে ঘোরে।",
+   "en": "The Earth travels around the Sun."
+  }
+ },
+ {
+  "id": "sci-one-year",
+  "emoji": "📅",
+  "level": 3,
+  "q": {
+   "bn": "পৃথিবী সূর্যকে একবার ঘুরে আসতে কতদিন নেয়?",
+   "en": "How long does the Earth take to go around the Sun once?"
+  },
+  "a": {
+   "bn": "এক বছর",
+   "en": "One year"
+  },
+  "d": {
+   "bn": [
+    "এক দিন",
+    "এক সপ্তাহ",
+    "এক মাস"
+   ],
+   "en": [
+    "One day",
+    "One week",
+    "One month"
+   ]
+  },
+  "why": {
+   "bn": "সূর্যের চারদিকে একবার ঘুরতে পৃথিবীর এক বছর লাগে।",
+   "en": "One trip around the Sun takes one year."
+  }
+ },
+ {
+  "id": "sci-closest-planet",
+  "emoji": "🪐",
+  "level": 3,
+  "q": {
+   "bn": "সূর্যের সবচেয়ে কাছের গ্রহ কোনটি?",
+   "en": "Which planet is closest to the Sun?"
+  },
+  "a": {
+   "bn": "বুধ",
+   "en": "Mercury"
+  },
+  "d": {
+   "bn": [
+    "শুক্র",
+    "পৃথিবী",
+    "মঙ্গল"
+   ],
+   "en": [
+    "Venus",
+    "Earth",
+    "Mars"
+   ]
+  },
+  "why": {
+   "bn": "বুধ সূর্যের সবচেয়ে কাছে থাকে।",
+   "en": "Mercury is the closest planet to the Sun."
+  }
+ },
+ {
+  "id": "sci-astronaut",
+  "emoji": "🧑‍🚀",
+  "level": 2,
+  "q": {
+   "bn": "মহাকাশে যাওয়া মানুষকে কী বলে?",
+   "en": "What do we call a person who travels in space?"
+  },
+  "a": {
+   "bn": "মহাকাশচারী",
+   "en": "An astronaut"
+  },
+  "d": {
+   "bn": [
+    "নাবিক",
+    "বাসচালক",
+    "জাদুকর"
+   ],
+   "en": [
+    "A sailor",
+    "A bus driver",
+    "A magician"
+   ]
+  },
+  "why": {
+   "bn": "মহাকাশচারীরা রকেটে চড়ে মহাকাশে যান।",
+   "en": "Astronauts ride rockets into space."
+  }
+ },
+ {
+  "id": "sci-gravity",
+  "emoji": "🍎",
+  "level": 3,
+  "q": {
+   "bn": "আপেল গাছ থেকে নিচে পড়ে কেন?",
+   "en": "Why does an apple fall down from a tree?"
+  },
+  "a": {
+   "bn": "পৃথিবী তাকে নিজের দিকে টানে",
+   "en": "The Earth pulls it down"
+  },
+  "d": {
+   "bn": [
+    "বাতাস তাকে ঠেলে নামায়",
+    "আপেল নিজে লাফ দেয়",
+    "চাঁদ তাকে টানে"
+   ],
+   "en": [
+    "The wind pushes it down",
+    "The apple jumps by itself",
+    "The Moon pulls it"
+   ]
+  },
+  "why": {
+   "bn": "পৃথিবীর এই টানকে মাধ্যাকর্ষণ বলে।",
+   "en": "The Earth's pull is called gravity."
+  }
+ },
+ {
+  "id": "sci-lightning-safety",
+  "emoji": "⚡",
+  "level": 2,
+  "q": {
+   "bn": "বজ্রপাতের সময় কোথায় থাকা নিরাপদ?",
+   "en": "Where is it safe to be during lightning?"
+  },
+  "a": {
+   "bn": "পাকা ঘরের ভেতরে",
+   "en": "Inside a strong building"
+  },
+  "d": {
+   "bn": [
+    "খোলা মাঠে",
+    "বড় গাছের নিচে",
+    "পুকুরের পানিতে"
+   ],
+   "en": [
+    "In an open field",
+    "Under a tall tree",
+    "In a pond"
+   ]
+  },
+  "why": {
+   "bn": "বজ্রপাতের সময় ঘরের ভেতরে থাকো, মাঠ আর গাছ থেকে দূরে।",
+   "en": "During lightning, stay indoors, away from fields and trees."
+  }
+ },
+ {
+  "id": "sci-cyclone-warning",
+  "emoji": "🌀",
+  "level": 3,
+  "q": {
+   "bn": "ঘূর্ণিঝড়ের সংকেত শুনলে কী করা ভালো?",
+   "en": "What should we do when we hear a cyclone warning?"
+  },
+  "a": {
+   "bn": "নিরাপদ আশ্রয়ে যাওয়া",
+   "en": "Go to a safe shelter"
+  },
+  "d": {
+   "bn": [
+    "নদীর ধারে বেড়াতে যাওয়া",
+    "ছাদে উঠে দেখা",
+    "বাইরে খেলা করা"
+   ],
+   "en": [
+    "Go for a walk by the river",
+    "Climb up to watch",
+    "Play outside"
+   ]
+  },
+  "why": {
+   "bn": "সংকেত পেলে বড়দের সঙ্গে আশ্রয়কেন্দ্রে চলে যাওয়াই নিরাপদ।",
+   "en": "After a warning, going to a shelter with grown-ups keeps us safe."
+  }
+ },
+ {
+  "id": "sci-boil-water",
+  "emoji": "🫖",
+  "level": 2,
+  "q": {
+   "bn": "অপরিষ্কার পানি কেন ফুটিয়ে খাওয়া ভালো?",
+   "en": "Why is it good to boil water that may not be clean?"
+  },
+  "a": {
+   "bn": "জীবাণু মরে যায়",
+   "en": "It kills germs"
+  },
+  "d": {
+   "bn": [
+    "মিষ্টি হয়",
+    "রঙিন হয়",
+    "ঠান্ডা হয়"
+   ],
+   "en": [
+    "It gets sweet",
+    "It gets colourful",
+    "It gets cold"
+   ]
+  },
+  "why": {
+   "bn": "ফুটন্ত পানিতে জীবাণু মরে যায়।",
+   "en": "Germs die in boiling water."
+  }
+ },
+ {
+  "id": "sci-winter-clothes",
+  "emoji": "❄️",
+  "level": 1,
+  "q": {
+   "bn": "শীতে আমরা কী পরি?",
+   "en": "What do we wear when it is cold?"
+  },
+  "a": {
+   "bn": "গরম কাপড়",
+   "en": "Warm clothes"
+  },
+  "d": {
+   "bn": [
+    "সাঁতারের পোশাক",
+    "শুধু স্যান্ডেল",
+    "কিছুই না"
+   ],
+   "en": [
+    "A swimsuit",
+    "Only sandals",
+    "Nothing"
+   ]
+  },
+  "why": {
+   "bn": "গরম কাপড় আমাদের শরীর উষ্ণ রাখে।",
+   "en": "Warm clothes keep our body warm."
+  }
+ },
+ {
+  "id": "sci-six-seasons",
+  "emoji": "🍂",
+  "level": 3,
+  "q": {
+   "bn": "বাংলাদেশে প্রচলিত ঋতু কয়টি?",
+   "en": "How many seasons does Bangladesh traditionally have?"
+  },
+  "a": {
+   "bn": "৬টি",
+   "en": "6"
+  },
+  "d": {
+   "bn": [
+    "২টি",
+    "৩টি",
+    "৪টি"
+   ],
+   "en": [
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  "why": {
+   "bn": "গ্রীষ্ম, বর্ষা, শরৎ, হেমন্ত, শীত আর বসন্ত — ছয় ঋতু।",
+   "en": "Summer, monsoon, autumn, late autumn, winter and spring: six seasons."
+  }
+ },
+ {
+  "id": "sci-liquid",
+  "emoji": "🥛",
+  "level": 2,
+  "q": {
+   "bn": "কোনটি তরল?",
+   "en": "Which one is a liquid?"
+  },
+  "a": {
+   "bn": "দুধ",
+   "en": "Milk"
+  },
+  "d": {
+   "bn": [
+    "পাথর",
+    "কাঠ",
+    "লোহা"
+   ],
+   "en": [
+    "Stone",
+    "Wood",
+    "Iron"
+   ]
+  },
+  "why": {
+   "bn": "তরল জিনিস ঢেলে দেওয়া যায়।",
+   "en": "A liquid can be poured."
+  }
+ },
+ {
+  "id": "sci-gas",
+  "emoji": "💨",
+  "level": 2,
+  "q": {
+   "bn": "কোনটি গ্যাস?",
+   "en": "Which one is a gas?"
+  },
+  "a": {
+   "bn": "বাতাস",
+   "en": "Air"
+  },
+  "d": {
+   "bn": [
+    "পানি",
+    "বরফ",
+    "মাটি"
+   ],
+   "en": [
+    "Water",
+    "Ice",
+    "Soil"
+   ]
+  },
+  "why": {
+   "bn": "বাতাস গ্যাস, তাই আমরা তাকে দেখতে পাই না।",
+   "en": "Air is a gas, so we usually cannot see it."
+  }
+ },
+ {
+  "id": "sci-sinks",
+  "emoji": "⚓",
+  "level": 2,
+  "q": {
+   "bn": "কোনটি পানিতে ডুবে যায়?",
+   "en": "Which one sinks in water?"
+  },
+  "a": {
+   "bn": "পাথর",
+   "en": "A stone"
+  },
+  "d": {
+   "bn": [
+    "কাঠের টুকরো",
+    "শুকনো পাতা",
+    "ফাঁপা প্লাস্টিকের বল"
+   ],
+   "en": [
+    "A piece of wood",
+    "A dry leaf",
+    "A hollow plastic ball"
+   ]
+  },
+  "why": {
+   "bn": "পাথর ভারী, তাই পানিতে ডুবে যায়।",
+   "en": "A stone is heavy for its size, so it sinks."
+  }
+ },
+ {
+  "id": "sci-ice-cream-sun",
+  "emoji": "🍦",
+  "level": 1,
+  "q": {
+   "bn": "রোদে রাখলে আইসক্রিমের কী হয়?",
+   "en": "What happens to ice cream in the hot sun?"
+  },
+  "a": {
+   "bn": "গলে যায়",
+   "en": "It melts"
+  },
+  "d": {
+   "bn": [
+    "আরও শক্ত হয়",
+    "ফুল ফোটে",
+    "উড়ে যায়"
+   ],
+   "en": [
+    "It gets harder",
+    "It blooms",
+    "It flies away"
+   ]
+  },
+  "why": {
+   "bn": "গরমে ঠান্ডা জিনিস গলে যায়।",
+   "en": "Heat melts cold things."
+  }
+ },
+ {
+  "id": "sci-water-freezes",
+  "emoji": "🥶",
+  "level": 1,
+  "q": {
+   "bn": "পানি খুব ঠান্ডা হলে কী হয়?",
+   "en": "What happens when water gets very cold?"
+  },
+  "a": {
+   "bn": "বরফ হয়",
+   "en": "It becomes ice"
+  },
+  "d": {
+   "bn": [
+    "ধোঁয়া হয়",
+    "তেল হয়",
+    "মাটি হয়"
+   ],
+   "en": [
+    "It becomes smoke",
+    "It becomes oil",
+    "It becomes soil"
+   ]
+  },
+  "why": {
+   "bn": "খুব ঠান্ডায় পানি জমে বরফ হয়।",
+   "en": "Very cold water freezes into ice."
+  }
+ },
+ {
+  "id": "sci-sound-made",
+  "emoji": "🔔",
+  "level": 3,
+  "q": {
+   "bn": "শব্দ কীভাবে তৈরি হয়?",
+   "en": "How is sound made?"
+  },
+  "a": {
+   "bn": "কিছু কেঁপে উঠলে",
+   "en": "When something vibrates"
+  },
+  "d": {
+   "bn": [
+    "আলো জ্বললে",
+    "ঠান্ডা লাগলে",
+    "কিছু স্থির থাকলে"
+   ],
+   "en": [
+    "When light shines",
+    "When it is cold",
+    "When something stays still"
+   ]
+  },
+  "why": {
+   "bn": "ঢোলে আঘাত করলে চামড়া কাঁপে, তাতেই শব্দ হয়।",
+   "en": "A drum skin shakes when it is hit, and that makes sound."
+  }
+ },
+ {
+  "id": "sci-rainbow-seven",
+  "emoji": "🌈",
+  "level": 2,
+  "q": {
+   "bn": "রংধনুতে কয়টি রং দেখা যায়?",
+   "en": "How many colours are in a rainbow?"
+  },
+  "a": {
+   "bn": "৭টি",
+   "en": "7"
+  },
+  "d": {
+   "bn": [
+    "৩টি",
+    "৫টি",
+    "১০টি"
+   ],
+   "en": [
+    "3",
+    "5",
+    "10"
+   ]
+  },
+  "why": {
+   "bn": "বেগুনি থেকে লাল পর্যন্ত সাতটি রং।",
+   "en": "From violet to red, there are seven colours."
+  }
+ },
+ {
+  "id": "sci-compass",
+  "emoji": "🧭",
+  "level": 3,
+  "q": {
+   "bn": "কম্পাসের কাঁটা কোন দিক দেখায়?",
+   "en": "Which way does a compass needle point?"
+  },
+  "a": {
+   "bn": "উত্তর",
+   "en": "North"
+  },
+  "d": {
+   "bn": [
+    "পূর্ব",
+    "দক্ষিণ",
+    "নিচের দিকে"
+   ],
+   "en": [
+    "East",
+    "South",
+    "Down"
+   ]
+  },
+  "why": {
+   "bn": "কম্পাসের কাঁটা পৃথিবীর চুম্বকত্বে উত্তর দিকে থাকে।",
+   "en": "A compass needle points north because of the Earth's magnetism."
+  }
+ },
+ {
+  "id": "sci-save-water",
+  "emoji": "🚰",
+  "level": 1,
+  "q": {
+   "bn": "পানি বাঁচাতে কী করা ভালো?",
+   "en": "How can we save water?"
+  },
+  "a": {
+   "bn": "দরকার শেষে কল বন্ধ করা",
+   "en": "Turn off the tap when finished"
+  },
+  "d": {
+   "bn": [
+    "কল খোলা রেখে দেওয়া",
+    "শুধু শুধু পানি ফেলা",
+    "রাতভর কল চালানো"
+   ],
+   "en": [
+    "Leave the tap running",
+    "Pour water away for no reason",
+    "Let the tap run all night"
+   ]
+  },
+  "why": {
+   "bn": "পানি অমূল্য। অল্প ব্যবহার করলে সবার জন্য থাকে।",
+   "en": "Water is precious. Using a little leaves enough for everyone."
+  }
+ },
+ {
+  "id": "sci-plant-trees",
+  "emoji": "🌱",
+  "level": 1,
+  "q": {
+   "bn": "পরিবেশের জন্য কোনটি ভালো?",
+   "en": "What is good for our environment?"
+  },
+  "a": {
+   "bn": "গাছ লাগানো",
+   "en": "Planting trees"
+  },
+  "d": {
+   "bn": [
+    "গাছ কাটা",
+    "ময়লা ফেলা",
+    "ধোঁয়া ছাড়া"
+   ],
+   "en": [
+    "Cutting trees",
+    "Dropping litter",
+    "Making smoke"
+   ]
+  },
+  "why": {
+   "bn": "গাছ বাতাস পরিষ্কার রাখে আর ছায়া দেয়।",
+   "en": "Trees clean the air and give shade."
+  }
+ },
+ {
+  "id": "sci-big-river",
+  "emoji": "🏞️",
+  "level": 3,
+  "q": {
+   "bn": "বাংলাদেশের একটি বড় নদীর নাম কোনটি?",
+   "en": "Which is a big river of Bangladesh?"
+  },
+  "a": {
+   "bn": "পদ্মা",
+   "en": "The Padma"
+  },
+  "d": {
+   "bn": [
+    "আমাজন",
+    "নীল",
+    "মিসিসিপি"
+   ],
+   "en": [
+    "The Amazon",
+    "The Nile",
+    "The Mississippi"
+   ]
+  },
+  "why": {
+   "bn": "পদ্মা, মেঘনা আর যমুনা বাংলাদেশের বড় নদী।",
+   "en": "The Padma, Meghna and Jamuna are big rivers of Bangladesh."
+  }
+ },
+ {
+  "id": "sci-asia",
+  "emoji": "🗺️",
+  "level": 3,
+  "q": {
+   "bn": "বাংলাদেশ কোন মহাদেশে?",
+   "en": "Which continent is Bangladesh in?"
+  },
+  "a": {
+   "bn": "এশিয়া",
+   "en": "Asia"
+  },
+  "d": {
+   "bn": [
+    "আফ্রিকা",
+    "ইউরোপ",
+    "অস্ট্রেলিয়া"
+   ],
+   "en": [
+    "Africa",
+    "Europe",
+    "Australia"
+   ]
+  },
+  "why": {
+   "bn": "বাংলাদেশ এশিয়া মহাদেশে।",
+   "en": "Bangladesh is in the continent of Asia."
+  }
+ },
+ {
+  "id": "sci-sea-taste",
+  "emoji": "🌊",
+  "level": 2,
+  "q": {
+   "bn": "সাগরের পানির স্বাদ কেমন?",
+   "en": "What does sea water taste like?"
+  },
+  "a": {
+   "bn": "নোনতা",
+   "en": "Salty"
+  },
+  "d": {
+   "bn": [
+    "মিষ্টি",
+    "টক",
+    "তেতো"
+   ],
+   "en": [
+    "Sweet",
+    "Sour",
+    "Bitter"
+   ]
+  },
+  "why": {
+   "bn": "সাগরের পানিতে অনেক লবণ মেশানো থাকে।",
+   "en": "Sea water has lots of salt in it."
+  }
+ },
+ {
+  "id": "sci-everest",
+  "emoji": "🏔️",
+  "level": 3,
+  "q": {
+   "bn": "পৃথিবীর সবচেয়ে উঁচু পাহাড় কোনটি?",
+   "en": "Which is the highest mountain on Earth?"
+  },
+  "a": {
+   "bn": "এভারেস্ট",
+   "en": "Mount Everest"
+  },
+  "d": {
+   "bn": [
+    "কিলিমাঞ্জারো",
+    "আল্পস",
+    "ফুজি"
+   ],
+   "en": [
+    "Kilimanjaro",
+    "The Alps",
+    "Mount Fuji"
+   ]
+  },
+  "why": {
+   "bn": "এভারেস্ট হিমালয়ে, আর সেটাই সবচেয়ে উঁচু।",
+   "en": "Everest is in the Himalayas and is the highest."
+  }
+ },
+ {
+  "id": "sci-desert",
+  "emoji": "🏜️",
+  "level": 2,
+  "q": {
+   "bn": "মরুভূমিতে কী কম থাকে?",
+   "en": "What is scarce in a desert?"
+  },
+  "a": {
+   "bn": "পানি",
+   "en": "Water"
+  },
+  "d": {
+   "bn": [
+    "বালি",
+    "রোদ",
+    "বাতাস"
+   ],
+   "en": [
+    "Sand",
+    "Sunshine",
+    "Air"
+   ]
+  },
+  "why": {
+   "bn": "মরুভূমিতে বৃষ্টি খুব কম হয়।",
+   "en": "It hardly ever rains in a desert."
+  }
+ },
+ {
+  "id": "sci-paper-trees",
+  "emoji": "📄",
+  "level": 2,
+  "q": {
+   "bn": "কাগজ কী থেকে তৈরি হয়?",
+   "en": "What is paper made from?"
+  },
+  "a": {
+   "bn": "গাছের মণ্ড",
+   "en": "Tree pulp"
+  },
+  "d": {
+   "bn": [
+    "পাথর",
+    "লোহা",
+    "কাচ"
+   ],
+   "en": [
+    "Stone",
+    "Iron",
+    "Glass"
+   ]
+  },
+  "why": {
+   "bn": "তাই কাগজ বাঁচালে গাছও বাঁচে।",
+   "en": "So saving paper saves trees too."
+  }
+ },
+ {
+  "id": "sci-wheel",
+  "emoji": "🛞",
+  "level": 2,
+  "q": {
+   "bn": "গাড়ি সহজে গড়িয়ে চলে কীসের জন্য?",
+   "en": "What helps a car roll along easily?"
+  },
+  "a": {
+   "bn": "চাকা",
+   "en": "Wheels"
+  },
+  "d": {
+   "bn": [
+    "ডানা",
+    "পাল",
+    "লেজ"
+   ],
+   "en": [
+    "Wings",
+    "Sails",
+    "A tail"
+   ]
+  },
+  "why": {
+   "bn": "চাকা গড়ায়, তাই ভারী জিনিস সহজে সরে।",
+   "en": "Wheels roll, so heavy things move easily."
+  }
+ },
+ {
+  "id": "sci-microscope",
+  "emoji": "🔬",
+  "level": 3,
+  "q": {
+   "bn": "খুব ছোট জিনিস বড় করে দেখায় কোন যন্ত্র?",
+   "en": "Which tool makes tiny things look bigger?"
+  },
+  "a": {
+   "bn": "অণুবীক্ষণ যন্ত্র",
+   "en": "A microscope"
+  },
+  "d": {
+   "bn": [
+    "দূরবীন",
+    "ঘড়ি",
+    "থার্মোমিটার"
+   ],
+   "en": [
+    "Binoculars",
+    "A clock",
+    "A thermometer"
+   ]
+  },
+  "why": {
+   "bn": "অণুবীক্ষণ যন্ত্রে চোখে দেখা যায় না এমন জিনিসও দেখা যায়।",
+   "en": "A microscope shows things too small for our eyes."
+  }
+ },
+ {
+  "id": "sci-thermometer",
+  "emoji": "🌡️",
+  "level": 2,
+  "q": {
+   "bn": "গরম-ঠান্ডা মাপে কোন যন্ত্র?",
+   "en": "Which tool measures how hot or cold something is?"
+  },
+  "a": {
+   "bn": "থার্মোমিটার",
+   "en": "A thermometer"
+  },
+  "d": {
+   "bn": [
+    "স্কেল",
+    "ঘড়ি",
+    "ক্যালকুলেটর"
+   ],
+   "en": [
+    "A ruler",
+    "A clock",
+    "A calculator"
+   ]
+  },
+  "why": {
+   "bn": "জ্বর হলে থার্মোমিটারে শরীরের তাপ মাপা হয়।",
+   "en": "A thermometer measures body heat when we have a fever."
+  }
+ },
+ {
+  "id": "sci-clock",
+  "emoji": "⏰",
+  "level": 1,
+  "q": {
+   "bn": "সময় দেখায় কোনটি?",
+   "en": "What tells us the time?"
+  },
+  "a": {
+   "bn": "ঘড়ি",
+   "en": "A clock"
+  },
+  "d": {
+   "bn": [
+    "চামচ",
+    "ছাতা",
+    "চাবি"
+   ],
+   "en": [
+    "A spoon",
+    "An umbrella",
+    "A key"
+   ]
+  },
+  "why": {
+   "bn": "ঘড়ির কাঁটা দেখে আমরা সময় বুঝি।",
+   "en": "We read the hands of a clock to know the time."
+  }
  }
 ]
