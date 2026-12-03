@@ -1,6 +1,7 @@
 "use client";
 
-import { STAGE_EMOJI, type GardenSummary, type Subject } from "@shishu/core";
+import { STAGE_EMOJI, type GardenSummary, type Plant, type Subject } from "@shishu/core";
+import GardenScene from "./GardenScene";
 import { t } from "@/lib/gardenI18n";
 import type { UiLang } from "@/lib/gardenStore";
 import type { LangMeta } from "@/lib/lexicon";
@@ -8,11 +9,12 @@ import type { LangMeta } from "@/lib/lexicon";
 const BN = /[\u0980-\u09FF]/;
 const ICON: Record<Subject, string> = { language: "🗣️", science: "🔭", arts: "🎨" };
 
-export default function GardenHome({ uiLang, setUiLang, seeds, summary, roundsLeft, roundsMax, onPlay, metas, native, target, setTarget, voiceNote }: {
+export default function GardenHome({ uiLang, setUiLang, seeds, summary, plants, roundsLeft, roundsMax, onPlay, metas, native, target, setTarget, voiceNote }: {
   uiLang: UiLang;
   setUiLang: (l: UiLang) => void;
   seeds: number;
   summary: GardenSummary;
+  plants: Plant[];
   roundsLeft: number;
   roundsMax: number;
   onPlay: (s: Subject) => void;
@@ -39,9 +41,11 @@ export default function GardenHome({ uiLang, setUiLang, seeds, summary, roundsLe
       </header>
 
       <div className="text-center">
-        <h1 className="text-3xl font-bold font-bengali">🌱 {t("title", uiLang)}</h1>
-        <p className="text-sm opacity-80 font-bengali">{t("tagline", uiLang)}</p>
+        <h1 className="text-2xl font-bold font-bengali">🌱 {t("title", uiLang)}</h1>
+        <p className="text-xs opacity-80 font-bengali">{t("tagline", uiLang)}</p>
       </div>
+
+      <GardenScene plants={plants} label={t("title", uiLang)} />
 
       <div className="glass rounded-2xl px-3 py-2 flex items-center justify-between gap-3 text-sm">
         <span className="font-bengali">{t("roundsLeft", uiLang)}</span>
@@ -61,10 +65,10 @@ export default function GardenHome({ uiLang, setUiLang, seeds, summary, roundsLe
         {(["language", "science", "arts"] as Subject[]).map((s) => {
           const sum = summary[s];
           return (
-            <div key={s} className="glass rounded-3xl px-4 py-2 flex items-center gap-3 min-h-0">
-              <span aria-hidden className="text-4xl">{ICON[s]}</span>
+            <div key={s} className="glass rounded-3xl px-4 py-1.5 flex items-center gap-3 min-h-0">
+              <span aria-hidden className="text-3xl">{ICON[s]}</span>
               <div className="flex-1 min-w-0">
-                <h2 className={`text-xl font-bold ${BN.test(t(s, uiLang)) ? "font-bengali" : ""}`}>{t(s, uiLang)}</h2>
+                <h2 className={`text-lg font-bold ${BN.test(t(s, uiLang)) ? "font-bengali" : ""}`}>{t(s, uiLang)}</h2>
                 <p className="text-base flex flex-wrap gap-x-2 gap-y-0 opacity-95" aria-label="garden">
                   {sum.stages.map((n, k) => n > 0 && <span key={k} title={t("stages", uiLang) as string}>{STAGE_EMOJI[k]}{n}</span>)}
                   {sum.stages.every((n) => n === 0) && <span className="opacity-60">🫘 {sum.total}</span>}
@@ -72,7 +76,7 @@ export default function GardenHome({ uiLang, setUiLang, seeds, summary, roundsLe
                 </p>
               </div>
               <button onClick={() => onPlay(s)} disabled={resting}
-                className="glass-btn rounded-2xl px-5 min-h-[52px] text-lg font-bold font-bengali bg-[#7fe3a8] text-[#0b1230] disabled:opacity-40">
+                className="glass-btn rounded-2xl px-5 min-h-[48px] text-lg font-bold font-bengali bg-[#7fe3a8] text-[#0b1230] disabled:opacity-40">
                 {t("start", uiLang)}
               </button>
             </div>

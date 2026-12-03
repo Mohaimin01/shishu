@@ -292,3 +292,40 @@ export function summarize(
   }
   return out;
 }
+
+// ---------- the picture of the garden ----------
+
+export type Plant = { key: string; subject: Subject; stage: GrowthStage; thirsty: boolean };
+
+/**
+ * The plants to draw: everything that has grown at least to a sprout, tallest first, capped so the
+ * picture stays calm. "thirsty" plants are due for a review — a gentle, positive nudge to come back.
+ */
+export function gardenPlants(
+  items: readonly Item[],
+  states: Readonly<Record<string, CardState>>,
+  now = Date.now(),
+  cap = 36,
+): Plant[] {
+  const plants: Plant[] = [];
+  for (const it of items) {
+    const s = states[it.key];
+    if (!s || s.peak < 1) continue;
+    plants.push({ key: it.key, subject: it.subject, stage: s.peak, thirsty: s.dueAt <= now });
+  }
+  plants.sort((a, b) => b.stage - a.stage || (a.key < b.key ? -1 : 1));
+  return plants.slice(0, cap);
+}
+
+export type Evidence = { met: number; remembered: number; strong: number; trees: number };
+
+/** What the child has really learned, for parents: remembered on a LATER day is the honest signal. */
+export function learningEvidence(states: Readonly<Record<string, CardState>>): Evidence {
+  const all = Object.values(states);
+  return {
+    met: all.length,
+    remembered: all.filter((s) => s.peak >= 2).length, // right again after a gap
+    strong: all.filter((s) => s.peak >= 3).length,     // right after several days
+    trees: all.filter((s) => s.peak >= 4).length,      // right after more than a week
+  };
+}
