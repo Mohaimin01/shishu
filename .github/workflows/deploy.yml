@@ -27,7 +27,9 @@ jobs:
       - name: Build static site (GitHub Pages)
         run: npm run build --workspace web
         env:
-          GITHUB_PAGES: "true"
+          NEXT_PUBLIC_GITHUB_PAGES: "true"
+      - name: Guard: base path must be baked into the client bundle
+        run: node scripts/verify-basepath.mjs apps/web/out
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

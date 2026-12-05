@@ -7,7 +7,9 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
-  basePath: process.env.GITHUB_PAGES === "true" ? BASE_PATH : "",
+  // BASE_PATH itself reads NEXT_PUBLIC_GITHUB_PAGES, so the same env var now
+  // drives both next.config (server side, build time) and the client bundle.
+  basePath: BASE_PATH || undefined,
 };
 
 export default withSerwist({
