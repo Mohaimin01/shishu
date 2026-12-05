@@ -23,5 +23,5 @@ jobs:
       - run: npx tsx scripts/validate-lexicon.ts
       - name: Build web
         run: npm run build --workspace web
-      - name: Guard: no env-var leaks into the client bundle
+      - name: Guard (no env-var leaks into the client bundle)
         run: node scripts/verify-basepath.mjs apps/web/out
