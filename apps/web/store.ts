@@ -15,7 +15,7 @@ type SettingsState = {
   stage: Stage;
   age: number;
   sound: boolean;
-  capMin: number; // gentle session cap (0 = none)
+  capMin: number; // optional break reminder in minutes (0 = unlimited, default)
   showMinutes: boolean; // visible "learning minutes" (hideable)
   childId: string;
   /** who opened the app first: "child" keeps the little-ones home, "grownup" opens the language path */
@@ -41,7 +41,7 @@ export const useSettings = create<SettingsState>()(
       stage: "toddler",
       age: 3,
       sound: true,
-      capMin: 15,
+      capMin: 0,
       showMinutes: true,
       childId: "",
       learner: undefined,
@@ -50,8 +50,8 @@ export const useSettings = create<SettingsState>()(
     }),
     {
       name: "shishu-settings",
-      version: 3,
-      // v2: single `lang` became ordered `activeLangs`; v3 added `familyWords`. Nothing else moved.
+      version: 4,
+      // v2: single `lang` became ordered `activeLangs`; v3 added `familyWords`; v4 opens unlimited play by default.
       migrate: (state: unknown, version: number) => {
         const s = (state ?? {}) as Partial<SettingsState> & { lang?: string };
         if (version < 2 && (!Array.isArray(s.activeLangs) || s.activeLangs.length === 0)) {
@@ -59,6 +59,7 @@ export const useSettings = create<SettingsState>()(
           const merged = [legacy, ...DEFAULT_ACTIVE].filter((c, i, a) => Boolean(c) && a.indexOf(c) === i);
           s.activeLangs = merged;
         }
+        if (version < 4 && (s.capMin === undefined || s.capMin === 15)) s.capMin = 0;
         if (!Array.isArray(s.activeLangs) || s.activeLangs.length === 0) s.activeLangs = DEFAULT_ACTIVE;
         if (!s.familyWords || typeof s.familyWords !== "object") s.familyWords = {};
         return s as unknown as SettingsState;

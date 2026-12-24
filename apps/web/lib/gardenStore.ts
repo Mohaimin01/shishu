@@ -14,9 +14,11 @@ type GardenState = {
   native: string;
   seeds: number;
   day: DayLog;
-  /** parent setting: how many rounds a day before the garden rests */
+  /** parent setting: daily goal rounds (celebrated when reached) */
   roundsPerDay: number;
-  set: (patch: Partial<Pick<GardenState, "uiLang" | "target" | "native" | "roundsPerDay">>) => void;
+  /** when true (default), children can keep playing even after reaching their daily round goal */
+  unlimitedPlay: boolean;
+  set: (patch: Partial<Pick<GardenState, "uiLang" | "target" | "native" | "roundsPerDay" | "unlimitedPlay">>) => void;
   finishRound: (seeds: number) => void;
 };
 
@@ -29,6 +31,7 @@ export const useGarden = create<GardenState>()(
       seeds: 0,
       day: { day: dayKey(), rounds: 0, seeds: 0 },
       roundsPerDay: DEFAULT_ROUNDS_PER_DAY,
+      unlimitedPlay: true,
       set: (patch) => set(patch),
       finishRound: (seeds) => {
         const today = todayLog(get().day, dayKey());
@@ -38,6 +41,14 @@ export const useGarden = create<GardenState>()(
         });
       },
     }),
-    { name: "shishu-garden", version: 1 },
+    {
+      name: "shishu-garden",
+      version: 2,
+      migrate: (state: unknown) => {
+        const s = (state ?? {}) as Partial<GardenState>;
+        if (s.unlimitedPlay === undefined) s.unlimitedPlay = true;
+        return s as GardenState;
+      },
+    },
   ),
 );

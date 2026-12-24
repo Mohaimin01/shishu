@@ -52,9 +52,9 @@ const notoKana = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Shishu — gentle learning for little ones",
+  title: "Shishu — engaging multilingual learning hub for children",
   description:
-    "A calm, multilingual learning app for children ages 2–12. Letters, numbers, words, and gentle science. Free, open source, low-stimulation.",
+    "An engaging, ad-free multilingual learning hub for children ages 2–12. Preschool, languages, 3D science, arts, business, and printable worksheets.",
   manifest: "./manifest.webmanifest",
   icons: {
     icon: [

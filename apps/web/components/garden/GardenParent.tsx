@@ -17,11 +17,11 @@ export default function GardenParent() {
         Seed Garden <span className="font-bengali font-normal">· বীজের বাগান</span>
       </h2>
       <p className="text-sm text-muted mb-3">
-        Rounds are 8 short questions. After the daily limit the garden rests — short, spaced practice
-        works better than a long session. <span className="font-bengali">দিনে কয়েকটি ছোট রাউন্ডই যথেষ্ট।</span>
+        Rounds are 8 short questions. Celebrate reaching the daily round goal while keeping unlimited
+        exploration open. <span className="font-bengali">দিনে ছোট ছোট রাউন্ডে শেখা আনন্দের হয়।</span>
       </p>
-      <label className="flex items-center justify-between gap-3">
-        <span>Rounds per day <span className="font-bengali text-muted">· দিনে কয়টি রাউন্ড</span></span>
+      <label className="flex items-center justify-between gap-3 mb-2">
+        <span>Daily goal rounds <span className="font-bengali text-muted">· দৈনিক লক্ষ্য</span></span>
         <select
           value={g.roundsPerDay}
           onChange={(e) => g.set({ roundsPerDay: Number(e.target.value) })}
@@ -29,6 +29,15 @@ export default function GardenParent() {
         >
           {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
         </select>
+      </label>
+      <label className="flex items-center justify-between gap-3">
+        <span>Unlimited play after goal <span className="font-bengali text-muted">· সীমাহীন খেলা</span></span>
+        <input
+          type="checkbox"
+          checked={g.unlimitedPlay}
+          onChange={(e) => g.set({ unlimitedPlay: e.target.checked })}
+          className="w-5 h-5 accent-primary"
+        />
       </label>
       {ev && (
         <div className="mt-3 rounded-2xl bg-bg px-3 py-2 text-sm" aria-label="what has been learned">

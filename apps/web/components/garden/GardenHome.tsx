@@ -9,7 +9,7 @@ import type { LangMeta } from "@/lib/lexicon";
 const BN = /[\u0980-\u09FF]/;
 const ICON: Record<Subject, string> = { language: "🗣️", science: "🔭", arts: "🎨" };
 
-export default function GardenHome({ uiLang, setUiLang, seeds, summary, plants, roundsLeft, roundsMax, onPlay, metas, native, target, setTarget, voiceNote }: {
+export default function GardenHome({ uiLang, setUiLang, seeds, summary, plants, roundsLeft, roundsMax, unlimitedPlay = true, onPlay, metas, native, target, setTarget, voiceNote }: {
   uiLang: UiLang;
   setUiLang: (l: UiLang) => void;
   seeds: number;
@@ -17,6 +17,7 @@ export default function GardenHome({ uiLang, setUiLang, seeds, summary, plants, 
   plants: Plant[];
   roundsLeft: number;
   roundsMax: number;
+  unlimitedPlay?: boolean;
   onPlay: (s: Subject) => void;
   metas: LangMeta[];
   native: string;
@@ -24,7 +25,8 @@ export default function GardenHome({ uiLang, setUiLang, seeds, summary, plants, 
   setTarget: (c: string) => void;
   voiceNote: boolean;
 }) {
-  const resting = roundsLeft <= 0;
+  const goalReached = roundsLeft <= 0;
+  const resting = goalReached && !unlimitedPlay;
   return (
     <main className="fixed inset-0 sky flex flex-col px-4 pt-3 pb-4 gap-3 overflow-hidden">
       <header className="flex items-center justify-between gap-2">
@@ -86,7 +88,7 @@ export default function GardenHome({ uiLang, setUiLang, seeds, summary, plants, 
       </section>
 
       <p className="text-center text-sm font-bengali opacity-90" role="status">
-        {resting ? t("rest", uiLang) : t("growTip", uiLang)}
+        {resting ? t("rest", uiLang) : goalReached ? t("goalReached", uiLang) : t("growTip", uiLang)}
         {voiceNote && !resting && <><br /><span className="opacity-70">{t("noVoice", uiLang)}</span></>}
       </p>
     </main>

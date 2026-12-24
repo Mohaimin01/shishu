@@ -1,19 +1,20 @@
 # Shishu 🌱
 
-**Gentle multilingual learning for children (ages 2–12).**
+**Engaging multilingual learning hub for children (ages 2–12).**
 
 [![CI](https://github.com/Mohaimin01/shishu/actions/workflows/ci.yml/badge.svg)](https://github.com/Mohaimin01/shishu/actions/workflows/ci.yml)
 [![Deploy to Pages](https://github.com/Mohaimin01/shishu/actions/workflows/deploy.yml/badge.svg)](https://github.com/Mohaimin01/shishu/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-6B9080.svg)](./LICENSE)
 [![Content: CC BY-SA 4.0](https://img.shields.io/badge/content-CC_BY--SA_4.0-lightgrey.svg)](./docs/PACKS.md)
 
-Shishu ("child" in Bengali/Sanskrit) is a calm, low-stimulation learning app that grows with your child — from coloring letters at age 2 to conversational phrases and gentle science at age 12. It supports any mother tongue plus additional languages, and includes a unique **concept-table** method for learning regional variants and synonyms together.
+Shishu ("child" in Bengali/Sanskrit) is an engaging, ad-free multilingual learning hub that grows with your child — from coloring letters and preschool foundations at age 2 to languages, 3D science, interactive arts, kids' business & money skills, and printable worksheets up to age 12. It supports any mother tongue plus additional languages, and includes a unique **concept-table** method for learning regional variants and synonyms together.
 
 - 🆓 Free & open source (MIT code, CC BY-SA 4.0 content)
 - 📴 Works offline (PWA)
 - 📱 Android APK available
 - 🚫 No ads by default; no tracking; no accounts required
-- 🎨 Low-stimulation design (muted colors, slow motion, session caps)
+- 🎨 Child-safe, unlimited interactive play (optional parent break reminders)
+- 📚 Broad subjects: Preschool, 7-Language Studio, 3D Science Lab, Arts & Music, Business & Money, Printable Resources
 - 🌍 Multilingual: 14 bundled languages — English, বাংলা, हिन्दी, اردو, العربية, Español, Français, Deutsch, Português, Русский, Türkçe, Bahasa Indonesia, 中文, 日本語 — with complete alphabets to trace and colour in every one, plus any community pack
 
 ## Live (free GitHub Pages)
@@ -50,9 +51,7 @@ watch a film or listen to a speaker of the language.
 
 ## Seed Garden 🌱
 
-A calm, starry-sky game for children: 8-question rounds across **languages, science and arts**. Plants grow only
-when a child *remembers* something after a gap (spaced repetition), mistakes are safe, and the garden rests after a
-few rounds a day. See [docs/GARDEN.md](./docs/GARDEN.md).
+A starry-sky learning game for children: 8-question rounds across **languages, science and arts**. Plants grow when a child *remembers* something after a gap (spaced repetition), mistakes are safe, and children can keep playing as much as they like even after reaching their daily goal. See [docs/GARDEN.md](./docs/GARDEN.md).
 
 ## Quick start
 

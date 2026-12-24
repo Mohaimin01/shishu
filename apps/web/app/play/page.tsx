@@ -21,13 +21,33 @@ import { addMinutes, todayMinutes } from "@/lib/db";
 import { useSettings } from "@/store";
 import type { Stage } from "@shishu/core";
 
-function WindDown({ onHome }: { onHome: () => void }) {
+function BreakBanner({ onDismiss, onHome }: { onDismiss: () => void; onHome: () => void }) {
   return (
-    <div className="fixed inset-0 z-50 bg-bg/95 flex flex-col items-center justify-center gap-6 p-8 text-center">
-      <div aria-hidden className="text-6xl">🌱</div>
-      <h2 className="text-2xl font-bold">You did so much today!</h2>
-      <p className="text-muted">Time to rest. See you tomorrow.</p>
-      <button onClick={onHome} className="btn-primary min-h-[56px]">Done for now</button>
+    <div
+      role="status"
+      className="mx-auto mt-2 mb-3 w-full max-w-[520px] rounded-2xl bg-surface border border-primary/25 shadow-sm px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+    >
+      <div className="flex items-center gap-2.5 text-sm">
+        <span aria-hidden className="text-2xl">🌟</span>
+        <div>
+          <p className="font-bold text-text">You did so much today!</p>
+          <p className="text-xs text-muted">Take a quick stretch if you like, or keep exploring.</p>
+        </div>
+      </div>
+      <div className="flex items-center gap-2">
+        <button
+          onClick={onDismiss}
+          className="px-3 min-h-[40px] rounded-xl bg-primary text-white text-sm font-semibold active:scale-95 transition duration-gentle"
+        >
+          Keep playing
+        </button>
+        <button
+          onClick={onHome}
+          className="px-3 min-h-[40px] rounded-xl bg-bg text-text text-sm ring-1 ring-text/10 active:scale-95 transition duration-gentle"
+        >
+          Home
+        </button>
+      </div>
     </div>
   );
 }
@@ -123,7 +143,7 @@ function RunnerInner() {
 
   const [complete, setComplete] = useState(false);
   const [earned, setEarned] = useState<number | null>(null);
-  const [windDown, setWindDown] = useState(false);
+  const [breakReminder, setBreakReminder] = useState(false);
   const mountedRef = useRef(Date.now());
   const completeRef = useRef(false);
 
@@ -160,7 +180,9 @@ function RunnerInner() {
     const cap = useSettings.getState().capMin;
     if (cap > 0) {
       const today = await todayMinutes();
-      if (today >= cap) setWindDown(true);
+      if (today >= cap) setBreakReminder(true);
+    } else {
+      setBreakReminder(false);
     }
   };
 
@@ -199,10 +221,10 @@ function RunnerInner() {
   const nextRef = useRef(next);
   nextRef.current = next;
   useEffect(() => {
-    if (!complete || windDown) return;
+    if (!complete) return;
     const t = setTimeout(() => nextRef.current(), 1600);
     return () => clearTimeout(t);
-  }, [complete, windDown, card]);
+  }, [complete, card]);
 
   const laneName = settings.laneNames[lang] ?? (packsReady ? getPack(lang).nativeName : "");
   const seeds = useGamify((s) => s.xp);
@@ -232,12 +254,19 @@ function RunnerInner() {
         </div>
       </header>
 
+      {breakReminder && settings.capMin > 0 && (
+        <BreakBanner
+          onDismiss={() => setBreakReminder(false)}
+          onHome={() => router.push("/")}
+        />
+      )}
+
       <div className="flex-1 flex items-center justify-center">
         {/* key = fresh state for every activity (stale state carried between cards was a bug) */}
         {card && <ActivityBody key={`${lang}:${card.key}`} card={card} lang={lang} onDone={onDone} />}
       </div>
 
-      {complete && !windDown && earned !== null && (
+      {complete && earned !== null && (
         <div
           aria-hidden
           className="xp-float fixed bottom-24 left-1/2 z-40 text-2xl font-bold text-primary bg-surface rounded-full px-5 py-2 shadow-md"
@@ -245,14 +274,13 @@ function RunnerInner() {
           🌱 +{earned}
         </div>
       )}
-      {complete && !windDown && (
+      {complete && (
         <div className="fixed inset-x-0 bottom-6 flex justify-center px-6">
           <button onClick={next} className="btn-primary min-h-[56px] px-10 text-xl">
             Next →
           </button>
         </div>
       )}
-      {windDown && <WindDown onHome={() => router.push("/")} />}
     </main>
   );
 }

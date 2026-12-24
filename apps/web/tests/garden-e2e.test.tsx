@@ -66,12 +66,12 @@ beforeEach(() => {
   vi.useFakeTimers();
   mem.clear();
   localStorage.clear();
-  useGarden.setState({ uiLang: "bn", target: "en", native: "bn", seeds: 0, roundsPerDay: 3, day: { day: "1999-01-01", rounds: 0, seeds: 0 } });
+  useGarden.setState({ uiLang: "bn", target: "en", native: "bn", seeds: 0, roundsPerDay: 3, unlimitedPlay: true, day: { day: "1999-01-01", rounds: 0, seeds: 0 } });
 });
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 
 describe("playing Seed Garden end to end with the real content", () => {
-  it("opens Bengali-first, plays all three subjects, earns seeds, then the garden rests", async () => {
+  it("opens Bengali-first, plays all three subjects, earns seeds, celebrates daily goal, and keeps play open", async () => {
     render(<GardenPage />);
     await flush();
     expect(screen.getByText(/বীজের বাগান/)).toBeTruthy();                       // Bengali first
@@ -85,11 +85,32 @@ describe("playing Seed Garden end to end with the real content", () => {
       expect(screen.getByText(/বীজের বাগান/)).toBeTruthy();
       expect(useGarden.getState().day.rounds).toBe(n);
     }
-    // 3 rounds done: the garden rests — no more Play, a kind goodnight instead
-    for (const b of screen.getAllByRole("button", { name: "খেলি" })) expect(b.hasAttribute("disabled")).toBe(true);
-    expect(screen.getByText(/বাগান বিশ্রাম নিচ্ছে/)).toBeTruthy();
+    // 3 rounds done: celebratory daily-goal message appears AND Play buttons stay enabled for unlimited learning
+    for (const b of screen.getAllByRole("button", { name: "খেলি" })) expect(b.hasAttribute("disabled")).toBe(false);
+    expect(screen.getByText(/আজকের লক্ষ্য পূর্ণ হয়েছে/)).toBeTruthy();
     expect(useGarden.getState().seeds).toBeGreaterThan(0);
     expect(mem.size).toBeGreaterThan(5);                                        // progress was saved
+
+    // A 4th round can still be played without any lockout
+    await playRound("খেলি");
+    fireEvent.click(screen.getByRole("button", { name: "বাগানে ফিরি" }));
+    await flush();
+    expect(useGarden.getState().day.rounds).toBe(4);
+  });
+
+  it("allows a parent to opt in to a daily round cap when unlimitedPlay is false", async () => {
+    useGarden.setState({ unlimitedPlay: false });
+    render(<GardenPage />);
+    await flush();
+
+    for (const [n] of [[1], [2], [3]]) {
+      await playRound("খেলি");
+      fireEvent.click(screen.getByRole("button", { name: "বাগানে ফিরি" }));
+      await flush();
+      expect(useGarden.getState().day.rounds).toBe(n);
+    }
+    for (const b of screen.getAllByRole("button", { name: "খেলি" })) expect(b.hasAttribute("disabled")).toBe(true);
+    expect(screen.getByText(/বাগান বিশ্রাম নিচ্ছে/)).toBeTruthy();
   });
 
   it("switching the app to English works at any time and the game keeps going", async () => {

@@ -597,7 +597,7 @@ const downloadPack = async () => {
           </div>
 
           <div className="py-2">
-            <label htmlFor="cap" className="text-base block">Daily gentle limit <span className="font-bengali text-muted">· দৈনিক সীমা</span></label>
+            <label htmlFor="cap" className="text-base block">Optional break reminder <span className="font-bengali text-muted">· বিরতির মনে করিয়ে দেওয়া</span></label>
             <input
               id="cap"
               type="range"
@@ -610,7 +610,7 @@ const downloadPack = async () => {
               aria-describedby="cap-help"
             />
             <p id="cap-help" className="text-xs text-muted">
-              {s.capMin === 0 ? "No limit (not recommended)" : `${s.capMin} minutes, then a gentle stop screen`}
+              {s.capMin === 0 ? "Unlimited play (recommended)" : `${s.capMin} minutes, then a gentle stretch reminder`}
             </p>
           </div>
 

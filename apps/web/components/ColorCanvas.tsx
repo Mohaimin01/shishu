@@ -290,7 +290,7 @@ export default function ColorCanvas({ lang, skill, itemId, glyph, script, mode, 
         {mode === "paint"
           ? "Paint along the letter with your finger. Finish anywhere you like — imperfect is okay."
           : "Draw over the dotted letter with your finger. It does not need to be perfect, just near the shape."}
-        {capMin > 0 && " Sessions gently end after the time your grown-up set."}
+        {capMin > 0 && " An optional stretch reminder appears after the time your grown-up set."}
       </p>
       <span className="sr-only" aria-hidden>{stage}</span>
     </div>

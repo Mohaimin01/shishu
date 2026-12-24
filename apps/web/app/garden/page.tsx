@@ -86,6 +86,7 @@ export default function GardenPage() {
       plants={plants}
       roundsLeft={left}
       roundsMax={g.roundsPerDay}
+      unlimitedPlay={g.unlimitedPlay}
       onPlay={(s) => { setRoundId((n) => n + 1); setRound(s); }}
       metas={metas}
       native={g.native}

@@ -2,7 +2,7 @@
   "name": "shishu",
   "version": "0.1.0",
   "private": true,
-  "description": "Shishu \u2014 gentle multilingual learning for children (ages 2-12). Open source, free, low-stimulation.",
+  "description": "Shishu \u2014 engaging multilingual learning hub for children (ages 2-12). Open source, free, ad-free.",
   "scripts": {
     "dev": "npm run dev --workspace web",
     "build": "npm run build --workspace web",
