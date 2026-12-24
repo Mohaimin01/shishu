@@ -104,11 +104,27 @@ export default function ExploreHub({
         ))}
       </section>
 
-      <footer className="w-full max-w-4xl mx-auto mt-8 pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-white/70">
-        <span>🧊 {lang === "bn" ? "আসল ৩ডি" : "Real 3D"}</span>
-        <span>🗣️ {lang === "bn" ? "বাংলাদেশের বাংলা অডিও" : "Natural voices (bn-BD)"}</span>
-        <span>📴 {lang === "bn" ? "অফলাইনেও চলে" : "100% offline"}</span>
-        <span>🚫 {lang === "bn" ? "বিজ্ঞাপন ও ট্র্যাকিং নেই" : "No ads · No tracking"}</span>
+      <footer className="w-full max-w-4xl mx-auto mt-8 pt-4 border-t border-white/10 flex flex-col items-center gap-2 text-center text-xs sm:text-sm text-white/70">
+        <div className="flex flex-wrap items-center justify-center gap-5">
+          <span>🧊 {lang === "bn" ? "আসল ৩ডি" : "Real 3D"}</span>
+          <span>🗣️ {lang === "bn" ? "বাংলাদেশের বাংলা অডিও (bn-BD)" : "Natural voices (bn-BD)"}</span>
+          <span>📴 {lang === "bn" ? "অফলাইনেও চলে" : "100% offline"}</span>
+          <span>🚫 {lang === "bn" ? "বিজ্ঞাপন ও ট্র্যাকিং নেই" : "No ads · No tracking"}</span>
+        </div>
+        <p className="text-xs text-white/55">
+          {lang === "bn" ? "অনুপ্রেরণা ও কৃতজ্ঞতা: " : "Inspired by & attribution: "}
+          <a
+            href="https://kids3d.xyz/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#f6c959] underline underline-offset-2 hover:text-white"
+          >
+            Kids3D (kids3d.xyz)
+          </a>
+          {lang === "bn"
+            ? " · সব ৩ডি মডেল, কোড ও বাংলা কন্টেন্ট শিশুর নিজস্ব (MIT ওপেন-সোর্স)।"
+            : " · All 3D models, code, and bilingual lessons in Shishu are original (MIT open source)."}
+        </p>
       </footer>
     </main>
   );

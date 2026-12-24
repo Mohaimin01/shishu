@@ -1,7 +1,15 @@
 "use client";
 
 export type ExploreLang = "en" | "bn";
-export type ExploreModule = "solar-system" | "earth" | "moon" | "shapes";
+export type ExploreModule =
+  | "solar-system"
+  | "earth"
+  | "moon"
+  | "shapes"
+  | "chemistry"
+  | "physics"
+  | "biology"
+  | "maths";
 
 export type Bilingual = Record<ExploreLang, string>;
 
@@ -336,6 +344,266 @@ export const EXPLORE_MODULES: ModuleMeta[] = [
         why: {
           en: "A cone has one flat circular base and rises to a single pointy tip!",
           bn: "শঙ্কুর একটি গোল নিচের তল এবং ওপরে একটি সূঁচালো কোণ থাকে!",
+        },
+      },
+    ],
+  },
+  {
+    id: "chemistry",
+    emoji: "⚛️",
+    accent: "from-purple-500/35 via-indigo-950/35 to-rose-400/20",
+    title: { en: "Atoms & Molecules", bn: "পরমাণু ও অণু" },
+    tagline: {
+      en: "See how tiny atoms join to make water, air, and everything around us.",
+      bn: "দেখো ছোট ছোট পরমাণু মিলে কীভাবে পানি, বাতাস ও সবকিছু তৈরি করে।",
+    },
+    question: {
+      en: "What is everything around us made of?",
+      bn: "আমাদের চারপাশের সবকিছু কী দিয়ে তৈরি?",
+    },
+    intro: {
+      en: "Everything — water, air, rocks, and even you — is built from tiny pieces called atoms. When atoms link together, they form molecules.",
+      bn: "পানি, বাতাস, পাথর, এমনকি আমরাও — সবকিছু 'পরমাণু' নামের ছোট কণা দিয়ে তৈরি। পরমাণুগুলো যুক্ত হয়ে অণু বানায়।",
+    },
+    quiz: [
+      {
+        emoji: "💧",
+        q: { en: "Which formula means Water?", bn: "কোন সংকেতটি পানিকে বোঝায়?" },
+        options: [
+          { en: "H₂O", bn: "H₂O" },
+          { en: "CO₂", bn: "CO₂" },
+          { en: "O₂", bn: "O₂" },
+          { en: "CH₄", bn: "CH₄" },
+        ],
+        answerIndex: 0,
+        why: {
+          en: "Water has 2 Hydrogen atoms (H₂) and 1 Oxygen atom (O).",
+          bn: "পানিতে ২টি হাইড্রোজেন (H₂) এবং ১টি অক্সিজেন (O) পরমাণু থাকে।",
+        },
+      },
+      {
+        emoji: "🌿",
+        q: { en: "Which gas do plants breathe in to make food?", bn: "গাছ খাবার বানাতে কোন গ্যাস গ্রহণ করে?" },
+        options: [
+          { en: "Oxygen (O₂)", bn: "অক্সিজেন (O₂)" },
+          { en: "Carbon Dioxide (CO₂)", bn: "কার্বন ডাই-অক্সাইড (CO₂)" },
+          { en: "Methane (CH₄)", bn: "মিথেন (CH₄)" },
+          { en: "Water", bn: "পানি" },
+        ],
+        answerIndex: 1,
+        why: {
+          en: "Plants absorb CO₂ from the air and release fresh Oxygen!",
+          bn: "গাছ বাতাস থেকে CO₂ নেয় এবং আমাদের জন্য অক্সিজেন ছাড়ে!",
+        },
+      },
+      {
+        emoji: "⚛️",
+        q: { en: "What orbits around the center of an atom?", bn: "একটি পরমাণুর কেন্দ্রের চারপাশে কী ঘোরে?" },
+        options: [
+          { en: "Electrons", bn: "ইলেকট্রন" },
+          { en: "Rocks", bn: "পাথর" },
+          { en: "Clouds", bn: "মেঘ" },
+          { en: "Stars", bn: "নক্ষত্র" },
+        ],
+        answerIndex: 0,
+        why: {
+          en: "Tiny electrons zoom around the central nucleus of every atom.",
+          bn: "ছোট ছোট ইলেকট্রন প্রতিটি পরমাণুর কেন্দ্রের চারপাশে দ্রুত ঘোরে।",
+        },
+      },
+    ],
+  },
+  {
+    id: "physics",
+    emoji: "🧲",
+    accent: "from-rose-500/30 via-slate-900/35 to-amber-400/20",
+    title: { en: "Gravity & Pendulum", bn: "মাধ্যাকর্ষণ ও দোলক" },
+    tagline: {
+      en: "Compare how fast a pendulum swings on Earth, Moon, Mars & Jupiter.",
+      bn: "পৃথিবী, চাঁদ, মঙ্গল ও বৃহস্পতিতে দোলক কত দ্রুত দোলে তা দেখো।",
+    },
+    question: {
+      en: "How does gravity change the way things swing?",
+      bn: "মাধ্যাকর্ষণ কীভাবে দোলকের গতি বদলে দেয়?",
+    },
+    intro: {
+      en: "Stronger gravity pulls the swinging bob back faster. Try switching from Earth to the Moon or Jupiter and watch the difference!",
+      bn: "বেশি মাধ্যাকর্ষণ দোলককে দ্রুত নিচে টেনে আনে। পৃথিবী থেকে চাঁদ বা বৃহস্পতিতে বদলে দেখো কত পার্থক্য হয়!",
+    },
+    quiz: [
+      {
+        emoji: "🌙",
+        q: { en: "Where does a pendulum swing the slowest?", bn: "কোন জায়গায় একটি দোলক সবচেয়ে ধীরে দুলবে?" },
+        options: [
+          { en: "Jupiter", bn: "বৃহস্পতি" },
+          { en: "Earth", bn: "পৃথিবী" },
+          { en: "The Moon", bn: "চাঁদ" },
+          { en: "Mars", bn: "মঙ্গল" },
+        ],
+        answerIndex: 2,
+        why: {
+          en: "The Moon has the weakest gravity here (1.6 m/s²), so swings take longer!",
+          bn: "চাঁদের মাধ্যাকর্ষণ সবচেয়ে কম (১.৬ m/s²), তাই দোলন অনেক ধীর হয়!",
+        },
+      },
+      {
+        emoji: "🟠",
+        q: { en: "Which planet pulls things down the hardest?", bn: "কোন গ্রহ জিনিসপত্রকে সবচেয়ে জোরে নিচে টানে?" },
+        options: [
+          { en: "Jupiter", bn: "বৃহস্পতি" },
+          { en: "Moon", bn: "চাঁদ" },
+          { en: "Mars", bn: "মঙ্গল" },
+          { en: "Earth", bn: "পৃথিবী" },
+        ],
+        answerIndex: 0,
+        why: {
+          en: "Jupiter is gigantic, so its gravity (24.8 m/s²) is much stronger than Earth's.",
+          bn: "বৃহস্পতি অনেক বিশাল বলে এর মাধ্যাকর্ষণ (২৪.৮ m/s²) পৃথিবীর চেয়ে অনেক বেশি।",
+        },
+      },
+      {
+        emoji: "🧵",
+        q: { en: "What happens if you make the string longer?", bn: "দোলকের দড়ি লম্বা করলে কী হয়?" },
+        options: [
+          { en: "It swings slower", bn: "এটি ধীরে দোলে" },
+          { en: "It stops forever", bn: "চিরতরে থেমে যায়" },
+          { en: "Gravity disappears", bn: "মাধ্যাকর্ষণ চলে যায়" },
+          { en: "It floats up", bn: "ওপরে ভেসে ওঠে" },
+        ],
+        answerIndex: 0,
+        why: {
+          en: "A longer pendulum travels a wider arc, so each swing takes more time.",
+          bn: "দড়ি লম্বা হলে পথ বড় হয়, তাই একবার দুলতে বেশি সময় লাগে।",
+        },
+      },
+    ],
+  },
+  {
+    id: "biology",
+    emoji: "🌱",
+    accent: "from-emerald-500/35 via-teal-950/35 to-lime-400/20",
+    title: { en: "Plant Cell", bn: "উদ্ভিদ কোষ" },
+    tagline: {
+      en: "Look inside a living green plant cell and meet every tiny part.",
+      bn: "একটি সবুজ উদ্ভিদ কোষের ভেতরে তাকিয়ে প্রতিটি অংশকে চেনো।",
+    },
+    question: {
+      en: "What is hidden inside a tiny leaf cell?",
+      bn: "একটি ছোট্ট পাতার কোষের ভেতরে কী কী থাকে?",
+    },
+    intro: {
+      en: "Every leaf is made of millions of microscopic cells. Each part inside has a special job — making food, storing water, and creating energy.",
+      bn: "প্রতিটি পাতা লাখ লাখ ক্ষুদ্র কোষ দিয়ে তৈরি। ভেতরের প্রতিটি অংশের আলাদা কাজ আছে — খাবার তৈরি, পানি জমা রাখা ও শক্তি জোগানো।",
+    },
+    quiz: [
+      {
+        emoji: "🌿",
+        q: { en: "Which part turns sunlight into plant food?", bn: "কোন অংশ সূর্যের আলো দিয়ে গাছের খাবার বানায়?" },
+        options: [
+          { en: "Chloroplast", bn: "ক্লোরোপ্লাস্ট" },
+          { en: "Vacuole", bn: "কোষ গহ্বর" },
+          { en: "Nucleus", bn: "নিউক্লিয়াস" },
+          { en: "Cell Wall", bn: "কোষ প্রাচীর" },
+        ],
+        answerIndex: 0,
+        why: {
+          en: "Chloroplasts contain green chlorophyll to make food using sunlight.",
+          bn: "ক্লোরোপ্লাস্টে সবুজ ক্লোরোফিল থাকে যা সূর্যের আলোয় খাবার বানায়।",
+        },
+      },
+      {
+        emoji: "⚡",
+        q: { en: "Which part is the cell's tiny powerhouse?", bn: "কোষের ছোট্ট শক্তিঘর কাকে বলা হয়?" },
+        options: [
+          { en: "Mitochondria", bn: "মাইটোকন্ড্রিয়া" },
+          { en: "Cell Wall", bn: "কোষ প্রাচীর" },
+          { en: "Vacuole", bn: "কোষ গহ্বর" },
+          { en: "Nucleus", bn: "নিউক্লিয়াস" },
+        ],
+        answerIndex: 0,
+        why: {
+          en: "Mitochondria release usable energy to keep the cell alive and working.",
+          bn: "মাইটোকন্ড্রিয়া কোষকে সচল রাখতে শক্তি তৈরি করে।",
+        },
+      },
+      {
+        emoji: "💧",
+        q: { en: "Where does a plant cell store water?", bn: "উদ্ভিদ কোষ কোথায় পানি জমা রাখে?" },
+        options: [
+          { en: "Vacuole", bn: "কোষ গহ্বর" },
+          { en: "Nucleus", bn: "নিউক্লিয়াস" },
+          { en: "Mitochondria", bn: "মাইটোকন্ড্রিয়া" },
+          { en: "Chloroplast", bn: "ক্লোরোপ্লাস্ট" },
+        ],
+        answerIndex: 0,
+        why: {
+          en: "The large central vacuole acts like a water tank inside the plant cell.",
+          bn: "বড় কোষ গহ্বরটি কোষের ভেতরে পানির ট্যাংকের মতো কাজ করে।",
+        },
+      },
+    ],
+  },
+  {
+    id: "maths",
+    emoji: "➗",
+    accent: "from-amber-500/30 via-indigo-950/30 to-sky-400/20",
+    title: { en: "Fractions & Blocks", bn: "ভগ্নাংশ ও গণিত" },
+    tagline: {
+      en: "See fractions, decimals & percentages as 3D blocks you control.",
+      bn: "৩ডি ব্লকের সাহায্যে ভগ্নাংশ, দশমিক ও শতকরা সহজে বুঝে নাও।",
+    },
+    question: {
+      en: "How do fractions, decimals, and percentages connect?",
+      bn: "ভগ্নাংশ, দশমিক ও শতকরার মধ্যে সম্পর্ক কী?",
+    },
+    intro: {
+      en: "All three describe the same part of a whole! Change the number of pieces and watch the fraction, decimal, and percent update together.",
+      bn: "তিনটিই একই পূর্ণ বস্তুর অংশ বোঝায়! ভাগের সংখ্যা বদলে দেখো কীভাবে ভগ্নাংশ, দশমিক ও শতকরা একসাথে বদলে যায়।",
+    },
+    quiz: [
+      {
+        emoji: "½",
+        q: { en: "What is 1/2 as a percentage?", bn: "১/২ মানে শতকরা কত শতাংশ?" },
+        options: [
+          { en: "25%", bn: "২৫%" },
+          { en: "50%", bn: "৫০%" },
+          { en: "75%", bn: "৭৫%" },
+          { en: "100%", bn: "১০০%" },
+        ],
+        answerIndex: 1,
+        why: {
+          en: "Half of 100 is 50 — so 1/2 = 0.50 = 50%!",
+          bn: "১০০ এর অর্ধেক হলো ৫০ — তাই ১/২ = ০.৫০ = ৫০%!",
+        },
+      },
+      {
+        emoji: "¾",
+        q: { en: "What is 3/4 as a decimal?", bn: "৩/৪ দশমিকে কত হয়?" },
+        options: [
+          { en: "0.25", bn: "০.২৫" },
+          { en: "0.50", bn: "০.৫০" },
+          { en: "0.75", bn: "০.৭৫" },
+          { en: "0.80", bn: "০.৮০" },
+        ],
+        answerIndex: 2,
+        why: {
+          en: "Three quarters equals 0.75, or 75%!",
+          bn: "চার ভাগের তিন ভাগ মানে ০.৭৫ বা ৭৫%!",
+        },
+      },
+      {
+        emoji: "¼",
+        q: { en: "If you split a bar into 4 equal pieces and take 1, you have:", bn: "একটি বারকে ৪ ভাগ করে ১ ভাগ নিলে কত হবে?" },
+        options: [
+          { en: "1/4 (25%)", bn: "১/৪ (২৫%)" },
+          { en: "1/2 (50%)", bn: "১/২ (৫০%)" },
+          { en: "3/4 (75%)", bn: "৩/৪ (৭৫%)" },
+          { en: "1/8 (12%)", bn: "১/৮ (১২%)" },
+        ],
+        answerIndex: 0,
+        why: {
+          en: "1 out of 4 equal pieces is one quarter (1/4 = 25%).",
+          bn: "৪টি সমান ভাগের ১টি মানে এক-চতুর্থাংশ (১/৪ = ২৫%)।",
         },
       },
     ],

@@ -16,8 +16,8 @@ function fakeVoice(name: string, lang: string, localService = true): SpeechSynth
 }
 
 describe("Wonder Shelf data", () => {
-  it("provides 4 bilingual learning modules with quizzes", () => {
-    expect(EXPLORE_MODULES).toHaveLength(4);
+  it("provides 8 bilingual learning modules covering all 6 science & maths subjects", () => {
+    expect(EXPLORE_MODULES).toHaveLength(8);
     for (const m of EXPLORE_MODULES) {
       expect(m.title.en.length).toBeGreaterThan(0);
       expect(m.title.bn.length).toBeGreaterThan(0);
@@ -79,7 +79,7 @@ describe("Natural voice selection", () => {
 });
 
 describe("ExploreHub component", () => {
-  it("renders all 4 3D Wonder Lab modules in English and Bengali", () => {
+  it("renders all 8 3D Wonder Lab modules and Kids3D attribution", () => {
     let current = "en" as "en" | "bn";
     const { rerender } = render(
       <ExploreHub lang={current} setLang={(l) => { current = l; }} onSelect={() => {}} />,
@@ -88,10 +88,16 @@ describe("ExploreHub component", () => {
     expect(screen.getByText("Day, Night & Earth")).toBeInTheDocument();
     expect(screen.getByText("The Moon Phases")).toBeInTheDocument();
     expect(screen.getByText("3D Shapes")).toBeInTheDocument();
+    expect(screen.getByText("Atoms & Molecules")).toBeInTheDocument();
+    expect(screen.getByText("Gravity & Pendulum")).toBeInTheDocument();
+    expect(screen.getByText("Plant Cell")).toBeInTheDocument();
+    expect(screen.getByText("Fractions & Blocks")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Kids3D/i })).toHaveAttribute("href", "https://kids3d.xyz/");
 
     rerender(<ExploreHub lang="bn" setLang={() => {}} onSelect={() => {}} />);
     expect(screen.getByText("সৌরজগৎ")).toBeInTheDocument();
-    expect(screen.getByText("৩ডি আকৃতি")).toBeInTheDocument();
+    expect(screen.getByText("পরমাণু ও অণু")).toBeInTheDocument();
+    expect(screen.getByText("উদ্ভিদ কোষ")).toBeInTheDocument();
   });
 });
 

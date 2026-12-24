@@ -17,6 +17,10 @@ const SolarSystemScene = dynamic(() => import("@/components/explore/SolarSystemS
 const EarthScene = dynamic(() => import("@/components/explore/EarthScene"), { ssr: false });
 const MoonPhasesScene = dynamic(() => import("@/components/explore/MoonPhasesScene"), { ssr: false });
 const ShapesScene = dynamic(() => import("@/components/explore/ShapesScene"), { ssr: false });
+const ChemistryScene = dynamic(() => import("@/components/explore/ChemistryScene"), { ssr: false });
+const PhysicsScene = dynamic(() => import("@/components/explore/PhysicsScene"), { ssr: false });
+const BiologyScene = dynamic(() => import("@/components/explore/BiologyScene"), { ssr: false });
+const MathsScene = dynamic(() => import("@/components/explore/MathsScene"), { ssr: false });
 
 const BN = /[\u0980-\u09FF]/;
 
@@ -85,7 +89,7 @@ export default function ExplorePage() {
           </button>
 
           {/* Compact horizontal topic switcher */}
-          <nav className="hidden md:flex items-center gap-1" aria-label={EXPLORE_UI.allTopics[lang]}>
+          <nav className="hidden lg:flex items-center gap-1 overflow-x-auto max-w-[54vw]" aria-label={EXPLORE_UI.allTopics[lang]}>
             {EXPLORE_MODULES.map((m) => (
               <button
                 key={m.id}
@@ -94,7 +98,8 @@ export default function ExplorePage() {
                   setActiveId(m.id);
                   setQuizOpen(false);
                 }}
-                className={`px-3 h-9 rounded-full text-xs font-semibold transition flex items-center gap-1 ${cls(
+                title={m.title[lang]}
+                className={`px-2.5 h-9 rounded-full text-xs font-semibold transition flex items-center gap-1 shrink-0 ${cls(
                   m.title[lang],
                 )} ${
                   m.id === activeModule.id
@@ -103,12 +108,12 @@ export default function ExplorePage() {
                 }`}
               >
                 <span aria-hidden>{m.emoji}</span>
-                <span>{m.title[lang]}</span>
+                {m.id === activeModule.id && <span>{m.title[lang]}</span>}
               </button>
             ))}
           </nav>
 
-          <span className={`md:hidden text-sm font-bold truncate ${cls(activeModule.title[lang])}`}>
+          <span className={`lg:hidden text-sm font-bold truncate ${cls(activeModule.title[lang])}`}>
             {activeModule.emoji} {activeModule.title[lang]}
           </span>
         </div>
@@ -159,6 +164,10 @@ export default function ExplorePage() {
         {activeModule.id === "earth" && <EarthScene lang={lang} />}
         {activeModule.id === "moon" && <MoonPhasesScene lang={lang} />}
         {activeModule.id === "shapes" && <ShapesScene lang={lang} />}
+        {activeModule.id === "chemistry" && <ChemistryScene lang={lang} />}
+        {activeModule.id === "physics" && <PhysicsScene lang={lang} />}
+        {activeModule.id === "biology" && <BiologyScene lang={lang} />}
+        {activeModule.id === "maths" && <MathsScene lang={lang} />}
       </div>
 
       {quizOpen && (
