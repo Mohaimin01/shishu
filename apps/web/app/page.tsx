@@ -123,6 +123,9 @@ export default function Home() {
           <Link href="/words" className="bg-primary text-white rounded-3xl px-6 py-4 text-lg font-semibold text-center min-h-[56px] flex items-center justify-center active:scale-[0.98] transition duration-gentle hover:bg-[#4F7064]">
             Word Rows · study my languages
           </Link>
+          <Link href="/explore" className="bg-surface text-text ring-1 ring-primary/30 rounded-3xl px-6 py-4 text-lg font-semibold text-center min-h-[56px] flex items-center justify-center active:scale-[0.98] transition duration-gentle hover:shadow">
+            🪐 Wonder Shelf · 3D study
+          </Link>
           <Link
             href="/parent"
             className="text-center text-muted underline-offset-4 hover:underline px-6 py-2 min-h-[48px] flex items-center justify-center"
@@ -144,6 +147,9 @@ export default function Home() {
           </Link>
           <Link href="/garden" className="bg-[#1a2150] text-white rounded-3xl px-6 py-4 text-lg font-semibold text-center min-h-[56px] flex items-center justify-center active:scale-[0.98] transition duration-gentle hover:shadow">
             🌱 Seed Garden · বীজের বাগান
+          </Link>
+          <Link href="/explore" className="bg-[#E9EFEA] text-[#2B433B] ring-1 ring-primary/30 rounded-3xl px-6 py-4 text-lg font-semibold text-center min-h-[56px] flex items-center justify-center active:scale-[0.98] transition duration-gentle hover:shadow">
+            🪐 Wonder Shelf · বিস্ময়ের ঝুলি
           </Link>
           <Link
             href="/words"

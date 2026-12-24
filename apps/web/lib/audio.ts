@@ -56,27 +56,111 @@ export function pop() {
 }
 
 const SPEECH_LANG: Record<string, string> = {
-  en: "en-US", bn: "bn-IN", hi: "hi-IN", ur: "ur-PK", ar: "ar-SA", es: "es-ES", fr: "fr-FR",
+  en: "en-US", bn: "bn-BD", hi: "hi-IN", ur: "ur-PK", ar: "ar-SA", es: "es-ES", fr: "fr-FR",
   de: "de-DE", pt: "pt-BR", ru: "ru-RU", tr: "tr-TR", id: "id-ID", zh: "zh-CN", ja: "ja-JP",
   ko: "ko-KR", it: "it-IT", ta: "ta-IN", te: "te-IN", mr: "mr-IN", gu: "gu-IN", pa: "pa-IN",
   ne: "ne-NP", si: "si-LK", th: "th-TH", vi: "vi-VN", fa: "fa-IR", sw: "sw-KE", nl: "nl-NL",
   pl: "pl-PL", uk: "uk-UA", el: "el-GR", he: "he-IL", ms: "ms-MY", fil: "fil-PH",
 };
 
-/** Speaks using device speech synthesis; returns false when no voice exists for the language. */
-export function speak(text: string, langCode: string, rate = 0.8): boolean {
+/** Ordered regional preferences so we always pick the most natural local accent first (e.g. Bangladeshi Bangla before Kolkata Bangla). */
+const PREFERRED_LOCALES: Record<string, string[]> = {
+  bn: ["bn-bd", "bn-in"],
+  en: ["en-us", "en-gb", "en-au"],
+  es: ["es-419", "es-es", "es-mx", "es-us"],
+  pt: ["pt-br", "pt-pt"],
+  ar: ["ar-sa", "ar-eg", "ar-ae"],
+  fr: ["fr-fr", "fr-ca"],
+  zh: ["zh-cn", "zh-tw"],
+};
+
+/** Score a speech voice so Neural/Natural/Enhanced/local-accent voices win over robotic defaults. */
+function scoreVoice(v: SpeechSynthesisVoice, langCode: string, target: string): number {
+  const vLang = v.lang.toLowerCase().replace("_", "-");
+  const base = langCode.toLowerCase().split("-")[0];
+  const prefs = PREFERRED_LOCALES[base] ?? [target.toLowerCase()];
+
+  let score = 0;
+  const exactIdx = prefs.indexOf(vLang);
+  if (exactIdx !== -1) {
+    // Strongly prefer the primary regional locale (e.g. bn-BD over bn-IN)
+    score += 100 - exactIdx * 25;
+  } else if (vLang.startsWith(base + "-") || vLang === base) {
+    score += 40;
+  } else {
+    return -1;
+  }
+
+  const name = v.name.toLowerCase();
+  // Prefer modern neural / natural / enhanced voices over legacy robotic synthesizers
+  if (/natural|neural|wavenet|chirp|enhanced|premium|online/.test(name)) score += 35;
+  if (/google|microsoft|samantha|nabanita|pradeep|tanisha|bashkar/.test(name)) score += 18;
+  // Slightly prefer higher-quality remote neural voices when available
+  if (v.localService === false) score += 8;
+  // Deprioritize robotic legacy engines
+  if (/espeak|flite|festival|compact/.test(name)) score -= 40;
+
+  return score;
+}
+
+/** Pick the most natural available SpeechSynthesisVoice for a language code. */
+export function pickBestVoice(langCode: string, allVoices?: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
+  const all = allVoices ?? (typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis.getVoices() : []);
+  if (all.length === 0) return null;
+  const target = SPEECH_LANG[langCode] ?? langCode;
+
+  let best: SpeechSynthesisVoice | null = null;
+  let bestScore = -1;
+  for (const v of all) {
+    const s = scoreVoice(v, langCode, target);
+    if (s > bestScore) {
+      bestScore = s;
+      best = v;
+    }
+  }
+  return best;
+}
+
+/** Strip decorative emojis & excess symbols so speech synthesis sounds smooth and human. */
+function cleanForSpeech(text: string): string {
+  return text
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, " ")
+    .replace(/[·•|—–]/g, ", ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Stop any currently playing voice narration cleanly. */
+export function stopSpeaking(): void {
+  if (typeof window !== "undefined" && "speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+/** Speaks using the most natural device voice available; returns false when no voice exists for the language. */
+export function speak(text: string, langCode: string, rate = 0.9): boolean {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+  const cleaned = cleanForSpeech(text);
+  if (!cleaned) return false;
+
   const target = SPEECH_LANG[langCode] ?? langCode;
   const all = window.speechSynthesis.getVoices();
-  const voices = all.filter((v) => v.lang.toLowerCase().startsWith(target.split("-")[0].toLowerCase()));
+  const best = pickBestVoice(langCode, all);
   // Browsers load their voice list lazily: an EMPTY list means "not loaded yet", so let the
   // browser pick by lang instead of staying silent. Only give up when voices are loaded and none fit.
-  if (all.length > 0 && voices.length === 0 && langCode !== "en") return false;
-  const u = new SpeechSynthesisUtterance(text);
-  if (voices.length > 0) u.voice = voices[0];
-  u.lang = target;
-  u.rate = rate;
-  u.volume = 0.9;
+  if (all.length > 0 && !best && langCode !== "en") return false;
+
+  const u = new SpeechSynthesisUtterance(cleaned);
+  if (best) {
+    u.voice = best;
+    u.lang = best.lang;
+  } else {
+    u.lang = target;
+  }
+  // Bangla & Indic scripts sound much more natural slightly slower than English
+  u.rate = langCode === "bn" || langCode === "hi" || langCode === "ur" ? Math.min(rate, 0.88) : rate;
+  u.pitch = 1.0;
+  u.volume = 0.92;
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(u);
   return true;
