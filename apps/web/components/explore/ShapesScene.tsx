@@ -56,15 +56,15 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
     const geo = buildGeometry(shapeId);
     const mat = new THREE.MeshStandardMaterial({
       color: active.color,
-      roughness: 0.72,
-      metalness: 0.04,
+      roughness: 0.36,
+      metalness: 0.12,
       transparent: showEdges,
       opacity: showEdges ? 0.25 : 1,
     });
     const mesh = new THREE.Mesh(geo, mat);
     const wire = new THREE.LineSegments(
       new THREE.EdgesGeometry(geo),
-      new THREE.LineBasicMaterial({ color: "#e9e2d4" }),
+      new THREE.LineBasicMaterial({ color: "#f6c959" }),
     );
     wire.visible = true;
     group.add(mesh, wire);
@@ -79,7 +79,7 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
     const height = container.clientHeight || window.innerHeight;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#142127");
+    scene.background = new THREE.Color("#080c22");
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
     camera.position.set(3.2, 2.6, 5.8);
@@ -112,11 +112,11 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
 
     // Initial shape
     const geo = buildGeometry("cube");
-    const mat = new THREE.MeshStandardMaterial({ color: SHAPES[0].color, roughness: 0.72, metalness: 0.04 });
+    const mat = new THREE.MeshStandardMaterial({ color: SHAPES[0].color, roughness: 0.36, metalness: 0.12 });
     const mesh = new THREE.Mesh(geo, mat);
     const wire = new THREE.LineSegments(
       new THREE.EdgesGeometry(geo),
-      new THREE.LineBasicMaterial({ color: "#e9e2d4" }),
+      new THREE.LineBasicMaterial({ color: "#f6c959" }),
     );
     group.add(mesh, wire);
     sceneRef.current.mesh = mesh;
@@ -170,7 +170,7 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
       {/* Clean info card top-right */}
-      <aside className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 w-[235px] sm:w-[270px] glass rounded-3xl p-4 bg-[#142228]/90 border border-white/15 text-[#F3EFE6] space-y-2.5">
+      <aside className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 w-[235px] sm:w-[270px] glass rounded-3xl p-4 bg-[#0f163b]/90 border border-white/20 text-white space-y-2.5">
         <div className="flex items-center gap-2">
           <span className="text-3xl" aria-hidden>{active.emoji}</span>
           <h2 className={`text-lg font-bold ${cls(active.name[lang])}`}>{active.name[lang]}</h2>
@@ -183,15 +183,15 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
         <div className="grid grid-cols-3 gap-1.5 text-center">
           <div className="rounded-xl bg-white/10 py-1.5">
             <span className="block text-[10px] text-white/60">{EXPLORE_UI.faces[lang]}</span>
-            <b className="text-base text-[#D4A373]">{active.faces}</b>
+            <b className="text-base text-[#f6c959]">{active.faces}</b>
           </div>
           <div className="rounded-xl bg-white/10 py-1.5">
             <span className="block text-[10px] text-white/60">{EXPLORE_UI.edges[lang]}</span>
-            <b className="text-base text-[#9EC2CF]">{active.edges}</b>
+            <b className="text-base text-sky-300">{active.edges}</b>
           </div>
           <div className="rounded-xl bg-white/10 py-1.5">
             <span className="block text-[10px] text-white/60">{EXPLORE_UI.vertices[lang]}</span>
-            <b className="text-base text-[#9BC4B5]">{active.vertices}</b>
+            <b className="text-base text-emerald-300">{active.vertices}</b>
           </div>
         </div>
 
@@ -201,7 +201,7 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
 
         <button
           onClick={() => speak(`${active.name[lang]}. ${active.desc[lang]}`, lang, 0.9)}
-          className="w-full rounded-xl py-2 bg-[#7FA99B] text-[#101B20] text-xs font-semibold min-h-[36px]"
+          className="w-full rounded-xl py-2 bg-[#f6c959] text-[#0b1230] text-xs font-bold min-h-[36px]"
         >
           🔊 {EXPLORE_UI.listen[lang]}
         </button>
@@ -214,7 +214,7 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
             onClick={() => setShowEdges((v) => !v)}
             aria-pressed={showEdges}
             className={`px-3.5 py-1.5 rounded-full transition ${
-              showEdges ? "bg-[#7FA99B] text-[#101B20]" : "bg-white/10 text-[#F3EFE6]"
+              showEdges ? "bg-[#f6c959] text-[#0b1230]" : "bg-white/10 text-white"
             }`}
           >
             {showEdges ? `🧊 ${EXPLORE_UI.solid[lang]}` : `⬡ ${EXPLORE_UI.wireframe[lang]}`}
@@ -223,7 +223,7 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
             onClick={() => setSpinning((v) => !v)}
             aria-pressed={spinning}
             className={`px-3.5 py-1.5 rounded-full transition ${
-              spinning ? "bg-[#7FA99B]/30 text-[#C9E0D7]" : "bg-white/10 text-white/75"
+              spinning ? "bg-emerald-300/25 text-emerald-200" : "bg-white/10 text-white/75"
             }`}
           >
             {spinning ? `⏸ ${EXPLORE_UI.pause[lang]}` : `▶️ ${EXPLORE_UI.spin[lang]}`}
@@ -239,8 +239,8 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
                 s.name[lang],
               )} ${
                 shapeId === s.id
-                  ? "bg-[#7FA99B] text-[#101B20] border-[#7FA99B]"
-                  : "glass border-white/15 text-[#F3EFE6] hover:border-[#7FA99B]/70"
+                  ? "bg-[#f6c959] text-[#0b1230] border-[#f6c959]"
+                  : "glass border-white/20 text-white hover:border-[#f6c959]/70"
               }`}
             >
               <span aria-hidden>{s.emoji}</span>

@@ -45,7 +45,7 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
     const height = container.clientHeight || window.innerHeight;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#101B20");
+    scene.background = new THREE.Color("#060918");
 
     const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 600);
     camera.position.set(0, 26, 48);
@@ -379,8 +379,8 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
               p.name[lang],
             )} ${
               selectedId === p.id
-                ? "bg-[#7FA99B] text-[#101B20] border-[#7FA99B]"
-                : "bg-[#192A31]/80 text-[#F3EFE6] border-white/20 hover:border-[#7FA99B]"
+                ? "bg-[#f6c959] text-[#0b1230] border-[#f6c959]"
+                : "bg-[#12183a]/80 text-white border-white/25 hover:border-[#f6c959]"
             }`}
           >
             {p.name[lang]}
@@ -390,12 +390,12 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
 
       {/* Right-hand detail card (never overlaps bottom selector or top nav!) */}
       {selected && (
-        <aside className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 w-[268px] sm:w-[300px] max-h-[calc(100%-130px)] overflow-y-auto glass rounded-3xl p-4 bg-[#142228]/90 border border-white/15 text-[#F3EFE6] space-y-3 fade-up">
+        <aside className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 w-[268px] sm:w-[300px] max-h-[calc(100%-130px)] overflow-y-auto glass rounded-3xl p-4 bg-[#0f163b]/90 border border-white/20 text-white space-y-3 fade-up">
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="text-2xl leading-none mb-1" aria-hidden>{selected.emoji}</p>
               <h2 className={`text-xl font-bold ${cls(selected.name[lang])}`}>{selected.name[lang]}</h2>
-              <p className={`text-xs text-[#D4A373] ${cls(selected.tagline[lang])}`}>{selected.tagline[lang]}</p>
+              <p className={`text-xs text-[#f6c959] ${cls(selected.tagline[lang])}`}>{selected.tagline[lang]}</p>
             </div>
             <button
               onClick={resetAll}
@@ -434,7 +434,7 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => speakPlanet(selected)}
-              className="flex-1 rounded-xl px-3 py-2 bg-[#7FA99B] text-[#101B20] text-xs font-semibold min-h-[38px]"
+              className="flex-1 rounded-xl px-3 py-2 bg-[#f6c959] text-[#0b1230] text-xs font-bold min-h-[38px]"
             >
               {speaking ? "🔊 ..." : `🔊 ${EXPLORE_UI.listen[lang]}`}
             </button>
@@ -471,7 +471,7 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
               value={speed}
               onChange={(e) => setSpeed(Number(e.target.value))}
               aria-label={EXPLORE_UI.speed[lang]}
-              className="w-16 sm:w-20 accent-[#7FA99B]"
+              className="w-16 sm:w-20 accent-[#f6c959]"
             />
             <span>🐇</span>
           </label>
@@ -479,7 +479,7 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
             onClick={() => setShowOrbits((v) => !v)}
             aria-pressed={showOrbits}
             className={`px-2.5 py-1 rounded-full font-semibold ${
-              showOrbits ? "bg-[#7FA99B]/30 text-[#C9E0D7]" : "bg-white/10 text-white/70"
+              showOrbits ? "bg-[#f6c959]/25 text-[#f6c959]" : "bg-white/10 text-white/70"
             }`}
           >
             ⭕ {EXPLORE_UI.orbitLines[lang]}
@@ -488,7 +488,7 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
             onClick={() => setShowNames((v) => !v)}
             aria-pressed={showNames}
             className={`px-2.5 py-1 rounded-full font-semibold ${
-              showNames ? "bg-[#7FA99B]/30 text-[#C9E0D7]" : "bg-white/10 text-white/70"
+              showNames ? "bg-[#f6c959]/25 text-[#f6c959]" : "bg-white/10 text-white/70"
             }`}
           >
             🏷️ {EXPLORE_UI.showNames[lang]}
@@ -515,8 +515,8 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
                 p.name[lang],
               )} ${
                 selectedId === p.id
-                  ? "bg-[#7FA99B] text-[#101B20] border-[#7FA99B]"
-                  : "glass border-white/15 text-[#F3EFE6] hover:border-[#7FA99B]/70"
+                  ? "bg-[#f6c959] text-[#0b1230] border-[#f6c959]"
+                  : "glass border-white/20 text-white hover:border-[#f6c959]/70"
               }`}
             >
               <span aria-hidden>{p.emoji}</span>

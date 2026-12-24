@@ -123,8 +123,8 @@ export default function Home() {
           <Link href="/words" className="bg-primary text-white rounded-3xl px-6 py-4 text-lg font-semibold text-center min-h-[56px] flex items-center justify-center active:scale-[0.98] transition duration-gentle hover:bg-[#4F7064]">
             Word Rows · study my languages
           </Link>
-          <Link href="/explore" className="bg-surface text-text ring-1 ring-primary/30 rounded-3xl px-6 py-4 text-lg font-semibold text-center min-h-[56px] flex items-center justify-center active:scale-[0.98] transition duration-gentle hover:shadow">
-            🪐 Wonder Shelf · 3D study
+          <Link href="/explore" className="bg-[#12183a] text-[#f6c959] rounded-3xl px-6 py-4 text-lg font-semibold text-center min-h-[56px] flex items-center justify-center active:scale-[0.98] transition duration-gentle hover:shadow">
+            🪐 3D Wonder Lab · Space &amp; Shapes
           </Link>
           <Link
             href="/parent"
@@ -148,8 +148,8 @@ export default function Home() {
           <Link href="/garden" className="bg-[#1a2150] text-white rounded-3xl px-6 py-4 text-lg font-semibold text-center min-h-[56px] flex items-center justify-center active:scale-[0.98] transition duration-gentle hover:shadow">
             🌱 Seed Garden · বীজের বাগান
           </Link>
-          <Link href="/explore" className="bg-[#E9EFEA] text-[#2B433B] ring-1 ring-primary/30 rounded-3xl px-6 py-4 text-lg font-semibold text-center min-h-[56px] flex items-center justify-center active:scale-[0.98] transition duration-gentle hover:shadow">
-            🪐 Wonder Shelf · বিস্ময়ের ঝুলি
+          <Link href="/explore" className="bg-[#0f163b] text-[#f6c959] ring-1 ring-[#f6c959]/40 rounded-3xl px-6 py-4 text-lg font-semibold text-center min-h-[56px] flex items-center justify-center active:scale-[0.98] transition duration-gentle hover:shadow">
+            🪐 3D Wonder Lab · ৩ডি শেখার জগত
           </Link>
           <Link
             href="/words"

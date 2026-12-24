@@ -70,9 +70,9 @@ export default function ExplorePage() {
   const cls = (s: string) => (BN.test(s) ? "font-bengali" : "");
 
   return (
-    <main className="fixed inset-0 bg-[#101B20] text-[#F3EFE6] flex flex-col overflow-hidden">
+    <main className="fixed inset-0 bg-[#060918] text-white flex flex-col overflow-hidden">
       {/* Persistent non-overlapping top HUD bar */}
-      <header className="relative z-30 h-14 px-3 sm:px-4 bg-[#142228]/92 backdrop-blur-md border-b border-white/12 flex items-center justify-between gap-2 shrink-0">
+      <header className="relative z-30 h-14 px-3 sm:px-4 bg-[#0b1029]/92 backdrop-blur-md border-b border-white/15 flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2 min-w-0">
           <button
             onClick={() => {
@@ -98,7 +98,7 @@ export default function ExplorePage() {
                   m.title[lang],
                 )} ${
                   m.id === activeModule.id
-                    ? "bg-[#7FA99B] text-[#101B20]"
+                    ? "bg-[#f6c959] text-[#0b1230]"
                     : "text-white/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
@@ -124,9 +124,9 @@ export default function ExplorePage() {
 
           <button
             onClick={() => setQuizOpen(true)}
-            className="rounded-full px-3 h-9 bg-[#7FA99B] text-[#101B20] text-xs font-semibold flex items-center gap-1"
+            className="rounded-full px-3 h-9 bg-[#f6c959] text-[#0b1230] text-xs font-bold flex items-center gap-1"
           >
-            <span>{EXPLORE_UI.quickQuiz[lang]}</span>
+            ✨ <span>{EXPLORE_UI.quickQuiz[lang]}</span>
           </button>
 
           <div className="rounded-full p-0.5 bg-white/10 flex" role="group" aria-label="Language">
@@ -147,7 +147,7 @@ export default function ExplorePage() {
       </header>
 
       {/* Subtle curious question ribbon */}
-      <div className="relative z-20 px-4 py-1.5 bg-gradient-to-b from-[#142228]/75 to-transparent pointer-events-none">
+      <div className="relative z-20 px-4 py-1.5 bg-gradient-to-b from-[#0b1029]/75 to-transparent pointer-events-none">
         <p className={`text-center text-xs sm:text-sm font-semibold text-white/90 ${cls(activeModule.question[lang])}`}>
           {activeModule.question[lang]}
         </p>

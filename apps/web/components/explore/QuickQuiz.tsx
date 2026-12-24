@@ -58,21 +58,21 @@ export default function QuickQuiz({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#132026]/55 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
       aria-label={EXPLORE_UI.quickQuiz[lang]}
     >
       <Confetti burst={burst} />
-      <div className="rounded-3xl p-5 sm:p-6 w-full max-w-md text-[#2B2B2B] border border-[#2B2B2B]/10 bg-[#F7F5F0] shadow-xl space-y-4">
+      <div className="glass rounded-3xl p-5 sm:p-6 w-full max-w-md text-white border border-white/25 bg-[#0f163b]/95 shadow-2xl space-y-4">
         <div className="flex items-center justify-between">
-          <span className={`text-sm font-semibold text-[#4F7064] ${cls(EXPLORE_UI.quickQuiz[lang])}`}>
-            {EXPLORE_UI.quickQuiz[lang]} {!done && `· ${idx + 1}/${questions.length}`}
+          <span className={`text-sm font-semibold text-[#f6c959] ${cls(EXPLORE_UI.quickQuiz[lang])}`}>
+            ✨ {EXPLORE_UI.quickQuiz[lang]} {!done && `· ${idx + 1}/${questions.length}`}
           </span>
           <button
             onClick={() => { stopSpeaking(); onClose(); }}
             aria-label={EXPLORE_UI.close[lang]}
-            className="w-9 h-9 rounded-full bg-white border border-[#2B2B2B]/10 hover:bg-[#E9EFEA] flex items-center justify-center text-sm"
+            className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm"
           >
             ✕
           </button>
@@ -80,12 +80,12 @@ export default function QuickQuiz({
 
         {done ? (
           <div className="text-center py-4 space-y-3">
-            <div className="text-5xl" aria-hidden>🌱</div>
+            <div className="text-5xl" aria-hidden>🎉</div>
             <h3 className={`text-2xl font-bold ${cls(EXPLORE_UI.quizDone[lang])}`}>
               {EXPLORE_UI.quizDone[lang]}
             </h3>
-            <p className="text-lg text-[#4F7064] font-semibold">
-              {score} / {questions.length}
+            <p className="text-lg text-[#f6c959] font-semibold">
+              ⭐ {score} / {questions.length}
             </p>
             <div className="flex items-center justify-center gap-3 pt-2">
               <button
@@ -96,13 +96,13 @@ export default function QuickQuiz({
                   setScore(0);
                   setDone(false);
                 }}
-                className="rounded-2xl px-5 py-2.5 bg-white border border-[#2B2B2B]/15 hover:bg-[#E9EFEA] text-sm font-semibold min-h-[44px]"
+                className="rounded-2xl px-5 py-2.5 bg-white/15 hover:bg-white/25 text-sm font-semibold min-h-[44px]"
               >
                 {EXPLORE_UI.tryAgain[lang]}
               </button>
               <button
                 onClick={() => { stopSpeaking(); onClose(); }}
-                className="rounded-2xl px-5 py-2.5 bg-[#6B9080] text-white text-sm font-semibold min-h-[44px]"
+                className="rounded-2xl px-5 py-2.5 bg-[#f6c959] text-[#0b1230] text-sm font-bold min-h-[44px]"
               >
                 {EXPLORE_UI.close[lang]}
               </button>
@@ -129,10 +129,10 @@ export default function QuickQuiz({
                     onClick={() => handlePick(i)}
                     className={`rounded-2xl p-3 min-h-[56px] text-sm sm:text-base font-semibold border transition ${cls(opt[lang])} ${
                       glow
-                        ? "bg-[#DDE9E3] border-[#6B9080] text-[#2B433B]"
+                        ? "bg-emerald-400/25 border-emerald-300 shadow-[0_0_18px_rgba(110,231,183,0.45)]"
                         : tried
-                        ? "opacity-40 bg-white/50 border-[#2B2B2B]/10"
-                        : "bg-white hover:bg-[#EEF3F0] border-[#2B2B2B]/12"
+                        ? "opacity-35 bg-white/5 border-white/10"
+                        : "bg-white/10 hover:bg-white/20 border-white/20"
                     }`}
                   >
                     {opt[lang]}
@@ -142,20 +142,20 @@ export default function QuickQuiz({
             </div>
 
             {wrong.length > 0 && !answered && (
-              <p className={`text-sm text-[#8F6540] text-center ${cls(EXPLORE_UI.almost[lang])}`}>
+              <p className={`text-sm text-amber-200 text-center ${cls(EXPLORE_UI.almost[lang])}`}>
                 {EXPLORE_UI.almost[lang]} <b>{cur.options[cur.answerIndex][lang]}</b>
               </p>
             )}
 
             {answered && (
-              <div className="rounded-2xl bg-[#E9EFEA] border border-[#6B9080]/30 p-3 text-sm space-y-2 fade-up">
-                <p className={`font-semibold text-[#4F7064] ${cls(EXPLORE_UI.great[lang])}`}>
-                  {EXPLORE_UI.great[lang]}
+              <div className="rounded-2xl bg-emerald-500/15 border border-emerald-300/30 p-3 text-sm space-y-2 fade-up">
+                <p className={`font-semibold text-emerald-200 ${cls(EXPLORE_UI.great[lang])}`}>
+                  🌟 {EXPLORE_UI.great[lang]}
                 </p>
-                <p className={`text-[#3C3C3C] ${cls(cur.why[lang])}`}>{cur.why[lang]}</p>
+                <p className={`text-white/90 ${cls(cur.why[lang])}`}>{cur.why[lang]}</p>
                 <button
                   onClick={handleNext}
-                  className="w-full rounded-xl py-2.5 bg-[#6B9080] hover:bg-[#4F7064] text-white font-semibold min-h-[44px]"
+                  className="w-full rounded-xl py-2.5 bg-[#f6c959] text-[#0b1230] font-bold min-h-[44px]"
                 >
                   {EXPLORE_UI.next[lang]} →
                 </button>

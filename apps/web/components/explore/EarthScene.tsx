@@ -27,7 +27,7 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
     const height = container.clientHeight || window.innerHeight;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#101B20");
+    scene.background = new THREE.Color("#060918");
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 200);
     camera.position.set(0, 1.4, 8.2);
@@ -53,7 +53,7 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
     // Mini glowing Sun marker off to the side
     const sunOrb = new THREE.Mesh(
       new THREE.SphereGeometry(0.9, 24, 24),
-      new THREE.MeshBasicMaterial({ color: "#e6c387" }),
+      new THREE.MeshBasicMaterial({ color: "#f6c959" }),
     );
     sunOrb.position.set(11.5, 1.8, 3.6);
     scene.add(sunOrb);
@@ -87,7 +87,7 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
     // Equator belt
     const equator = new THREE.Mesh(
       new THREE.TorusGeometry(2.4, 0.04, 12, 72),
-      new THREE.MeshBasicMaterial({ color: "#d4a373" }),
+      new THREE.MeshBasicMaterial({ color: "#f6c959" }),
     );
     equator.rotation.x = Math.PI / 2;
     earthGroup.add(equator);
@@ -115,15 +115,15 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
     const climateGroup = new THREE.Group();
     const hotBand = new THREE.Mesh(
       new THREE.CylinderGeometry(2.41, 2.41, 1.45, 48, 1, true),
-      new THREE.MeshBasicMaterial({ color: "#c98b7b", transparent: true, opacity: 0.3, side: THREE.DoubleSide }),
+      new THREE.MeshBasicMaterial({ color: "#ef6b5c", transparent: true, opacity: 0.3, side: THREE.DoubleSide }),
     );
     const coldNorth = new THREE.Mesh(
       new THREE.SphereGeometry(2.42, 32, 16, 0, Math.PI * 2, 0, 0.55),
-      new THREE.MeshBasicMaterial({ color: "#9ec2cf", transparent: true, opacity: 0.4 }),
+      new THREE.MeshBasicMaterial({ color: "#7dd3fc", transparent: true, opacity: 0.42 }),
     );
     const coldSouth = new THREE.Mesh(
       new THREE.SphereGeometry(2.42, 32, 16, 0, Math.PI * 2, Math.PI - 0.55, 0.55),
-      new THREE.MeshBasicMaterial({ color: "#9ec2cf", transparent: true, opacity: 0.4 }),
+      new THREE.MeshBasicMaterial({ color: "#7dd3fc", transparent: true, opacity: 0.42 }),
     );
     climateGroup.add(hotBand, coldNorth, coldSouth);
     earthGroup.add(climateGroup);
@@ -214,7 +214,7 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
             onClick={() => setShowEquator((v) => !v)}
             aria-pressed={showEquator}
             className={`px-3.5 py-2 rounded-full transition ${
-              showEquator ? "bg-[#D4A373] text-[#101B20]" : "bg-white/10 text-[#F3EFE6] hover:bg-white/20"
+              showEquator ? "bg-[#f6c959] text-[#0b1230]" : "bg-white/10 text-white hover:bg-white/20"
             }`}
           >
             ⭕ {EXPLORE_UI.equator[lang]}
@@ -223,7 +223,7 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
             onClick={() => setShowPoles((v) => !v)}
             aria-pressed={showPoles}
             className={`px-3.5 py-2 rounded-full transition ${
-              showPoles ? "bg-[#9EC2CF] text-[#101B20]" : "bg-white/10 text-[#F3EFE6] hover:bg-white/20"
+              showPoles ? "bg-sky-300 text-[#0b1230]" : "bg-white/10 text-white hover:bg-white/20"
             }`}
           >
             ↕️ {EXPLORE_UI.poles[lang]}
@@ -232,7 +232,7 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
             onClick={() => setShowClimate((v) => !v)}
             aria-pressed={showClimate}
             className={`px-3.5 py-2 rounded-full transition ${
-              showClimate ? "bg-[#C98B7B] text-[#101B20]" : "bg-white/10 text-[#F3EFE6] hover:bg-white/20"
+              showClimate ? "bg-rose-400 text-[#0b1230]" : "bg-white/10 text-white hover:bg-white/20"
             }`}
           >
             🌡️ {EXPLORE_UI.climate[lang]}
@@ -241,7 +241,7 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
             onClick={() => setSpinning((v) => !v)}
             aria-pressed={spinning}
             className={`px-3.5 py-2 rounded-full transition ${
-              spinning ? "bg-[#7FA99B]/30 text-[#C9E0D7]" : "bg-white/10 text-white/75"
+              spinning ? "bg-emerald-300/25 text-emerald-200" : "bg-white/10 text-white/75"
             }`}
           >
             {spinning ? `⏸ ${EXPLORE_UI.pause[lang]}` : `▶️ ${EXPLORE_UI.spin[lang]}`}

@@ -27,14 +27,14 @@ function MoonPhasePreview({ angleRad, lang }: { angleRad: number; lang: ExploreL
       : `M 40 ${40 - r} A ${r} ${r} 0 0 ${sweepOuter} 40 ${40 + r} A ${rx} ${r} 0 0 ${sweepInner} 40 ${40 - r} Z`;
 
   return (
-    <div className="glass rounded-3xl p-3 bg-[#142228]/88 border border-white/15 flex items-center gap-3">
+    <div className="glass rounded-3xl p-3 bg-[#0f163b]/88 border border-white/20 flex items-center gap-3">
       <svg width="68" height="68" viewBox="0 0 80 80" aria-label={info.name[lang]}>
-        <circle cx="40" cy="40" r={r} fill="#18272e" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" />
-        {d && <path d={d} fill="#efe7d4" />}
+        <circle cx="40" cy="40" r={r} fill="#1b2242" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" />
+        {d && <path d={d} fill="#fef3c7" />}
       </svg>
       <div className="pr-1">
         <p className="text-[11px] text-white/60">{EXPLORE_UI.fromEarth[lang]}</p>
-        <p className={`text-sm sm:text-base font-bold text-[#E6C387] ${BN.test(info.name[lang]) ? "font-bengali" : ""}`}>
+        <p className={`text-sm sm:text-base font-bold text-[#f6c959] ${BN.test(info.name[lang]) ? "font-bengali" : ""}`}>
           {info.emoji} {info.name[lang]}
         </p>
         <p className="text-xs text-white/80">
@@ -61,7 +61,7 @@ export default function MoonPhasesScene({ lang }: { lang: ExploreLang }) {
     const height = container.clientHeight || window.innerHeight;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#101B20");
+    scene.background = new THREE.Color("#060918");
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 200);
     camera.position.set(0, 10, 13);
@@ -86,7 +86,7 @@ export default function MoonPhasesScene({ lang }: { lang: ExploreLang }) {
 
     const sunOrb = new THREE.Mesh(
       new THREE.SphereGeometry(1.6, 28, 28),
-      new THREE.MeshBasicMaterial({ color: "#e6c387" }),
+      new THREE.MeshBasicMaterial({ color: "#f6c959" }),
     );
     sunOrb.position.set(13, 0, 0);
     scene.add(sunOrb);
@@ -186,14 +186,14 @@ export default function MoonPhasesScene({ lang }: { lang: ExploreLang }) {
             value={angleDeg}
             onChange={(e) => setAngleDeg(Number(e.target.value))}
             aria-label={EXPLORE_UI.moveMoon[lang]}
-            className="w-full accent-[#7FA99B]"
+            className="w-full accent-[#f6c959]"
           />
           <div className="flex justify-between text-[11px] text-white/65">
-            <button onClick={() => setAngleDeg(0)} className="hover:text-[#D4A373]">🌑</button>
-            <button onClick={() => setAngleDeg(90)} className="hover:text-[#D4A373]">🌓</button>
-            <button onClick={() => setAngleDeg(180)} className="hover:text-[#D4A373]">🌕</button>
-            <button onClick={() => setAngleDeg(270)} className="hover:text-[#D4A373]">🌗</button>
-            <button onClick={() => setAngleDeg(360)} className="hover:text-[#D4A373]">🌑</button>
+            <button onClick={() => setAngleDeg(0)} className="hover:text-[#f6c959]">🌑</button>
+            <button onClick={() => setAngleDeg(90)} className="hover:text-[#f6c959]">🌓</button>
+            <button onClick={() => setAngleDeg(180)} className="hover:text-[#f6c959]">🌕</button>
+            <button onClick={() => setAngleDeg(270)} className="hover:text-[#f6c959]">🌗</button>
+            <button onClick={() => setAngleDeg(360)} className="hover:text-[#f6c959]">🌑</button>
           </div>
         </div>
       </div>

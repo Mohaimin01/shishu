@@ -29,7 +29,7 @@ export default function GardenHome({ uiLang, setUiLang, seeds, summary, plants, 
     <main className="fixed inset-0 sky flex flex-col px-4 pt-3 pb-4 gap-3 overflow-hidden">
       <header className="flex items-center justify-between gap-2">
         <a href="./" aria-label="home" className="glass glass-btn w-11 h-11 rounded-full flex items-center justify-center text-lg">←</a>
-        <a href="../explore/" aria-label="Wonder Shelf" className="glass glass-btn h-11 px-3 rounded-full flex items-center gap-1 text-sm font-semibold">🪐 <span className="hidden sm:inline">3D</span></a>
+        <a href="../explore/" aria-label="3D Wonder Lab" className="glass glass-btn h-11 px-3 rounded-full flex items-center gap-1 text-sm font-semibold">🪐 <span className="hidden sm:inline">3D</span></a>
         <div className="glass rounded-full p-1 flex" role="group" aria-label="language of the app">
           {(["bn", "en"] as UiLang[]).map((l) => (
             <button key={l} onClick={() => setUiLang(l)} aria-pressed={uiLang === l}

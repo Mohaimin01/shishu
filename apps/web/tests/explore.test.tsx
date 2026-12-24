@@ -79,19 +79,19 @@ describe("Natural voice selection", () => {
 });
 
 describe("ExploreHub component", () => {
-  it("renders Shishu's original Wonder Shelf modules in English and Bengali", () => {
+  it("renders all 4 3D Wonder Lab modules in English and Bengali", () => {
     let current = "en" as "en" | "bn";
     const { rerender } = render(
       <ExploreHub lang={current} setLang={(l) => { current = l; }} onSelect={() => {}} />,
     );
-    expect(screen.getByText("Sky & Worlds")).toBeInTheDocument();
-    expect(screen.getByText("Light, Day & Night")).toBeInTheDocument();
-    expect(screen.getByText("Moon Journal")).toBeInTheDocument();
-    expect(screen.getByText("Shapes Around Us")).toBeInTheDocument();
+    expect(screen.getByText("Solar System")).toBeInTheDocument();
+    expect(screen.getByText("Day, Night & Earth")).toBeInTheDocument();
+    expect(screen.getByText("The Moon Phases")).toBeInTheDocument();
+    expect(screen.getByText("3D Shapes")).toBeInTheDocument();
 
     rerender(<ExploreHub lang="bn" setLang={() => {}} onSelect={() => {}} />);
-    expect(screen.getByText("আকাশ ও গ্রহগুলো")).toBeInTheDocument();
-    expect(screen.getByText("চারপাশের আকৃতি")).toBeInTheDocument();
+    expect(screen.getByText("সৌরজগৎ")).toBeInTheDocument();
+    expect(screen.getByText("৩ডি আকৃতি")).toBeInTheDocument();
   });
 });
 
@@ -101,9 +101,9 @@ describe("QuickQuiz component", () => {
     render(<QuickQuiz questions={questions} lang="en" onClose={() => {}} />);
 
     fireEvent.click(screen.getByText("Mars"));
-    expect(screen.getByText(/Good try/i)).toBeInTheDocument();
+    expect(screen.getByText(/Almost!/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "The Sun" }));
-    expect(screen.getByText(/Well noticed!/i)).toBeInTheDocument();
+    expect(screen.getByText(/Wonderful!/i)).toBeInTheDocument();
   });
 });
