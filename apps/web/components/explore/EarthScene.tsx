@@ -3,10 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { EXPLORE_UI, type ExploreLang } from "@/lib/exploreData";
+import { EXPLORE_UI, L, scriptClass, type ExploreLang } from "@/lib/exploreData";
 import { createCityLightsTexture, createCloudTexture, createPlanetTexture, createStarfield } from "./textures";
-
-const BN = /[\u0980-\u09FF]/;
 
 export default function EarthScene({ lang }: { lang: ExploreLang }) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -199,15 +197,15 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
         bn: "আলোকিত পাশে দিন (সূর্যের দিকে) · অন্ধকার পাশে রাত (ঝিকমিকে শহর)।",
       };
 
-  const cls = (s: string) => (BN.test(s) ? "font-bengali" : "");
+  const cls = scriptClass;
 
   return (
     <div className="relative w-full h-full overflow-hidden">
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
       <div className="absolute bottom-4 left-3 right-3 z-20 flex flex-col items-center gap-2.5 pointer-events-none">
-        <p className={`glass rounded-full px-4 py-1.5 text-xs sm:text-sm text-center max-w-lg ${cls(hint[lang])}`}>
-          {hint[lang]}
+        <p className={`glass rounded-full px-4 py-1.5 text-xs sm:text-sm text-center max-w-lg ${cls(L(hint, lang))}`}>
+          {L(hint, lang)}
         </p>
         <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 glass rounded-full p-1.5 text-xs font-semibold">
           <button
@@ -217,7 +215,7 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
               showEquator ? "bg-[#f6c959] text-[#0b1230]" : "bg-white/10 text-white hover:bg-white/20"
             }`}
           >
-            ⭕ {EXPLORE_UI.equator[lang]}
+            ⭕ {L(EXPLORE_UI.equator, lang)}
           </button>
           <button
             onClick={() => setShowPoles((v) => !v)}
@@ -226,7 +224,7 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
               showPoles ? "bg-sky-300 text-[#0b1230]" : "bg-white/10 text-white hover:bg-white/20"
             }`}
           >
-            ↕️ {EXPLORE_UI.poles[lang]}
+            ↕️ {L(EXPLORE_UI.poles, lang)}
           </button>
           <button
             onClick={() => setShowClimate((v) => !v)}
@@ -235,7 +233,7 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
               showClimate ? "bg-rose-400 text-[#0b1230]" : "bg-white/10 text-white hover:bg-white/20"
             }`}
           >
-            🌡️ {EXPLORE_UI.climate[lang]}
+            🌡️ {L(EXPLORE_UI.climate, lang)}
           </button>
           <button
             onClick={() => setSpinning((v) => !v)}
@@ -244,7 +242,7 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
               spinning ? "bg-emerald-300/25 text-emerald-200" : "bg-white/10 text-white/75"
             }`}
           >
-            {spinning ? `⏸ ${EXPLORE_UI.pause[lang]}` : `▶️ ${EXPLORE_UI.spin[lang]}`}
+            {spinning ? `⏸ ${L(EXPLORE_UI.pause, lang)}` : `▶️ ${L(EXPLORE_UI.spin, lang)}`}
           </button>
         </div>
       </div>

@@ -4,9 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { speak } from "@/lib/audio";
-import { EXPLORE_UI, SHAPES, type ExploreLang, type ShapeId } from "@/lib/exploreData";
-
-const BN = /[\u0980-\u09FF]/;
+import { EXPLORE_UI, L, SHAPES, scriptClass, type ExploreLang, type ShapeId } from "@/lib/exploreData";
 
 function buildGeometry(id: ShapeId): THREE.BufferGeometry {
   switch (id) {
@@ -163,47 +161,46 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
     };
   }, []);
 
-  const cls = (s: string) => (BN.test(s) ? "font-bengali" : "");
+  const cls = scriptClass;
 
   return (
     <div className="relative w-full h-full overflow-hidden">
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
-      {/* Clean info card top-right */}
       <aside className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 w-[235px] sm:w-[270px] glass rounded-3xl p-4 bg-[#0f163b]/90 border border-white/20 text-white space-y-2.5">
         <div className="flex items-center gap-2">
           <span className="text-3xl" aria-hidden>{active.emoji}</span>
-          <h2 className={`text-lg font-bold ${cls(active.name[lang])}`}>{active.name[lang]}</h2>
+          <h2 className={`text-lg font-bold ${cls(L(active.name, lang))}`}>{L(active.name, lang)}</h2>
         </div>
 
-        <p className={`text-xs sm:text-sm text-white/85 leading-snug ${cls(active.desc[lang])}`}>
-          {active.desc[lang]}
+        <p className={`text-xs sm:text-sm text-white/85 leading-snug ${cls(L(active.desc, lang))}`}>
+          {L(active.desc, lang)}
         </p>
 
         <div className="grid grid-cols-3 gap-1.5 text-center">
           <div className="rounded-xl bg-white/10 py-1.5">
-            <span className="block text-[10px] text-white/60">{EXPLORE_UI.faces[lang]}</span>
+            <span className="block text-[10px] text-white/60">{L(EXPLORE_UI.faces, lang)}</span>
             <b className="text-base text-[#f6c959]">{active.faces}</b>
           </div>
           <div className="rounded-xl bg-white/10 py-1.5">
-            <span className="block text-[10px] text-white/60">{EXPLORE_UI.edges[lang]}</span>
+            <span className="block text-[10px] text-white/60">{L(EXPLORE_UI.edges, lang)}</span>
             <b className="text-base text-sky-300">{active.edges}</b>
           </div>
           <div className="rounded-xl bg-white/10 py-1.5">
-            <span className="block text-[10px] text-white/60">{EXPLORE_UI.vertices[lang]}</span>
+            <span className="block text-[10px] text-white/60">{L(EXPLORE_UI.vertices, lang)}</span>
             <b className="text-base text-emerald-300">{active.vertices}</b>
           </div>
         </div>
 
-        <p className={`text-[11px] text-white/75 ${cls(active.examples[lang])}`}>
-          <b className="text-white/95">{EXPLORE_UI.realWorld[lang]}:</b> {active.examples[lang]}
+        <p className={`text-[11px] text-white/75 ${cls(L(active.examples, lang))}`}>
+          <b className="text-white/95">{L(EXPLORE_UI.realWorld, lang)}:</b> {L(active.examples, lang)}
         </p>
 
         <button
-          onClick={() => speak(`${active.name[lang]}. ${active.desc[lang]}`, lang, 0.9)}
+          onClick={() => speak(`${L(active.name, lang)}. ${L(active.desc, lang)}`, lang, 0.9)}
           className="w-full rounded-xl py-2 bg-[#f6c959] text-[#0b1230] text-xs font-bold min-h-[36px]"
         >
-          🔊 {EXPLORE_UI.listen[lang]}
+          🔊 {L(EXPLORE_UI.listen, lang)}
         </button>
       </aside>
 
@@ -217,7 +214,7 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
               showEdges ? "bg-[#f6c959] text-[#0b1230]" : "bg-white/10 text-white"
             }`}
           >
-            {showEdges ? `🧊 ${EXPLORE_UI.solid[lang]}` : `⬡ ${EXPLORE_UI.wireframe[lang]}`}
+            {showEdges ? `🧊 ${L(EXPLORE_UI.solid, lang)}` : `⬡ ${L(EXPLORE_UI.wireframe, lang)}`}
           </button>
           <button
             onClick={() => setSpinning((v) => !v)}
@@ -226,7 +223,7 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
               spinning ? "bg-emerald-300/25 text-emerald-200" : "bg-white/10 text-white/75"
             }`}
           >
-            {spinning ? `⏸ ${EXPLORE_UI.pause[lang]}` : `▶️ ${EXPLORE_UI.spin[lang]}`}
+            {spinning ? `⏸ ${L(EXPLORE_UI.pause, lang)}` : `▶️ ${L(EXPLORE_UI.spin, lang)}`}
           </button>
         </div>
 
@@ -236,7 +233,7 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
               key={s.id}
               onClick={() => setShapeId(s.id)}
               className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold border transition flex items-center gap-1 ${cls(
-                s.name[lang],
+                L(s.name, lang),
               )} ${
                 shapeId === s.id
                   ? "bg-[#f6c959] text-[#0b1230] border-[#f6c959]"
@@ -244,7 +241,7 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
               }`}
             >
               <span aria-hidden>{s.emoji}</span>
-              <span>{s.name[lang]}</span>
+              <span>{L(s.name, lang)}</span>
             </button>
           ))}
         </div>

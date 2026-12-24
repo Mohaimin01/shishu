@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { speak } from "@/lib/audio";
-import type { ExploreLang } from "@/lib/exploreData";
+import { EXPLORE_UI, L, scriptClass, type ExploreLang, type Localized } from "@/lib/exploreData";
 
 type MoleculeId = "h2o" | "co2" | "o2" | "ch4" | "atom";
 
@@ -12,8 +12,8 @@ type MoleculeSpec = {
   id: MoleculeId;
   formula: string;
   emoji: string;
-  name: Record<ExploreLang, string>;
-  desc: Record<ExploreLang, string>;
+  name: Localized;
+  desc: Localized;
   atoms: { el: string; color: string; r: number; pos: [number, number, number] }[];
   bonds?: [number, number][];
 };
@@ -96,8 +96,6 @@ const MOLECULES: MoleculeSpec[] = [
     atoms: [],
   },
 ];
-
-const BN = /[\u0980-\u09FF]/;
 
 export default function ChemistryScene({ lang }: { lang: ExploreLang }) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -254,7 +252,7 @@ export default function ChemistryScene({ lang }: { lang: ExploreLang }) {
     };
   }, []);
 
-  const cls = (s: string) => (BN.test(s) ? "font-bengali" : "");
+  const cls = scriptClass;
 
   return (
     <div className="relative w-full h-full overflow-hidden">
@@ -264,18 +262,18 @@ export default function ChemistryScene({ lang }: { lang: ExploreLang }) {
         <div className="flex items-center gap-2">
           <span className="text-3xl" aria-hidden>{active.emoji}</span>
           <div>
-            <h2 className={`text-lg font-bold ${cls(active.name[lang])}`}>{active.name[lang]}</h2>
+            <h2 className={`text-lg font-bold ${cls(L(active.name, lang))}`}>{L(active.name, lang)}</h2>
             <p className="text-xs font-semibold text-[#f6c959]">{active.formula}</p>
           </div>
         </div>
-        <p className={`text-xs sm:text-sm text-white/85 leading-snug ${cls(active.desc[lang])}`}>
-          {active.desc[lang]}
+        <p className={`text-xs sm:text-sm text-white/85 leading-snug ${cls(L(active.desc, lang))}`}>
+          {L(active.desc, lang)}
         </p>
         <button
-          onClick={() => speak(`${active.name[lang]}. ${active.desc[lang]}`, lang, 0.9)}
+          onClick={() => speak(`${L(active.name, lang)}. ${L(active.desc, lang)}`, lang, 0.9)}
           className="w-full rounded-xl py-2 bg-[#f6c959] text-[#0b1230] text-xs font-bold min-h-[36px]"
         >
-          🔊 {lang === "bn" ? "শোনো" : "Listen"}
+          🔊 {L(EXPLORE_UI.listen, lang)}
         </button>
       </aside>
 
@@ -285,14 +283,14 @@ export default function ChemistryScene({ lang }: { lang: ExploreLang }) {
             <button
               key={m.id}
               onClick={() => setMolId(m.id)}
-              className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold border transition flex items-center gap-1.5 ${cls(m.name[lang])} ${
+              className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold border transition flex items-center gap-1.5 ${cls(L(m.name, lang))} ${
                 molId === m.id
                   ? "bg-[#f6c959] text-[#0b1230] border-[#f6c959]"
                   : "glass border-white/20 text-white hover:border-[#f6c959]/70"
               }`}
             >
               <span aria-hidden>{m.emoji}</span>
-              <span>{m.formula} · {m.name[lang]}</span>
+              <span>{m.formula} · {L(m.name, lang)}</span>
             </button>
           ))}
         </div>

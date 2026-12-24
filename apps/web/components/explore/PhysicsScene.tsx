@@ -3,18 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import type { ExploreLang } from "@/lib/exploreData";
+import { L, scriptClass, type ExploreLang, type Localized } from "@/lib/exploreData";
 
 type WorldId = "earth" | "moon" | "mars" | "jupiter";
 
-const WORLDS: Record<WorldId, { g: number; color: string; emoji: string; name: Record<ExploreLang, string> }> = {
+const WORLDS: Record<WorldId, { g: number; color: string; emoji: string; name: Localized }> = {
   earth: { g: 9.8, color: "#38bdf8", emoji: "🌍", name: { en: "Earth", bn: "পৃথিবী" } },
   moon: { g: 1.6, color: "#cbd5e1", emoji: "🌙", name: { en: "Moon", bn: "চাঁদ" } },
   mars: { g: 3.7, color: "#ef6b5c", emoji: "🔴", name: { en: "Mars", bn: "মঙ্গল" } },
   jupiter: { g: 24.8, color: "#f0a54b", emoji: "🟠", name: { en: "Jupiter", bn: "বৃহস্পতি" } },
 };
-
-const BN = /[\u0980-\u09FF]/;
 
 export default function PhysicsScene({ lang }: { lang: ExploreLang }) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -133,15 +131,15 @@ export default function PhysicsScene({ lang }: { lang: ExploreLang }) {
   }, []);
 
   const period = (2 * Math.PI * Math.sqrt(lengthM / WORLDS[world].g)).toFixed(2);
-  const cls = (s: string) => (BN.test(s) ? "font-bengali" : "");
+  const cls = scriptClass;
 
   return (
     <div className="relative w-full h-full overflow-hidden">
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
       <aside className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 w-[235px] sm:w-[260px] glass rounded-3xl p-4 bg-[#0f163b]/90 border border-white/20 text-white space-y-2.5">
-        <h2 className={`text-base font-bold ${cls(WORLDS[world].name[lang])}`}>
-          {WORLDS[world].emoji} {WORLDS[world].name[lang]}
+        <h2 className={`text-base font-bold ${cls(L(WORLDS[world].name, lang))}`}>
+          {WORLDS[world].emoji} {L(WORLDS[world].name, lang)}
         </h2>
         <div className="grid grid-cols-2 gap-2 text-xs">
           <div className="rounded-xl bg-white/10 p-2">
@@ -181,14 +179,14 @@ export default function PhysicsScene({ lang }: { lang: ExploreLang }) {
             <button
               key={id}
               onClick={() => setWorld(id)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition flex items-center gap-1 ${cls(WORLDS[id].name[lang])} ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition flex items-center gap-1 ${cls(L(WORLDS[id].name, lang))} ${
                 world === id
                   ? "bg-[#f6c959] text-[#0b1230] border-[#f6c959]"
                   : "glass border-white/20 text-white hover:border-[#f6c959]/70"
               }`}
             >
               <span>{WORLDS[id].emoji}</span>
-              <span>{WORLDS[id].name[lang]}</span>
+              <span>{L(WORLDS[id].name, lang)}</span>
             </button>
           ))}
         </div>

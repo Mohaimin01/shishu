@@ -3,10 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { EXPLORE_UI, moonPhaseInfo, type ExploreLang } from "@/lib/exploreData";
+import { EXPLORE_UI, L, moonPhaseInfo, scriptClass, type ExploreLang } from "@/lib/exploreData";
 import { createMoonTexture, createPlanetTexture, createStarfield } from "./textures";
-
-const BN = /[\u0980-\u09FF]/;
 
 /** Live SVG inset preview showing how the Moon looks from Earth at any orbital angle. */
 function MoonPhasePreview({ angleRad, lang }: { angleRad: number; lang: ExploreLang }) {
@@ -28,17 +26,17 @@ function MoonPhasePreview({ angleRad, lang }: { angleRad: number; lang: ExploreL
 
   return (
     <div className="glass rounded-3xl p-3 bg-[#0f163b]/88 border border-white/20 flex items-center gap-3">
-      <svg width="68" height="68" viewBox="0 0 80 80" aria-label={info.name[lang]}>
+      <svg width="68" height="68" viewBox="0 0 80 80" aria-label={L(info.name, lang)}>
         <circle cx="40" cy="40" r={r} fill="#1b2242" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" />
         {d && <path d={d} fill="#fef3c7" />}
       </svg>
       <div className="pr-1">
-        <p className="text-[11px] text-white/60">{EXPLORE_UI.fromEarth[lang]}</p>
-        <p className={`text-sm sm:text-base font-bold text-[#f6c959] ${BN.test(info.name[lang]) ? "font-bengali" : ""}`}>
-          {info.emoji} {info.name[lang]}
+        <p className="text-[11px] text-white/60">{L(EXPLORE_UI.fromEarth, lang)}</p>
+        <p className={`text-sm sm:text-base font-bold text-[#f6c959] ${scriptClass(L(info.name, lang))}`}>
+          {info.emoji} {L(info.name, lang)}
         </p>
         <p className="text-xs text-white/80">
-          {info.illumination}% {EXPLORE_UI.lit[lang]}
+          {info.illumination}% {L(EXPLORE_UI.lit, lang)}
         </p>
       </div>
     </div>
@@ -174,8 +172,8 @@ export default function MoonPhasesScene({ lang }: { lang: ExploreLang }) {
         <div className="pointer-events-auto glass rounded-3xl px-4 py-3 w-full max-w-md space-y-1.5">
           <div className="flex items-center justify-between text-xs font-semibold text-white/85">
             <span>🌑</span>
-            <span className={BN.test(EXPLORE_UI.moveMoon[lang]) ? "font-bengali" : ""}>
-              {EXPLORE_UI.moveMoon[lang]}
+            <span className={scriptClass(L(EXPLORE_UI.moveMoon, lang))}>
+              {L(EXPLORE_UI.moveMoon, lang)}
             </span>
             <span>🌕</span>
           </div>
@@ -185,7 +183,7 @@ export default function MoonPhasesScene({ lang }: { lang: ExploreLang }) {
             max="360"
             value={angleDeg}
             onChange={(e) => setAngleDeg(Number(e.target.value))}
-            aria-label={EXPLORE_UI.moveMoon[lang]}
+            aria-label={L(EXPLORE_UI.moveMoon, lang)}
             className="w-full accent-[#f6c959]"
           />
           <div className="flex justify-between text-[11px] text-white/65">

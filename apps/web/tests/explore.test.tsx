@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { EXPLORE_MODULES, PLANETS, SHAPES, moonPhaseInfo } from "@/lib/exploreData";
+import { EXPLORE_LANGS, EXPLORE_MODULES, L, PLANETS, SHAPES, moonPhaseInfo, type ExploreLang } from "@/lib/exploreData";
 import { pickBestVoice } from "@/lib/audio";
 import ExploreHub from "@/components/explore/ExploreHub";
 import QuickQuiz from "@/components/explore/QuickQuiz";
@@ -60,6 +60,16 @@ describe("Wonder Shelf data", () => {
 });
 
 describe("Natural voice selection", () => {
+  it("supports all 7 languages with graceful fallback and RTL markers", () => {
+    expect(EXPLORE_LANGS.map((l) => l.code)).toEqual(["en", "bn", "ar", "hi", "ur", "es", "fr"]);
+    const solar = EXPLORE_MODULES[0];
+    expect(L(solar.title, "ar")).toBe("المجموعة الشمسية");
+    expect(L(solar.title, "es")).toBe("Sistema Solar");
+    expect(L(solar.title, "fr")).toBe("Système solaire");
+    expect(L(solar.title, "hi")).toBe("सौर मंडल");
+    expect(L(solar.title, "ur")).toBe("نظامِ شمسی");
+  });
+
   it("always prefers Bangladeshi Bangla (bn-BD) over Kolkata Bangla (bn-IN)", () => {
     const voices = [
       fakeVoice("Google বাংলা", "bn-IN", false),
@@ -80,7 +90,7 @@ describe("Natural voice selection", () => {
 
 describe("ExploreHub component", () => {
   it("renders all 8 3D Wonder Lab modules and Kids3D attribution", () => {
-    let current = "en" as "en" | "bn";
+    let current: ExploreLang = "en";
     const { rerender } = render(
       <ExploreHub lang={current} setLang={(l) => { current = l; }} onSelect={() => {}} />,
     );

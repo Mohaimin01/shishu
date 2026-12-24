@@ -4,10 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { speak } from "@/lib/audio";
-import { EXPLORE_UI, PLANETS, type ExploreLang, type PlanetId, type PlanetSpec } from "@/lib/exploreData";
+import { EXPLORE_UI, L, PLANETS, scriptClass, type ExploreLang, type PlanetId, type PlanetSpec } from "@/lib/exploreData";
 import { createCloudTexture, createMoonTexture, createPlanetTexture, createRingTexture, createStarfield } from "./textures";
-
-const BN = /[\u0980-\u09FF]/;
 
 export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -343,9 +341,9 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
   const selected = selectedId ? PLANETS.find((p) => p.id === selectedId) ?? null : null;
 
   const speakPlanet = (p: PlanetSpec) => {
-    const text = `${p.name[lang]}. ${p.tagline[lang]}. ${p.facts[lang].join(" ")}`;
+    const text = `${L(p.name, lang)}. ${L(p.tagline, lang)}. ${L(p.facts, lang).join(" ")}`;
     setSpeaking(true);
-    speak(text, lang, 0.85);
+    speak(text, lang, 0.9);
     setTimeout(() => setSpeaking(false), 6000);
   };
 
@@ -356,7 +354,7 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
     setSpeaking(false);
   };
 
-  const cls = (s: string) => (BN.test(s) ? "font-bengali" : "");
+  const cls = scriptClass;
 
   return (
     <div className="relative w-full h-full overflow-hidden">
@@ -376,14 +374,14 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
             }}
             style={{ opacity: 0, left: 0, top: 0 }}
             className={`absolute px-2 py-0.5 rounded-full text-[11px] font-semibold backdrop-blur-sm border transition-opacity whitespace-nowrap ${cls(
-              p.name[lang],
+              L(p.name, lang),
             )} ${
               selectedId === p.id
                 ? "bg-[#f6c959] text-[#0b1230] border-[#f6c959]"
                 : "bg-[#12183a]/80 text-white border-white/25 hover:border-[#f6c959]"
             }`}
           >
-            {p.name[lang]}
+            {L(p.name, lang)}
           </button>
         ))}
       </div>
@@ -394,39 +392,39 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="text-2xl leading-none mb-1" aria-hidden>{selected.emoji}</p>
-              <h2 className={`text-xl font-bold ${cls(selected.name[lang])}`}>{selected.name[lang]}</h2>
-              <p className={`text-xs text-[#f6c959] ${cls(selected.tagline[lang])}`}>{selected.tagline[lang]}</p>
+              <h2 className={`text-xl font-bold ${cls(L(selected.name, lang))}`}>{L(selected.name, lang)}</h2>
+              <p className={`text-xs text-[#f6c959] ${cls(L(selected.tagline, lang))}`}>{L(selected.tagline, lang)}</p>
             </div>
             <button
               onClick={resetAll}
-              aria-label={EXPLORE_UI.close[lang]}
+              aria-label={L(EXPLORE_UI.close, lang)}
               className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs shrink-0"
             >
               ✕
             </button>
           </div>
 
-          <ul className={`space-y-1.5 text-xs sm:text-sm text-white/90 list-disc pl-4 ${cls(selected.facts[lang][0])}`}>
-            {selected.facts[lang].map((f, i) => (
+          <ul className={`space-y-1.5 text-xs sm:text-sm text-white/90 list-disc pl-4 ${cls(L(selected.facts, lang)[0])}`}>
+            {L(selected.facts, lang).map((f, i) => (
               <li key={i}>{f}</li>
             ))}
           </ul>
 
           <div className="grid grid-cols-2 gap-1.5 text-[11px]">
             <div className="rounded-xl bg-white/10 px-2.5 py-1.5">
-              <span className="block text-white/60">{EXPLORE_UI.oneDay[lang]}</span>
-              <b className={cls(selected.stats.day[lang])}>{selected.stats.day[lang]}</b>
+              <span className="block text-white/60">{L(EXPLORE_UI.oneDay, lang)}</span>
+              <b className={cls(L(selected.stats.day, lang))}>{L(selected.stats.day, lang)}</b>
             </div>
             <div className="rounded-xl bg-white/10 px-2.5 py-1.5">
-              <span className="block text-white/60">{EXPLORE_UI.oneYear[lang]}</span>
-              <b className={cls(selected.stats.year[lang])}>{selected.stats.year[lang]}</b>
+              <span className="block text-white/60">{L(EXPLORE_UI.oneYear, lang)}</span>
+              <b className={cls(L(selected.stats.year, lang))}>{L(selected.stats.year, lang)}</b>
             </div>
             <div className="rounded-xl bg-white/10 px-2.5 py-1.5">
-              <span className="block text-white/60">{EXPLORE_UI.distance[lang]}</span>
-              <b className={cls(selected.stats.distance[lang])}>{selected.stats.distance[lang]}</b>
+              <span className="block text-white/60">{L(EXPLORE_UI.distance, lang)}</span>
+              <b className={cls(L(selected.stats.distance, lang))}>{L(selected.stats.distance, lang)}</b>
             </div>
             <div className="rounded-xl bg-white/10 px-2.5 py-1.5">
-              <span className="block text-white/60">{EXPLORE_UI.moons[lang]}</span>
+              <span className="block text-white/60">{L(EXPLORE_UI.moons, lang)}</span>
               <b>{selected.stats.moons}</b>
             </div>
           </div>
@@ -436,7 +434,7 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
               onClick={() => speakPlanet(selected)}
               className="flex-1 rounded-xl px-3 py-2 bg-[#f6c959] text-[#0b1230] text-xs font-bold min-h-[38px]"
             >
-              {speaking ? "🔊 ..." : `🔊 ${EXPLORE_UI.listen[lang]}`}
+              {speaking ? "🔊 ..." : `🔊 ${L(EXPLORE_UI.listen, lang)}`}
             </button>
             {selected.hasMoon && (
               <button
@@ -445,7 +443,7 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
                 }}
                 className="rounded-xl px-3 py-2 bg-white/15 hover:bg-white/25 text-xs font-semibold min-h-[38px]"
               >
-                🌙 {EXPLORE_UI.watchMoon[lang]}
+                🌙 {L(EXPLORE_UI.watchMoon, lang)}
               </button>
             )}
           </div>
@@ -459,7 +457,7 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
             onClick={() => setPaused((p) => !p)}
             className="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 font-semibold"
           >
-            {paused ? `▶️ ${EXPLORE_UI.play[lang]}` : `⏸ ${EXPLORE_UI.pause[lang]}`}
+            {paused ? `▶️ ${L(EXPLORE_UI.play, lang)}` : `⏸ ${L(EXPLORE_UI.pause, lang)}`}
           </button>
           <label className="flex items-center gap-1.5 text-white/85">
             <span>🐢</span>
@@ -470,7 +468,7 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
               step="0.1"
               value={speed}
               onChange={(e) => setSpeed(Number(e.target.value))}
-              aria-label={EXPLORE_UI.speed[lang]}
+              aria-label={L(EXPLORE_UI.speed, lang)}
               className="w-16 sm:w-20 accent-[#f6c959]"
             />
             <span>🐇</span>
@@ -482,7 +480,7 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
               showOrbits ? "bg-[#f6c959]/25 text-[#f6c959]" : "bg-white/10 text-white/70"
             }`}
           >
-            ⭕ {EXPLORE_UI.orbitLines[lang]}
+            ⭕ {L(EXPLORE_UI.orbitLines, lang)}
           </button>
           <button
             onClick={() => setShowNames((v) => !v)}
@@ -491,14 +489,14 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
               showNames ? "bg-[#f6c959]/25 text-[#f6c959]" : "bg-white/10 text-white/70"
             }`}
           >
-            🏷️ {EXPLORE_UI.showNames[lang]}
+            🏷️ {L(EXPLORE_UI.showNames, lang)}
           </button>
           {selectedId && (
             <button
               onClick={resetAll}
               className="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 font-semibold"
             >
-              🔭 {EXPLORE_UI.resetView[lang]}
+              🔭 {L(EXPLORE_UI.resetView, lang)}
             </button>
           )}
         </div>
@@ -512,7 +510,7 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
                 setSelectedId(p.id);
               }}
               className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold border transition flex items-center gap-1 ${cls(
-                p.name[lang],
+                L(p.name, lang),
               )} ${
                 selectedId === p.id
                   ? "bg-[#f6c959] text-[#0b1230] border-[#f6c959]"
@@ -520,13 +518,13 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
               }`}
             >
               <span aria-hidden>{p.emoji}</span>
-              <span>{p.name[lang]}</span>
+              <span>{L(p.name, lang)}</span>
             </button>
           ))}
         </div>
 
-        <p className={`text-[10px] sm:text-[11px] text-white/55 text-center ${cls(EXPLORE_UI.scaleNote[lang])}`}>
-          {EXPLORE_UI.scaleNote[lang]}
+        <p className={`text-[10px] sm:text-[11px] text-white/55 text-center ${cls(L(EXPLORE_UI.scaleNote, lang))}`}>
+          {L(EXPLORE_UI.scaleNote, lang)}
         </p>
       </div>
     </div>

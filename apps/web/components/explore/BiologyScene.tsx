@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { speak } from "@/lib/audio";
-import type { ExploreLang } from "@/lib/exploreData";
+import { EXPLORE_UI, L, scriptClass, type ExploreLang, type Localized } from "@/lib/exploreData";
 
 type PartId = "wall" | "nucleus" | "chloroplast" | "vacuole" | "mitochondria";
 
-const PARTS: Record<PartId, { emoji: string; color: string; name: Record<ExploreLang, string>; desc: Record<ExploreLang, string> }> = {
+const PARTS: Record<PartId, { emoji: string; color: string; name: Localized; desc: Localized }> = {
   wall: {
     emoji: "🧱",
     color: "#4ade80",
@@ -40,8 +40,6 @@ const PARTS: Record<PartId, { emoji: string; color: string; name: Record<Explore
     desc: { en: "The cell's tiny powerhouse that makes energy every day.", bn: "কোষের ছোট্ট শক্তিঘর, যা প্রতিদিন শক্তি তৈরি করে।" },
   },
 };
-
-const BN = /[\u0980-\u09FF]/;
 
 export default function BiologyScene({ lang }: { lang: ExploreLang }) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -187,7 +185,7 @@ export default function BiologyScene({ lang }: { lang: ExploreLang }) {
   }, []);
 
   const info = PARTS[selected];
-  const cls = (s: string) => (BN.test(s) ? "font-bengali" : "");
+  const cls = scriptClass;
 
   return (
     <div className="relative w-full h-full overflow-hidden">
@@ -196,16 +194,16 @@ export default function BiologyScene({ lang }: { lang: ExploreLang }) {
       <aside className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 w-[235px] sm:w-[270px] glass rounded-3xl p-4 bg-[#0b1f26]/90 border border-white/20 text-white space-y-2.5">
         <div className="flex items-center gap-2">
           <span className="text-2xl" aria-hidden>{info.emoji}</span>
-          <h2 className={`text-lg font-bold ${cls(info.name[lang])}`}>{info.name[lang]}</h2>
+          <h2 className={`text-lg font-bold ${cls(L(info.name, lang))}`}>{L(info.name, lang)}</h2>
         </div>
-        <p className={`text-xs sm:text-sm text-white/85 leading-snug ${cls(info.desc[lang])}`}>
-          {info.desc[lang]}
+        <p className={`text-xs sm:text-sm text-white/85 leading-snug ${cls(L(info.desc, lang))}`}>
+          {L(info.desc, lang)}
         </p>
         <button
-          onClick={() => speak(`${info.name[lang]}. ${info.desc[lang]}`, lang, 0.9)}
+          onClick={() => speak(`${L(info.name, lang)}. ${L(info.desc, lang)}`, lang, 0.9)}
           className="w-full rounded-xl py-2 bg-[#f6c959] text-[#0b1230] text-xs font-bold min-h-[36px]"
         >
-          🔊 {lang === "bn" ? "শোনো" : "Listen"}
+          🔊 {L(EXPLORE_UI.listen, lang)}
         </button>
       </aside>
 
@@ -215,14 +213,14 @@ export default function BiologyScene({ lang }: { lang: ExploreLang }) {
             <button
               key={id}
               onClick={() => setSelected(id)}
-              className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold border transition flex items-center gap-1.5 ${cls(PARTS[id].name[lang])} ${
+              className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold border transition flex items-center gap-1.5 ${cls(L(PARTS[id].name, lang))} ${
                 selected === id
                   ? "bg-[#f6c959] text-[#0b1230] border-[#f6c959]"
                   : "glass border-white/20 text-white hover:border-[#f6c959]/70"
               }`}
             >
               <span>{PARTS[id].emoji}</span>
-              <span>{PARTS[id].name[lang]}</span>
+              <span>{L(PARTS[id].name, lang)}</span>
             </button>
           ))}
         </div>
