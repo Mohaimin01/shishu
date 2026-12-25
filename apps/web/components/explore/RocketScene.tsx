@@ -16,6 +16,11 @@ const PARTS: Record<PartId, { emoji: string; name: Localized; desc: Localized }>
     desc: {
       en: "Astronauts ride inside here! It has heat shields to return safely back to Earth.",
       bn: "মহাকাশচারীরা এর ভেতরে বসেন! পৃথিবীতে নিরাপদে ফিরতে এতে বিশেষ তাপ-নিরোধক আবরণ থাকে।",
+      ar: "يركب رواد الفضاء داخل هذه الكبسولة، ولديها دروع حرارية للعودة بأمان إلى الأرض.",
+      hi: "अंतरिक्ष यात्री इसके अंदर बैठते हैं! सुरक्षित लौटने के लिए इसमें हीट शील्ड होती है।",
+      ur: "خلا باز اس کے اندر بیٹھتے ہیں! محفوظ واپسی کے لیے اس پر ہیٹ شیلڈ لگی ہوتی ہے۔",
+      es: "¡Los astronautas viajan aquí dentro! Tiene escudos térmicos para volver seguros a la Tierra.",
+      fr: "Les astronautes voyagent ici ! Elle possède un bouclier thermique pour revenir en sécurité.",
     },
   },
   second: {
@@ -24,6 +29,11 @@ const PARTS: Record<PartId, { emoji: string; name: Localized; desc: Localized }>
     desc: {
       en: "Takes over high in space to push the capsule all the way into orbit.",
       bn: "মহাকাশের উঁচুতে গিয়ে এই ধাপটি ক্যাপসুলকে কক্ষপথে পৌঁছে দেয়।",
+      ar: "تعمل هذه المرحلة في أعالي الفضاء لدفع الكبسولة إلى المدار.",
+      hi: "यह चरण अंतरिक्ष की ऊँचाई पर कैप्सूल को कक्षा में पहुँचाता है।",
+      ur: "یہ مرحلہ خلا کی بلندی پر کیپسول کو مدار تک پہنچاتا ہے۔",
+      es: "Se enciende en lo alto del espacio para llevar la cápsula hasta la órbita.",
+      fr: "Prend le relais dans l'espace pour placer la capsule en orbite.",
     },
   },
   first: {
@@ -32,6 +42,11 @@ const PARTS: Record<PartId, { emoji: string; name: Localized; desc: Localized }>
     desc: {
       en: "The biggest tank packed with fuel to lift the heavy rocket off the ground!",
       bn: "জ্বালানিতে ভরা সবচেয়ে বড় অংশ, যা ভারী রকেটটিকে মাটি থেকে আকাশে তোলে!",
+      ar: "أكبر خزان وقود يرفع الصاروخ الثقيل عن الأرض!",
+      hi: "ईंधन से भरा सबसे बड़ा टैंक जो भारी रॉकेट को जमीन से उठाता है!",
+      ur: "ایندھن سے بھرا سب سے بڑا حصہ جو بھاری راکٹ کو زمین سے اٹھاتا ہے!",
+      es: "¡El tanque más grande lleno de combustible para despegar del suelo!",
+      fr: "Le plus grand réservoir de carburant pour soulever la fusée du sol !",
     },
   },
   fins: {
@@ -40,6 +55,11 @@ const PARTS: Record<PartId, { emoji: string; name: Localized; desc: Localized }>
     desc: {
       en: "Helps keep the rocket flying straight and steers it safely during landing.",
       bn: "রকেটকে সোজা উড়তে এবং নিরাপদে নামতে সাহায্য করে।",
+      ar: "تساعد على إبقاء الصاروخ مستقيماً وتوجيهه بأمان أثناء الهبوط.",
+      hi: "रॉकेट को सीधा उड़ाने और सुरक्षित उतारने में मदद करते हैं।",
+      ur: "راکٹ کو سیدھا اڑانے اور محفوظ اتارنے میں مدد دیتے ہیں۔",
+      es: "Ayudan a mantener el cohete recto y guiarlo al aterrizar.",
+      fr: "Aident à garder la fusée droite et à la diriger à l'atterrissage.",
     },
   },
   engines: {
@@ -48,6 +68,11 @@ const PARTS: Record<PartId, { emoji: string; name: Localized; desc: Localized }>
     desc: {
       en: "Pushes hot gas downward very fast — Newton's law pushes the rocket upward!",
       bn: "নিচের দিকে প্রচণ্ড বেগে গরম গ্যাস ছাড়ে, ফলে রকেট ওপরের দিকে উঠে যায়!",
+      ar: "تدفع الغاز الساخن للأسفل بقوة، فيندفع الصاروخ للأعلى!",
+      hi: "गर्म गैस को तेज़ी से नीचे धकेलते हैं, जिससे रॉकेट ऊपर उड़ता है!",
+      ur: "گرم گیس کو تیزی سے نیچے دھکیلتے ہیں، جس سے راکٹ اوپر اٹھتا ہے!",
+      es: "Empujan gas caliente hacia abajo muy rápido y elevan el cohete.",
+      fr: "Poussent les gaz chauds vers le bas pour propulser la fusée vers le haut !",
     },
   },
   tower: {
@@ -56,8 +81,43 @@ const PARTS: Record<PartId, { emoji: string; name: Localized; desc: Localized }>
     desc: {
       en: "Holds the rocket steady before liftoff and supplies fuel, power, and crew access.",
       bn: "উৎক্ষেপণের আগে রকেটকে ধরে রাখে এবং জ্বালানি ও বিদ্যুৎ সরবরাহ করে।",
+      ar: "يثبّت الصاروخ قبل الإطلاق ويزوده بالوقود والكهرباء.",
+      hi: "उड़ान से पहले रॉकेट को थामे रखता है और ईंधन व बिजली देता है।",
+      ur: "پرواز سے پہلے راکٹ کو تھامے رکھتا ہے اور ایندھن و بجلی فراہم کرتا ہے۔",
+      es: "Sostiene el cohete antes del despegue y suministra combustible y energía.",
+      fr: "Maintient la fusée avant le décollage et fournit carburant et énergie.",
     },
   },
+};
+
+const COUNTDOWN: Localized = {
+  en: "Three, two, one, liftoff!",
+  bn: "তিন, দুই, এক, উৎক্ষেপণ!",
+  ar: "ثلاثة، اثنان، واحد، انطلاق!",
+  hi: "तीन, दो, एक, लॉन्च!",
+  ur: "تین، دو، ایک، لانچ!",
+  es: "¡Tres, dos, uno, despegue!",
+  fr: "Trois, deux, un, décollage !",
+};
+
+const BTN_LAUNCH: Localized = {
+  en: "🚀 Launch!",
+  bn: "🚀 উৎক্ষেপণ!",
+  ar: "🚀 إطلاق!",
+  hi: "🚀 लॉन्च!",
+  ur: "🚀 لانچ!",
+  es: "🚀 ¡Lanzar!",
+  fr: "🚀 Décollage !",
+};
+
+const BTN_RESET: Localized = {
+  en: "↺ Reset",
+  bn: "↺ রিসেট",
+  ar: "↺ إعادة",
+  hi: "↺ रीसेट",
+  ur: "↺ دوبارہ",
+  es: "↺ Reiniciar",
+  fr: "↺ Réinitialiser",
 };
 
 export default function RocketScene({ lang }: { lang: ExploreLang }) {
@@ -65,18 +125,21 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
   const [selected, setSelected] = useState<PartId>("capsule");
   const [launched, setLaunched] = useState(false);
   const [altitude, setAltitude] = useState(0);
+  const [noVoiceWarn, setNoVoiceWarn] = useState(false);
   const simRef = useRef({ launched: false, y: 0, vy: 0, separated: false });
 
   const reset = () => {
     simRef.current = { launched: false, y: 0, vy: 0, separated: false };
     setLaunched(false);
     setAltitude(0);
+    setNoVoiceWarn(false);
   };
 
   const launch = () => {
     simRef.current.launched = true;
     setLaunched(true);
-    speak(lang === "bn" ? "তিন, দুই, এক, উৎক্ষেপণ!" : "Three, two, one, liftoff!", lang, 0.92);
+    const ok = speak(L(COUNTDOWN, lang), lang, 0.92);
+    setNoVoiceWarn(!ok);
   };
 
   useEffect(() => {
@@ -272,7 +335,10 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
         </p>
         <div className="flex gap-2">
           <button
-            onClick={() => speak(`${L(info.name, lang)}. ${L(info.desc, lang)}`, lang, 0.9)}
+            onClick={() => {
+              const ok = speak(`${L(info.name, lang)}. ${L(info.desc, lang)}`, lang, 0.9);
+              setNoVoiceWarn(!ok);
+            }}
             className="flex-1 rounded-xl py-2 bg-white/15 hover:bg-white/25 text-xs font-semibold min-h-[36px]"
           >
             🔊 {L(EXPLORE_UI.listen, lang)}
@@ -283,9 +349,16 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
               launched ? "bg-sky-400 text-[#0b1230]" : "bg-[#f6c959] text-[#0b1230]"
             }`}
           >
-            {launched ? (lang === "bn" ? "↺ রিসেট" : "↺ Reset") : (lang === "bn" ? "🚀 উৎক্ষেপণ!" : "🚀 Launch!")}
+            {launched ? L(BTN_RESET, lang) : L(BTN_LAUNCH, lang)}
           </button>
         </div>
+        {noVoiceWarn && (
+          <p className="text-[11px] text-amber-200/90 leading-snug">
+            {lang === "bn"
+              ? "এই ডিভাইসে এখনো বাংলা ভয়েস প্যাক ইনস্টল নেই (Windows/Chrome Settings → Speech-এ Bangla (Bangladesh) যোগ করুন)।"
+              : "No voice pack for this language was found on this device."}
+          </p>
+        )}
       </aside>
 
       <div className="absolute bottom-4 left-3 right-3 z-20 flex justify-center pointer-events-none">

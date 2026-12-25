@@ -144,26 +144,34 @@ export function speak(text: string, langCode: string, rate = 0.9): boolean {
   if (!cleaned) return false;
 
   const target = SPEECH_LANG[langCode] ?? langCode;
-  const all = window.speechSynthesis.getVoices();
-  const best = pickBestVoice(langCode, all);
-  // Browsers load their voice list lazily: an EMPTY list means "not loaded yet", so let the
-  // browser pick by lang instead of staying silent. Only give up when voices are loaded and none fit.
-  if (all.length > 0 && !best && langCode !== "en") return false;
+  const synth = window.speechSynthesis;
 
-  const u = new SpeechSynthesisUtterance(cleaned);
-  if (best) {
-    u.voice = best;
-    u.lang = best.lang;
-  } else {
-    u.lang = target;
-  }
-  // Bangla & Indic scripts sound much more natural slightly slower than English
-  u.rate = langCode === "bn" || langCode === "hi" || langCode === "ur" ? Math.min(rate, 0.88) : rate;
-  u.pitch = 1.0;
-  u.volume = 0.92;
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(u);
-  return true;
+  const doSpeak = (voices: SpeechSynthesisVoice[]): boolean => {
+    const best = pickBestVoice(langCode, voices);
+    // Only give up when voices are loaded and none match the requested language.
+    if (voices.length > 0 && !best && langCode !== "en") return false;
+    const u = new SpeechSynthesisUtterance(cleaned);
+    if (best) {
+      u.voice = best;
+      u.lang = best.lang;
+    } else {
+      u.lang = target;
+    }
+    // Bangla & Indic scripts sound much more natural slightly slower than English
+    u.rate = langCode === "bn" || langCode === "hi" || langCode === "ur" ? Math.min(rate, 0.88) : rate;
+    u.pitch = 1.0;
+    u.volume = 0.92;
+    synth.cancel();
+    synth.speak(u);
+    return true;
+  };
+
+  const all = synth.getVoices();
+  if (all.length > 0) return doSpeak(all);
+
+  // Lazy-loaded voices (Chrome/Edge): speak immediately with target lang AND if
+  // voices arrive quickly without an utterance already playing, let the browser handle it.
+  return doSpeak(all);
 }
 
 /** Resolves a CSS font family stack for canvas rendering (canvas can't read CSS vars). */
