@@ -26,6 +26,11 @@ const ChemistryScene = dynamic(() => import("@/components/explore/ChemistryScene
 const PhysicsScene = dynamic(() => import("@/components/explore/PhysicsScene"), { ssr: false });
 const BiologyScene = dynamic(() => import("@/components/explore/BiologyScene"), { ssr: false });
 const MathsScene = dynamic(() => import("@/components/explore/MathsScene"), { ssr: false });
+const RocketScene = dynamic(() => import("@/components/explore/RocketScene"), { ssr: false });
+const MapsScene = dynamic(() => import("@/components/explore/MapsScene"), { ssr: false });
+const GearsScene = dynamic(() => import("@/components/explore/GearsScene"), { ssr: false });
+const EngineScene = dynamic(() => import("@/components/explore/EngineScene"), { ssr: false });
+const CarBuilderScene = dynamic(() => import("@/components/explore/CarBuilderScene"), { ssr: false });
 
 const VALID_LANGS = new Set(EXPLORE_LANGS.map((l) => l.code));
 
@@ -156,6 +161,11 @@ export default function ExplorePage() {
         {activeModule.id === "physics" && <PhysicsScene lang={lang} />}
         {activeModule.id === "biology" && <BiologyScene lang={lang} />}
         {activeModule.id === "maths" && <MathsScene lang={lang} />}
+        {activeModule.id === "rockets" && <RocketScene lang={lang} />}
+        {activeModule.id === "maps" && <MapsScene lang={lang} />}
+        {activeModule.id === "gears" && <GearsScene lang={lang} />}
+        {activeModule.id === "engine" && <EngineScene lang={lang} />}
+        {activeModule.id === "car-builder" && <CarBuilderScene lang={lang} />}
       </div>
 
       {quizOpen && (

@@ -42,11 +42,16 @@ export type ExploreModule =
   | "solar-system"
   | "earth"
   | "moon"
+  | "rockets"
+  | "maps"
   | "shapes"
   | "chemistry"
   | "physics"
   | "biology"
-  | "maths";
+  | "maths"
+  | "gears"
+  | "engine"
+  | "car-builder";
 
 export type ExploreQuizQuestion = {
   q: Localized;
@@ -999,6 +1004,76 @@ export const EXPLORE_MODULES: ModuleMeta[] = [
         answerIndex: 0,
         why: { en: "1 out of 4 equal pieces is one quarter (1/4 = 25%).", bn: "৪টি সমান ভাগের ১টি মানে এক-চতুর্থাংশ (১/৪ = ২৫%)।" },
       },
+    ],
+  },
+  {
+    id: "rockets",
+    emoji: "🚀",
+    accent: "from-orange-500/35 via-indigo-950/35 to-rose-500/25",
+    title: { en: "Rockets & Launchpad", bn: "রকেট ও উৎক্ষেপণ", ar: "الصواريخ ومنصة الإطلاق", hi: "रॉकेट और लॉन्चपैड", ur: "راکٹ اور لانچ پیڈ", es: "Cohetes", fr: "Fusées" },
+    tagline: { en: "Inspect every stage of a real rocket and launch it into space!", bn: "রকেটের প্রতিটি অংশ চেনো এবং মহাকাশে উৎক্ষেপণ করো!", ar: "تعرّف على أجزاء الصاروخ وأطلقه إلى الفضاء!", hi: "रॉकेट के हर हिस्से को जानो और अंतरिक्ष में लॉन्च करो!", ur: "راکٹ کے ہر حصے کو جانیں اور خلا میں لانچ کریں!", es: "¡Explora cada etapa de un cohete y lánzalo!", fr: "Explore chaque étage d'une fusée et lance-la !" },
+    question: { en: "How do rockets reach outer space?", bn: "রকেট কীভাবে মহাকাশে পৌঁছায়?", ar: "كيف تصل الصواريخ إلى الفضاء؟", hi: "रॉकेट अंतरिक्ष में कैसे पहुँचते हैं?", ur: "راکٹ خلا میں کیسے پہنچتے ہیں؟", es: "¿Cómo llegan los cohetes al espacio?", fr: "Comment les fusées atteignent-elles l'espace ?" },
+    intro: { en: "Rockets push hot gas downward very fast, lifting heavy capsules high above Earth. Tap each part, then press Launch!", bn: "রকেট নিচে প্রচণ্ড বেগে গরম গ্যাস ছাড়ে, ফলে তা আকাশে উঠে যায়। প্রতিটি অংশ দেখে 'উৎক্ষেপণ!' বোতামে চাপো!" },
+    quiz: [
+      { emoji: "🧑‍🚀", q: { en: "Where do astronauts ride during launch?", bn: "উৎক্ষেপণের সময় মহাকাশচারীরা কোথায় বসেন?" }, options: [{ en: "Crew Capsule", bn: "ক্যাপসুল" }, { en: "Engine Nozzle", bn: "ইঞ্জিন" }, { en: "Grid Fins", bn: "ফিন" }, { en: "Launch Tower", bn: "লঞ্চ টাওয়ার" }], answerIndex: 0, why: { en: "The capsule protects astronauts and brings them safely back to Earth.", bn: "ক্যাপসুল মহাকাশচারীদের নিরাপদে রাখে এবং পৃথিবীতে ফিরিয়ে আনে।" } },
+      { emoji: "🔥", q: { en: "Which direction do rocket engines push exhaust gas?", bn: "রকেটের ইঞ্জিন কোন দিকে গরম গ্যাস ছাড়ে?" }, options: [{ en: "Downward", bn: "নিচের দিকে" }, { en: "Upward", bn: "ওপরের দিকে" }, { en: "Only sideways", bn: "শুধু পাশে" }, { en: "Nowhere", bn: "কোথাও না" }], answerIndex: 0, why: { en: "Pushing gas downward creates an equal upward force (thrust)!", bn: "নিচের দিকে গ্যাস ছাড়লে রকেটের ওপরের দিকে ধাক্কা (থ্রাস্ট) তৈরি হয়!" } },
+      { emoji: "📐", q: { en: "What helps steer and steady a rocket?", bn: "রকেটকে সোজা রাখতে ও পথ দেখাতে কী সাহায্য করে?" }, options: [{ en: "Fins", bn: "পাখনা (ফিন)" }, { en: "Mirrors", bn: "আয়না" }, { en: "Wheels", bn: "চাকা" }, { en: "Parachutes only", bn: "শুধু প্যারাশুট" }], answerIndex: 0, why: { en: "Fins keep the rocket balanced as it flies through air.", bn: "বাতাসের মধ্য দিয়ে ওড়ার সময় ফিন রকেটকে ভারসাম্যে রাখে।" } },
+    ],
+  },
+  {
+    id: "maps",
+    emoji: "🗺️",
+    accent: "from-teal-500/35 via-sky-950/35 to-emerald-400/20",
+    title: { en: "Globe & World Map", bn: "গ্লোব ও মানচিত্র", ar: "الكرة الأرضية والخريطة", hi: "ग्लोब और विश्व मानचित्र", ur: "گلوب اور دنیا کا نقشہ", es: "Globo y mapa", fr: "Globe et carte" },
+    tagline: { en: "Switch between a 3D spinning globe and a flat map of continents.", bn: "৩ডি গ্লোব থেকে চ্যাপ্টা মানচিত্রে বদলে মহাদেশগুলো চেনো।", ar: "بدّل بين الكرة الأرضية ثلاثية الأبعاد والخريطة المسطحة.", hi: "3D ग्लोब और समतल नक्शे के बीच बदलकर महाद्वीप जानें।", ur: "تھری ڈی گلوب اور ہموار نقشے میں بدل کر براعظم جانیں۔", es: "Cambia entre el globo 3D y un mapa plano.", fr: "Passe du globe 3D à une carte plate des continents." },
+    question: { en: "How does a round Earth become a flat map?", bn: "গোল পৃথিবী কীভাবে চ্যাপ্টা মানচিত্রে পরিণত হয়?", ar: "كيف تتحول الأرض الكروية إلى خريطة مسطحة؟", hi: "गोल पृथ्वी समतल मानचित्र कैसे बनती है?", ur: "گول زمین ہموار نقشہ کیسے بنتی ہے؟", es: "¿Cómo se convierte una Tierra redonda en mapa plano?", fr: "Comment une Terre ronde devient-elle une carte plate ?" },
+    intro: { en: "Earth is a 3D sphere, and flattening it onto paper lets us see every continent at once!", bn: "পৃথিবী একটি গোলক; কাগজে ছড়িয়ে দিলে আমরা সব মহাদেশ একসাথে দেখতে পাই!" },
+    quiz: [
+      { emoji: "🐅", q: { en: "Which continent is the largest and home to Bangladesh?", bn: "কোনটি সবচেয়ে বড় মহাদেশ এবং বাংলাদেশ কোথায় অবস্থিত?" }, options: [{ en: "Asia", bn: "এশিয়া" }, { en: "Europe", bn: "ইউরোপ" }, { en: "Australia", bn: "অস্ট্রেলিয়া" }, { en: "Africa", bn: "আফ্রিকা" }], answerIndex: 0, why: { en: "Asia is the largest continent on Earth.", bn: "এশিয়া পৃথিবীর সবচেয়ে বড় মহাদেশ।" } },
+      { emoji: "🦘", q: { en: "Which is the smallest continent?", bn: "কোনটি সবচেয়ে ছোট মহাদেশ?" }, options: [{ en: "Australia", bn: "অস্ট্রেলিয়া" }, { en: "Asia", bn: "এশিয়া" }, { en: "Africa", bn: "আফ্রিকা" }, { en: "North America", bn: "উত্তর আমেরিকা" }], answerIndex: 0, why: { en: "Australia is the smallest continent, famous for kangaroos!", bn: "অস্ট্রেলিয়া সবচেয়ে ছোট মহাদেশ, ক্যাঙ্গারুর জন্য বিখ্যাত!" } },
+      { emoji: "🦁", q: { en: "Where are the Sahara Desert and Nile River?", bn: "সাহারা মরুভূমি ও নীল নদ কোথায় অবস্থিত?" }, options: [{ en: "Africa", bn: "আফ্রিকা" }, { en: "Europe", bn: "ইউরোপ" }, { en: "Australia", bn: "অস্ট্রেলিয়া" }, { en: "South America", bn: "দক্ষিণ আমেরিকা" }], answerIndex: 0, why: { en: "Both the Sahara and the Nile are in Africa.", bn: "সাহারা মরুভূমি ও নীল নদ উভয়ই আফ্রিকায়।" } },
+    ],
+  },
+  {
+    id: "gears",
+    emoji: "⚙️",
+    accent: "from-amber-500/35 via-slate-900/35 to-sky-500/20",
+    title: { en: "How Gears Work", bn: "গিয়ার কীভাবে কাজ করে", ar: "كيف تعمل التروس", hi: "गियर कैसे काम करते हैं", ur: "گیئر کیسے کام کرتے ہیں", es: "Cómo funcionan los engranajes", fr: "Comment marchent les engrenages" },
+    tagline: { en: "Change gear teeth to feel real speed vs. torque trade-offs!", bn: "গিয়ারের দাঁত বদলে গতি ও শক্তির (টর্ক) পার্থক্য হাতে-কলমে দেখো!", ar: "غيّر أسنان التروس لتشاهد السرعة والقوة.", hi: "गियर के दाँत बदलकर गति और ताकत का अंतर देखें।", ur: "گیئر کے دانت بدل کر رفتار اور طاقت کا فرق دیکھیں۔", es: "Cambia los dientes y mira la velocidad frente al torque.", fr: "Change les dents pour voir vitesse et couple." },
+    question: { en: "Why do bicycles and cars need different gear sizes?", bn: "সাইকেল ও গাড়িতে ভিন্ন আকারের গিয়ার কেন লাগে?", ar: "لماذا تحتاج الدراجات والسيارات إلى تروس مختلفة؟", hi: "साइकिल और कारों को अलग-अलग गियर क्यों चाहिए?", ur: "سائیکل اور گاڑیوں کو مختلف گیئر کیوں چاہئیں؟", es: "¿Por qué los coches necesitan engranajes de varios tamaños?", fr: "Pourquoi faut-il différentes tailles d'engrenages ?" },
+    intro: { en: "Small gear turning a big gear gives more strength (torque) for climbing hills; big gear turning a small gear gives more speed!", bn: "ছোট গিয়ার বড় গিয়ারকে ঘোরালে বেশি শক্তি (টর্ক) পাওয়া যায়; বড় গিয়ার ছোট গিয়ারকে ঘোরালে বেশি গতি পাওয়া যায়!" },
+    quiz: [
+      { emoji: "🔄", q: { en: "When two meshed gears touch, which way do they spin?", bn: "দুটি গিয়ার একে অপরের সাথে লাগানো থাকলে কোন দিকে ঘোরে?" }, options: [{ en: "Opposite directions", bn: "বিপরীত দিকে" }, { en: "Same direction", bn: "একই দিকে" }, { en: "They stop", bn: "থেমে যায়" }, { en: "Up and down", bn: "ওপর-নিচে" }], answerIndex: 0, why: { en: "Meshed teeth always turn the neighboring gear in the opposite direction!", bn: "দাঁতগুলো আটকে থাকার কারণে পাশের গিয়ার সবসময় উল্টো দিকে ঘোরে!" } },
+      { emoji: "⛰️", q: { en: "To climb a steep hill with more strength, you want:", bn: "খাড়া পাহাড়ে উঠতে বেশি শক্তির জন্য কী দরকার?" }, options: [{ en: "Small gear driving a big gear", bn: "ছোট গিয়ার বড় গিয়ারকে ঘোরাবে" }, { en: "Big gear driving a tiny gear", bn: "বড় গিয়ার ছোট গিয়ারকে ঘোরাবে" }, { en: "No gears", bn: "কোনো গিয়ার না" }, { en: "Square wheels", bn: "চারকোনা চাকা" }], answerIndex: 0, why: { en: "A larger output gear multiplies torque to make climbing easier.", bn: "বড় আউটপুট গিয়ার শক্তি (টর্ক) বাড়িয়ে দেয়।" } },
+      { emoji: "🏎️", q: { en: "For top speed on a flat road, you want:", bn: "সমান রাস্তায় বেশি গতির জন্য কী দরকার?" }, options: [{ en: "Big gear driving a smaller gear", bn: "বড় গিয়ার ছোট গিয়ারকে ঘোরাবে" }, { en: "Small gear driving a huge gear", bn: "ছোট গিয়ার বিশাল গিয়ারকে ঘোরাবে" }, { en: "One gear stuck", bn: "আটকানো গিয়ার" }, { en: "Only brakes", bn: "শুধু ব্রেক" }], answerIndex: 0, why: { en: "Each turn of the big gear spins the small gear multiple times!", bn: "বড় গিয়ার একবার ঘুরলেই ছোট গিয়ার অনেকবার ঘুরে যায়!" } },
+    ],
+  },
+  {
+    id: "engine",
+    emoji: "🔥",
+    accent: "from-orange-500/30 via-slate-900/40 to-amber-500/20",
+    title: { en: "How an Engine Works", bn: "ইঞ্জিন কীভাবে কাজ করে", ar: "كيف يعمل المحرك", hi: "इंजन कैसे काम करता है", ur: "انجن کیسے کام کرتا ہے", es: "Cómo funciona un motor", fr: "Comment marche un moteur" },
+    tagline: { en: "Watch a real 4-stroke piston cycle: Intake, Compress, Power, Exhaust.", bn: "৪-স্ট্রোক ইঞ্জিনের পিস্টন কীভাবে শক্তি বানায় তা জীবন্ত দেখো।", ar: "شاهد دورة المحرك رباعي الأشواط داخل الأسطوانة.", hi: "असली 4-स्ट्रोक इंजन चक्र लाइव देखें।", ur: "4-اسٹروک انجن کا پسٹن چکر لائیو دیکھیں۔", es: "Mira el ciclo de 4 tiempos en vivo.", fr: "Observe le cycle 4 temps d'un moteur en direct." },
+    question: { en: "How does a car engine turn fuel into motion?", bn: "গাড়ির ইঞ্জিন কীভাবে জ্বালানিকে গতিতে বদলায়?", ar: "كيف يحول محرك السيارة الوقود إلى حركة؟", hi: "कार का इंजन ईंधन को गति में कैसे बदलता है?", ur: "کار کا انجن ایندھن کو حرکت میں کیسے بدلتا ہے؟", es: "¿Cómo convierte un motor el combustible en movimiento?", fr: "Comment un moteur transforme-t-il le carburant en mouvement ?" },
+    intro: { en: "Inside each cylinder, a piston moves up and down in four rhythmic beats — turning tiny sparks into spinning wheels!", bn: "সিলিন্ডারের ভেতর পিস্টন ৪টি ছন্দে ওঠানামা করে — ছোট স্ফুলিঙ্গ থেকে গাড়ির চাকা ঘোরায়!" },
+    quiz: [
+      { emoji: "⚡", q: { en: "Which stroke creates the push that turns the wheels?", bn: "কোন স্ট্রোক চাকা ঘোরানোর আসল শক্তি দেয়?" }, options: [{ en: "Power stroke", bn: "পাওয়ার স্ট্রোক" }, { en: "Intake stroke", bn: "ইনটেক স্ট্রোক" }, { en: "Exhaust stroke", bn: "এক্সহস্ট স্ট্রোক" }, { en: "Rest stroke", bn: "বিশ্রাম স্ট্রোক" }], answerIndex: 0, why: { en: "The spark ignites the compressed gas during the Power stroke.", bn: "পাওয়ার স্ট্রোকে স্পার্ক প্লাগের আগুনে গ্যাস পিস্টনকে জোরে নিচে ঠেলে দেয়।" } },
+      { emoji: "🔄", q: { en: "What turns the piston's up-and-down motion into spinning motion?", bn: "পিস্টনের ওঠানামা গতিকে কে ঘূর্ণন গতিতে বদলায়?" }, options: [{ en: "Crankshaft", bn: "ক্র্যাঙ্কশ্যাফ্ট" }, { en: "Steering wheel", bn: "স্টিয়ারিং হুইল" }, { en: "Bumper", bn: "বাম্পার" }, { en: "Seatbelt", bn: "সিটবেল্ট" }], answerIndex: 0, why: { en: "The connecting rod and crankshaft convert linear motion to rotation!", bn: "কানেক্টিং রড ও ক্র্যাঙ্কশ্যাফ্ট সোজা গতিকে ঘূর্ণন গতিতে বদলে দেয়।" } },
+      { emoji: "💨", q: { en: "What happens during the Exhaust stroke?", bn: "এক্সহস্ট স্ট্রোকে কী ঘটে?" }, options: [{ en: "Used gas is pushed out", bn: "ব্যবহৃত ধোঁয়া বের করে দেয়" }, { en: "New fuel enters", bn: "নতুন জ্বালানি ঢোকে" }, { en: "Spark fires", bn: "আগুন জ্বলে" }, { en: "Car parks", bn: "গাড়ি থামে" }], answerIndex: 0, why: { en: "The piston rises to clear the cylinder for the next fresh cycle.", bn: "পিস্টন ওপরে উঠে পরের চক্রের জন্য সিলিন্ডার পরিষ্কার করে।" } },
+    ],
+  },
+  {
+    id: "car-builder",
+    emoji: "🚗",
+    accent: "from-sky-500/35 via-indigo-900/35 to-emerald-400/25",
+    title: { en: "Car Assembly Studio", bn: "গাড়ি তৈরির ওয়ার্কশপ", ar: "ورشة تركيب السيارات", hi: "कार असेंबली स्टूडियो", ur: "کار اسمبلی اسٹوڈیو", es: "Taller de coches 3D", fr: "Atelier auto 3D" },
+    tagline: { en: "Build your own 3D car with EV, Hybrid, V4 or V8 engines & gears!", bn: "ইঞ্জিন, গিয়ার, চাকা ও রঙ বেছে নিজের ৩ডি গাড়ি বানাও!", ar: "صمّم سيارتك ثلاثية الأبعاد باختيار المحرك والتروس والعجلات.", hi: "इंजन, गियर और पहिए चुनकर अपनी 3D कार बनाएँ।", ur: "انجن، گیئر اور پہیے چن کر اپنی تھری ڈی کار بنائیں۔", es: "Construye tu coche 3D con motores y cajas de cambio.", fr: "Assemble ta propre voiture 3D avec moteur et boîte de vitesses." },
+    question: { en: "How do body shape, engine, and gears affect a car?", bn: "বডি, ইঞ্জিন আর গিয়ার কীভাবে গাড়ির গতি ও দক্ষতা বদলায়?", ar: "كيف يؤثر الهيكل والمحرك والتروس على أداء السيارة؟", hi: "बॉडी, इंजन और गियर कार के प्रदर्शन को कैसे बदलते हैं?", ur: "باڈی، انجن اور گیئر گاڑی کی کارکردگی کیسے بدلتے ہیں؟", es: "¿Cómo afectan el diseño, el motor y los engranajes?", fr: "Comment carrosserie, moteur et vitesses changent-ils la voiture ?" },
+    intro: { en: "Mix and match body styles, engines, gearboxes, tires, and paint — then watch top speed, acceleration, and eco efficiency change live!", bn: "ইঞ্জিন, গিয়ারবক্স, চাকা আর রঙ বদলে দেখো সর্বোচ্চ গতি ও দক্ষতা কীভাবে সাথে সাথে বদলে যায়!" },
+    quiz: [
+      { emoji: "⚡", q: { en: "Which engine type is the cleanest & most efficient?", bn: "কোন ইঞ্জিনটি সবচেয়ে পরিবেশবান্ধব ও দক্ষ?" }, options: [{ en: "Electric (EV)", bn: "ইলেকট্রিক (EV)" }, { en: "V8 Muscle", bn: "V8 মাসল" }, { en: "Heavy Steam", bn: "ভারী বাষ্পীয়" }, { en: "None", bn: "কোনোটি না" }], answerIndex: 0, why: { en: "Electric motors convert almost all stored energy directly into motion with zero tailpipe smoke!", bn: "ইলেকট্রিক মোটর ধোঁয়া ছাড়াই প্রায় সব বিদ্যুৎ শক্তিকে গতিতে বদলে দেয়।" } },
+      { emoji: "🏎️", q: { en: "Which body shape slices through air the best?", bn: "কোন গাড়ির আকার বাতাসকে সবচেয়ে সহজে কেটে চলে?" }, options: [{ en: "Low Sport Coupe", bn: "নিচু স্পোর্টস কার" }, { en: "Tall Box Pickup", bn: "উঁচু পিকআপ" }, { en: "Giant Bus", bn: "বিশাল বাস" }, { en: "Brick", bn: "ইটের মতো" }], answerIndex: 0, why: { en: "Aerodynamic low shapes reduce wind drag for faster, smoother driving!", bn: "নিচু ও মসৃণ আকার বাতাসের বাধা কমিয়ে দেয়।" } },
+      { emoji: "🛞", q: { en: "Which tires are best for muddy forest tracks?", bn: "কাদা বা উঁচুনিচু রাস্তার জন্য কোন চাকা সবচেয়ে ভালো?" }, options: [{ en: "Wide Off-Road tires", bn: "অফ-রোড চাকা" }, { en: "Smooth thin wheels", bn: "পাতলা মসৃণ চাকা" }, { en: "No tires", bn: "চাকা ছাড়া" }, { en: "Glass wheels", bn: "কাঁচের চাকা" }], answerIndex: 0, why: { en: "Rugged off-road tires give better grip on dirt, mud, and rocks!", bn: "অফ-রোড চাকা মাটি ও পাথরের রাস্তায় ভালো গ্রিপ দেয়।" } },
     ],
   },
 ];

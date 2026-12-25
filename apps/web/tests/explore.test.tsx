@@ -16,8 +16,8 @@ function fakeVoice(name: string, lang: string, localService = true): SpeechSynth
 }
 
 describe("Wonder Shelf data", () => {
-  it("provides 8 bilingual learning modules covering all 6 science & maths subjects", () => {
-    expect(EXPLORE_MODULES).toHaveLength(8);
+  it("provides 13 bilingual learning modules across space, science, maths & engineering", () => {
+    expect(EXPLORE_MODULES).toHaveLength(13);
     for (const m of EXPLORE_MODULES) {
       expect(m.title.en.length).toBeGreaterThan(0);
       expect(m.title.bn.length).toBeGreaterThan(0);
@@ -102,6 +102,11 @@ describe("ExploreHub component", () => {
     expect(screen.getByText("Gravity & Pendulum")).toBeInTheDocument();
     expect(screen.getByText("Plant Cell")).toBeInTheDocument();
     expect(screen.getByText("Fractions & Blocks")).toBeInTheDocument();
+    expect(screen.getByText("Rockets & Launchpad")).toBeInTheDocument();
+    expect(screen.getByText("Globe & World Map")).toBeInTheDocument();
+    expect(screen.getByText("How Gears Work")).toBeInTheDocument();
+    expect(screen.getByText("How an Engine Works")).toBeInTheDocument();
+    expect(screen.getByText("Car Assembly Studio")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Kids3D/i })).toHaveAttribute("href", "https://kids3d.xyz/");
 
     rerender(<ExploreHub lang="bn" setLang={() => {}} onSelect={() => {}} />);
