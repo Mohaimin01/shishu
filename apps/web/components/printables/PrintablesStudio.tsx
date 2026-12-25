@@ -99,6 +99,42 @@ export default function PrintablesStudio() {
     setDownloadNote(`shishu-${pack}-${lang}.svg`);
   }, [completeActivity, lang, pack]);
 
+  const handleDownloadPng = useCallback(() => {
+    const svgEl = svgRef.current;
+    if (!svgEl) return;
+    const serializer = new XMLSerializer();
+    let markup = serializer.serializeToString(svgEl);
+    if (!markup.includes('xmlns="http://www.w3.org/2000/svg"')) {
+      markup = markup.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+    }
+    const blob = new Blob([markup], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1588;
+      canvas.height = 2246;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const pngUrl = canvas.toDataURL("image/png");
+        const link = document.createElement("a");
+        link.href = pngUrl;
+        link.download = `shishu-${pack}-${lang}.png`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        completeActivity("printables", `png:${pack}`, 2);
+        setDownloadNote(`shishu-${pack}-${lang}.png`);
+      }
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => URL.revokeObjectURL(url);
+    img.src = url;
+  }, [completeActivity, lang, pack]);
+
   const supportsAnswerKey =
     pack === "numbers" || pack === "word-search" || pack === "science" || pack === "business";
 
@@ -132,8 +168,15 @@ export default function PrintablesStudio() {
             <LanguageSelect variant="light" lang={lang} setLang={setLang} />
             <button
               type="button"
+              onClick={handleDownloadPng}
+              className="rounded-full px-3.5 h-10 bg-surface hover:bg-bg border border-primary/40 text-primary-dark text-xs sm:text-sm font-bold flex items-center gap-1.5 transition"
+            >
+              🖼 <span>PNG</span>
+            </button>
+            <button
+              type="button"
               onClick={handleDownloadSvg}
-              className="rounded-full px-4 h-10 bg-surface hover:bg-bg border border-primary/40 text-primary-dark text-xs sm:text-sm font-bold flex items-center gap-1.5 transition"
+              className="rounded-full px-3.5 h-10 bg-surface hover:bg-bg border border-primary/40 text-primary-dark text-xs sm:text-sm font-bold flex items-center gap-1.5 transition"
             >
               ⬇ <span>{tHub("downloadSvg", lang)}</span>
             </button>
@@ -243,7 +286,7 @@ export default function PrintablesStudio() {
           )}
 
           {pack === "coloring" && (
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               {COLORING_TEMPLATES.map((tpl) => (
                 <button
                   key={tpl.id}
@@ -259,6 +302,12 @@ export default function PrintablesStudio() {
                   <span>{L(tpl.title, lang)}</span>
                 </button>
               ))}
+              <Link
+                href="/arts"
+                className="px-3.5 py-1.5 rounded-xl bg-accent/20 border border-accent/50 text-text hover:bg-accent/30 font-bold flex items-center gap-1.5 transition"
+              >
+                🎨 <span>{lang === "bn" ? "অ্যাপে রঙ করো →" : "Color in App →"}</span>
+              </Link>
             </div>
           )}
 
