@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { EXPLORE_UI, L, moonPhaseInfo, scriptClass, type ExploreLang } from "@/lib/exploreData";
-import { createMoonTexture, createPlanetTexture, createStarfield } from "./textures";
+import { createStarfield } from "./textures";
+import { assetPath } from "@/lib/paths";
 
 /** Live SVG inset preview showing how the Moon looks from Earth at any orbital angle. */
 function MoonPhasePreview({ angleRad, lang }: { angleRad: number; lang: ExploreLang }) {
@@ -89,11 +90,13 @@ export default function MoonPhasesScene({ lang }: { lang: ExploreLang }) {
     sunOrb.position.set(13, 0, 0);
     scene.add(sunOrb);
 
-    // Earth in the center
-    const earthTex = createPlanetTexture("earth");
+    // Earth in the center (real 2K NASA texture)
+    const loader = new THREE.TextureLoader();
+    const earthTex = loader.load(assetPath("/textures/earth_atmos_2048.jpg"));
+    earthTex.colorSpace = THREE.SRGBColorSpace;
     const earth = new THREE.Mesh(
-      new THREE.SphereGeometry(1.65, 36, 28),
-      new THREE.MeshStandardMaterial({ map: earthTex, roughness: 0.78 }),
+      new THREE.SphereGeometry(1.65, 48, 36),
+      new THREE.MeshStandardMaterial({ map: earthTex, roughness: 0.72 }),
     );
     scene.add(earth);
 
@@ -111,10 +114,11 @@ export default function MoonPhasesScene({ lang }: { lang: ExploreLang }) {
       ),
     );
 
-    // Moon
-    const moonTex = createMoonTexture();
+    // Moon (real 1K NASA lunar surface)
+    const moonTex = loader.load(assetPath("/textures/moon_1024.jpg"));
+    moonTex.colorSpace = THREE.SRGBColorSpace;
     const moon = new THREE.Mesh(
-      new THREE.SphereGeometry(0.68, 28, 24),
+      new THREE.SphereGeometry(0.68, 40, 32),
       new THREE.MeshStandardMaterial({ map: moonTex, roughness: 0.96 }),
     );
     scene.add(moon);

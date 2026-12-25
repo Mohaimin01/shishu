@@ -5,9 +5,9 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { speak } from "@/lib/audio";
 import { EXPLORE_UI, L, PLANETS, scriptClass, type ExploreLang, type PlanetId, type PlanetSpec } from "@/lib/exploreData";
-import { createCloudTexture, createMoonTexture, createPlanetTexture, createRingTexture, createStarfield } from "./textures";
-import { createEarthPBRMaps } from "./pbrTextures";
+import { createPlanetTexture, createRingTexture, createStarfield } from "./textures";
 import { createAtmosphereMesh } from "./studioEnv";
+import { assetPath } from "@/lib/paths";
 
 export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -78,6 +78,7 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
     scene.add(orbitGroup);
 
     const disposableTextures: THREE.Texture[] = [];
+    const loader = new THREE.TextureLoader();
     const planetObjects: Record<
       string,
       {
@@ -103,16 +104,18 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
       if (spec.id === "sun") {
         mat = new THREE.MeshBasicMaterial({ map: tex });
       } else if (spec.id === "earth") {
-        const ePBR = createEarthPBRMaps();
-        disposableTextures.push(ePBR.map, ePBR.bumpMap);
-        if (ePBR.roughnessMap) disposableTextures.push(ePBR.roughnessMap);
-        mat = new THREE.MeshStandardMaterial({
-          map: ePBR.map,
-          bumpMap: ePBR.bumpMap,
-          bumpScale: 0.04,
-          roughnessMap: ePBR.roughnessMap,
-          roughness: 1.0,
-          metalness: 0.05,
+        const eColor = loader.load(assetPath("/textures/earth_atmos_2048.jpg"));
+        eColor.colorSpace = THREE.SRGBColorSpace;
+        const eNormal = loader.load(assetPath("/textures/earth_normal_2048.jpg"));
+        const eSpec = loader.load(assetPath("/textures/earth_specular_2048.jpg"));
+        disposableTextures.push(eColor, eNormal, eSpec);
+        mat = new THREE.MeshPhongMaterial({
+          map: eColor,
+          normalMap: eNormal,
+          normalScale: new THREE.Vector2(0.7, 0.7),
+          specularMap: eSpec,
+          specular: new THREE.Color("#4a8fd4"),
+          shininess: 22,
         });
       } else {
         mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.76, metalness: 0.04 });
@@ -126,7 +129,7 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
 
       let cloud: THREE.Mesh | undefined;
       if (spec.id === "earth") {
-        const cTex = createCloudTexture();
+        const cTex = loader.load(assetPath("/textures/earth_clouds_1024.png"));
         disposableTextures.push(cTex);
         cloud = new THREE.Mesh(
           new THREE.SphereGeometry(spec.radius * 1.03, 28, 20),
@@ -180,7 +183,8 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
       if (spec.hasMoon) {
         moonPivot = new THREE.Group();
         pivot.add(moonPivot);
-        const mTex = createMoonTexture();
+        const mTex = loader.load(assetPath("/textures/moon_1024.jpg"));
+        mTex.colorSpace = THREE.SRGBColorSpace;
         disposableTextures.push(mTex);
         moonMesh = new THREE.Mesh(
           new THREE.SphereGeometry(0.24, 20, 16),

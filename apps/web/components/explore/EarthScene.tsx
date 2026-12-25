@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { EXPLORE_UI, L, scriptClass, type ExploreLang } from "@/lib/exploreData";
-import { createCityLightsTexture, createCloudTexture, createStarfield } from "./textures";
-import { createEarthPBRMaps } from "./pbrTextures";
+import { createCityLightsTexture, createStarfield } from "./textures";
 import { createAtmosphereMesh } from "./studioEnv";
+import { assetPath } from "@/lib/paths";
 
 export default function EarthScene({ lang }: { lang: ExploreLang }) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -62,22 +62,26 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
     earthGroup.rotation.z = 0.41; // 23.5 deg axial tilt
     scene.add(earthGroup);
 
-    const earthPBR = createEarthPBRMaps();
+    const loader = new THREE.TextureLoader();
+    const earthColor = loader.load(assetPath("/textures/earth_atmos_2048.jpg"));
+    earthColor.colorSpace = THREE.SRGBColorSpace;
+    const earthNormal = loader.load(assetPath("/textures/earth_normal_2048.jpg"));
+    const earthSpec = loader.load(assetPath("/textures/earth_specular_2048.jpg"));
+    const cloudTex = loader.load(assetPath("/textures/earth_clouds_1024.png"));
     const lightsTex = createCityLightsTexture();
-    const cloudTex = createCloudTexture();
 
     const earthMesh = new THREE.Mesh(
       new THREE.SphereGeometry(2.3, 64, 48),
-      new THREE.MeshStandardMaterial({
-        map: earthPBR.map,
-        bumpMap: earthPBR.bumpMap,
-        bumpScale: 0.075,
-        roughnessMap: earthPBR.roughnessMap,
-        roughness: 1.0,
-        metalness: 0.06,
+      new THREE.MeshPhongMaterial({
+        map: earthColor,
+        normalMap: earthNormal,
+        normalScale: new THREE.Vector2(0.85, 0.85),
+        specularMap: earthSpec,
+        specular: new THREE.Color("#4a8fd4"),
+        shininess: 22,
         emissiveMap: lightsTex,
         emissive: new THREE.Color("#ffd066"),
-        emissiveIntensity: 0.5,
+        emissiveIntensity: 0.35,
       }),
     );
     earthGroup.add(earthMesh);
@@ -175,7 +179,9 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
       controls.dispose();
-      earthPBR.dispose();
+      earthColor.dispose();
+      earthNormal.dispose();
+      earthSpec.dispose();
       lightsTex.dispose();
       cloudTex.dispose();
       renderer.dispose();

@@ -5,7 +5,8 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { speak } from "@/lib/audio";
 import { EXPLORE_UI, L, scriptClass, type ExploreLang, type Localized } from "@/lib/exploreData";
-import { createPlanetTexture, createStarfield } from "./textures";
+import { createStarfield } from "./textures";
+import { assetPath } from "@/lib/paths";
 
 type ContinentId = "asia" | "africa" | "europe" | "namerica" | "samerica" | "australia";
 
@@ -92,10 +93,11 @@ export default function MapsScene({ lang }: { lang: ExploreLang }) {
     light.position.set(6, 7, 8);
     scene.add(light);
 
-    const tex = createPlanetTexture("earth");
+    const tex = new THREE.TextureLoader().load(assetPath("/textures/earth_atmos_2048.jpg"));
+    tex.colorSpace = THREE.SRGBColorSpace;
     const globe = new THREE.Mesh(
-      new THREE.SphereGeometry(2.4, 48, 36),
-      new THREE.MeshStandardMaterial({ map: tex, roughness: 0.72 }),
+      new THREE.SphereGeometry(2.4, 64, 48),
+      new THREE.MeshStandardMaterial({ map: tex, roughness: 0.65 }),
     );
     scene.add(globe);
 
