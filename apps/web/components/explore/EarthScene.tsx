@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { EXPLORE_UI, L, scriptClass, type ExploreLang } from "@/lib/exploreData";
-import { createCityLightsTexture, createCloudTexture, createPlanetTexture, createStarfield } from "./textures";
+import { createCityLightsTexture, createCloudTexture, createStarfield } from "./textures";
+import { createEarthPBRMaps } from "./pbrTextures";
+import { createAtmosphereMesh } from "./studioEnv";
 
 export default function EarthScene({ lang }: { lang: ExploreLang }) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -60,18 +62,22 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
     earthGroup.rotation.z = 0.41; // 23.5 deg axial tilt
     scene.add(earthGroup);
 
-    const earthTex = createPlanetTexture("earth");
+    const earthPBR = createEarthPBRMaps();
     const lightsTex = createCityLightsTexture();
     const cloudTex = createCloudTexture();
 
     const earthMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(2.3, 48, 36),
+      new THREE.SphereGeometry(2.3, 64, 48),
       new THREE.MeshStandardMaterial({
-        map: earthTex,
+        map: earthPBR.map,
+        bumpMap: earthPBR.bumpMap,
+        bumpScale: 0.075,
+        roughnessMap: earthPBR.roughnessMap,
+        roughness: 1.0,
+        metalness: 0.06,
         emissiveMap: lightsTex,
         emissive: new THREE.Color("#ffd066"),
-        emissiveIntensity: 0.45,
-        roughness: 0.72,
+        emissiveIntensity: 0.5,
       }),
     );
     earthGroup.add(earthMesh);
@@ -126,13 +132,8 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
     climateGroup.add(hotBand, coldNorth, coldSouth);
     earthGroup.add(climateGroup);
 
-    // Soft atmosphere rim
-    earthGroup.add(
-      new THREE.Mesh(
-        new THREE.SphereGeometry(2.5, 32, 24),
-        new THREE.MeshBasicMaterial({ color: "#38bdf8", transparent: true, opacity: 0.1, side: THREE.BackSide }),
-      ),
-    );
+    // Lifelike GLSL Fresnel atmospheric scattering rim
+    earthGroup.add(createAtmosphereMesh(2.48, "#56b4ff", 0.78, 3.0));
 
     const prefersReduced =
       typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -174,7 +175,7 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
       controls.dispose();
-      earthTex.dispose();
+      earthPBR.dispose();
       lightsTex.dispose();
       cloudTex.dispose();
       renderer.dispose();

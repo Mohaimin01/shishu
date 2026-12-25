@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { ExploreLang } from "@/lib/exploreData";
+import { createBrushedMetalBump } from "./pbrTextures";
+import { applyStudioEnvironment } from "./studioEnv";
 
 /** Extrude a realistic procedural spur gear with involute-style teeth in pure Three.js. */
 function buildGearGeometry(teeth: number, pitchRadius: number, thickness = 0.45): THREE.ExtrudeGeometry {
@@ -70,13 +72,26 @@ export default function GearsScene({ lang }: { lang: ExploreLang }) {
     const r1 = (driverTeeth * moduleSize) / 2;
     const r2 = (drivenTeeth * moduleSize) / 2;
 
+    const brushed = createBrushedMetalBump();
     const driver = new THREE.Mesh(
       buildGearGeometry(driverTeeth, r1),
-      new THREE.MeshStandardMaterial({ color: "#f6c959", metalness: 0.35, roughness: 0.35 }),
+      new THREE.MeshStandardMaterial({
+        color: "#e2b857",
+        metalness: 0.9,
+        roughness: 0.28,
+        bumpMap: brushed,
+        bumpScale: 0.015,
+      }),
     );
     const driven = new THREE.Mesh(
       buildGearGeometry(drivenTeeth, r2),
-      new THREE.MeshStandardMaterial({ color: "#4da8da", metalness: 0.35, roughness: 0.35 }),
+      new THREE.MeshStandardMaterial({
+        color: "#b4c5d6",
+        metalness: 0.92,
+        roughness: 0.24,
+        bumpMap: brushed,
+        bumpScale: 0.015,
+      }),
     );
 
     const centerDist = r1 + r2 + 0.04;
@@ -105,6 +120,7 @@ export default function GearsScene({ lang }: { lang: ExploreLang }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
+    const disposeEnv = applyStudioEnvironment(renderer, scene);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -155,6 +171,7 @@ export default function GearsScene({ lang }: { lang: ExploreLang }) {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
+      disposeEnv();
       controls.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);

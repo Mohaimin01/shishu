@@ -6,6 +6,8 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { speak } from "@/lib/audio";
 import { EXPLORE_UI, L, PLANETS, scriptClass, type ExploreLang, type PlanetId, type PlanetSpec } from "@/lib/exploreData";
 import { createCloudTexture, createMoonTexture, createPlanetTexture, createRingTexture, createStarfield } from "./textures";
+import { createEarthPBRMaps } from "./pbrTextures";
+import { createAtmosphereMesh } from "./studioEnv";
 
 export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -96,13 +98,30 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
       const tex = createPlanetTexture(spec.id);
       disposableTextures.push(tex);
 
-      const geo = new THREE.SphereGeometry(spec.radius, 36, 28);
-      const mat =
-        spec.id === "sun"
-          ? new THREE.MeshBasicMaterial({ map: tex })
-          : new THREE.MeshStandardMaterial({ map: tex, roughness: 0.78, metalness: 0.04 });
+      const geo = new THREE.SphereGeometry(spec.radius, 48, 36);
+      let mat: THREE.Material;
+      if (spec.id === "sun") {
+        mat = new THREE.MeshBasicMaterial({ map: tex });
+      } else if (spec.id === "earth") {
+        const ePBR = createEarthPBRMaps();
+        disposableTextures.push(ePBR.map, ePBR.bumpMap);
+        if (ePBR.roughnessMap) disposableTextures.push(ePBR.roughnessMap);
+        mat = new THREE.MeshStandardMaterial({
+          map: ePBR.map,
+          bumpMap: ePBR.bumpMap,
+          bumpScale: 0.04,
+          roughnessMap: ePBR.roughnessMap,
+          roughness: 1.0,
+          metalness: 0.05,
+        });
+      } else {
+        mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.76, metalness: 0.04 });
+      }
       const mesh = new THREE.Mesh(geo, mat);
       mesh.rotation.z = spec.tilt;
+      if (spec.id === "earth") {
+        mesh.add(createAtmosphereMesh(spec.radius * 1.08, "#56b4ff", 0.72, 3.0));
+      }
       pivot.add(mesh);
 
       let cloud: THREE.Mesh | undefined;

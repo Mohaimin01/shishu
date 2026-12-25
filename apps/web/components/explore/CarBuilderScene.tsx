@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { ExploreLang, Localized } from "@/lib/exploreData";
+import { createTireTreadBump } from "./pbrTextures";
+import { applyStudioEnvironment } from "./studioEnv";
 
 type BodyId = "sedan" | "suv" | "sport" | "pickup";
 type EngineId = "ev" | "hybrid" | "v4" | "v8";
@@ -66,19 +68,31 @@ export default function CarBuilderScene({ lang }: { lang: ExploreLang }) {
     const b = BODIES[body];
     const w = WHEELS[wheel];
 
-    // Lower chassis
+    // Automotive clearcoat metallic paint
     const chassis = new THREE.Mesh(
       new THREE.BoxGeometry(b.len, b.h * 0.8, b.w),
-      new THREE.MeshStandardMaterial({ color: paint, roughness: 0.28, metalness: 0.25 }),
+      new THREE.MeshPhysicalMaterial({
+        color: paint,
+        metalness: 0.45,
+        roughness: 0.22,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.06,
+      }),
     );
     chassis.position.y = w.radius + b.h * 0.4;
     g.add(chassis);
 
-    // Upper cabin
+    // Tinted automotive glass cabin
     const cabinLen = body === "pickup" ? b.len * 0.42 : body === "suv" ? b.len * 0.68 : b.len * 0.52;
     const cabin = new THREE.Mesh(
       new THREE.BoxGeometry(cabinLen, b.h * 0.78, b.w * 0.86),
-      new THREE.MeshStandardMaterial({ color: "#1e293b", roughness: 0.2, metalness: 0.5 }),
+      new THREE.MeshPhysicalMaterial({
+        color: "#0b1320",
+        roughness: 0.08,
+        metalness: 0.2,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.04,
+      }),
     );
     cabin.position.set(body === "pickup" ? 0.55 : -0.1, w.radius + b.h * 1.15, 0);
     g.add(cabin);
@@ -110,16 +124,28 @@ export default function CarBuilderScene({ lang }: { lang: ExploreLang }) {
       [-b.len * 0.31, b.w * 0.52],
       [-b.len * 0.31, -b.w * 0.52],
     ];
+    const treadBump = createTireTreadBump();
+    const tireMat = new THREE.MeshStandardMaterial({
+      color: "#14171c",
+      roughness: 0.9,
+      bumpMap: treadBump,
+      bumpScale: 0.04,
+    });
+    const rimMat = new THREE.MeshStandardMaterial({
+      color: "#d4dce4",
+      metalness: 0.92,
+      roughness: 0.2,
+    });
     wheelOffsets.forEach(([x, z]) => {
       const tire = new THREE.Mesh(
-        new THREE.CylinderGeometry(w.radius, w.radius, w.width, 24),
-        new THREE.MeshStandardMaterial({ color: "#0f172a", roughness: 0.9 }),
+        new THREE.CylinderGeometry(w.radius, w.radius, w.width, 32),
+        tireMat,
       );
       tire.rotation.x = Math.PI / 2;
       tire.position.set(x, w.radius, z);
       const rim = new THREE.Mesh(
-        new THREE.CylinderGeometry(w.radius * 0.58, w.radius * 0.58, w.width + 0.02, 10),
-        new THREE.MeshStandardMaterial({ color: "#cbd5e1", metalness: 0.65, roughness: 0.25 }),
+        new THREE.CylinderGeometry(w.radius * 0.58, w.radius * 0.58, w.width + 0.02, 16),
+        rimMat,
       );
       tire.add(rim);
       g.add(tire);
@@ -143,6 +169,7 @@ export default function CarBuilderScene({ lang }: { lang: ExploreLang }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
+    const disposeEnv = applyStudioEnvironment(renderer, scene);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -199,6 +226,7 @@ export default function CarBuilderScene({ lang }: { lang: ExploreLang }) {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
+      disposeEnv();
       controls.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);

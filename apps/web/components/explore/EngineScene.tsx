@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { ExploreLang } from "@/lib/exploreData";
+import { createBrushedMetalBump } from "./pbrTextures";
+import { applyStudioEnvironment } from "./studioEnv";
 
 const STROKES = [
   { name: { en: "1. Intake", bn: "১. ইনটেক (বাতাস ও জ্বালানি প্রবেশ)" }, color: "#38bdf8", desc: { en: "Piston moves down, pulling fresh air & fuel inside.", bn: "পিস্টন নিচে নামে এবং ভেতরে বাতাস ও জ্বালানি টেনে আনে।" } },
@@ -38,6 +40,8 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
+    const disposeEnv = applyStudioEnvironment(renderer, scene);
+    const brushed = createBrushedMetalBump();
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -62,10 +66,10 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
     const chamber = new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.42, 1, 28), chamberMat);
     scene.add(chamber);
 
-    // Piston
+    // Piston (CNC machined brushed aluminum)
     const piston = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.38, 1.38, 0.9, 32),
-      new THREE.MeshStandardMaterial({ color: "#e2e8f0", metalness: 0.5, roughness: 0.3 }),
+      new THREE.CylinderGeometry(1.38, 1.38, 0.9, 40),
+      new THREE.MeshStandardMaterial({ color: "#d8e0e8", metalness: 0.92, roughness: 0.22, bumpMap: brushed, bumpScale: 0.015 }),
     );
     scene.add(piston);
 
@@ -160,6 +164,8 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
+      disposeEnv();
+      brushed.dispose();
       controls.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);

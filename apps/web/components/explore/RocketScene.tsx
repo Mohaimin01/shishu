@@ -6,6 +6,8 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { speak } from "@/lib/audio";
 import { EXPLORE_UI, L, scriptClass, type ExploreLang, type Localized } from "@/lib/exploreData";
 import { createStarfield } from "./textures";
+import { createBrushedMetalBump } from "./pbrTextures";
+import { applyStudioEnvironment } from "./studioEnv";
 
 type PartId = "capsule" | "second" | "first" | "fins" | "engines" | "tower";
 
@@ -158,6 +160,8 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
+    const disposeEnv = applyStudioEnvironment(renderer, scene);
+    const brushed = createBrushedMetalBump();
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -198,10 +202,16 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
     const rocket = new THREE.Group();
     scene.add(rocket);
 
-    // First stage booster
+    // First stage booster (brushed aerospace alloy)
     const firstStage = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.75, 0.82, 3.6, 28),
-      new THREE.MeshStandardMaterial({ color: "#f8fafc", roughness: 0.35, metalness: 0.1 }),
+      new THREE.CylinderGeometry(0.75, 0.82, 3.6, 40),
+      new THREE.MeshStandardMaterial({
+        color: "#e6ecf2",
+        roughness: 0.34,
+        metalness: 0.45,
+        bumpMap: brushed,
+        bumpScale: 0.012,
+      }),
     );
     firstStage.position.y = 2.1;
     rocket.add(firstStage);
@@ -242,10 +252,10 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
       rocket.add(fin);
     }
 
-    // Engine nozzle
+    // Engine nozzle (heat-tempered titanium/steel)
     const nozzle = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.32, 0.56, 0.55, 20),
-      new THREE.MeshStandardMaterial({ color: "#475569", metalness: 0.5, roughness: 0.4 }),
+      new THREE.CylinderGeometry(0.32, 0.56, 0.55, 32),
+      new THREE.MeshStandardMaterial({ color: "#525b66", metalness: 0.9, roughness: 0.28, bumpMap: brushed, bumpScale: 0.02 }),
     );
     nozzle.position.y = 0.28;
     rocket.add(nozzle);
@@ -309,6 +319,8 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
+      disposeEnv();
+      brushed.dispose();
       controls.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);
