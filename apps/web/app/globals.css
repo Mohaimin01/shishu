@@ -69,6 +69,26 @@
     border-color: #d4d4d8 !important;
   }
   .printable-sheet:last-child { break-after: auto; page-break-after: auto; }
+  .preschool-print-sheet {
+    page: portrait-sheet;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .preschool-print-sheet svg {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 277mm;
+    display: block !important;
+  }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
