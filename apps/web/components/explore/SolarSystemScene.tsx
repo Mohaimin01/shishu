@@ -92,17 +92,28 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
       }
     > = {};
 
+    const PLANET_TEXTURES: Partial<Record<PlanetId, { map: string; bump?: string; bumpScale?: number }>> = {
+      sun: { map: "/textures/sunmap.jpg" },
+      mercury: { map: "/textures/mercurymap.jpg", bump: "/textures/mercurybump.jpg", bumpScale: 0.04 },
+      venus: { map: "/textures/venusmap.jpg" },
+      mars: { map: "/textures/marsmap1k.jpg", bump: "/textures/marsbump1k.jpg", bumpScale: 0.05 },
+      jupiter: { map: "/textures/jupitermap.jpg" },
+      saturn: { map: "/textures/saturnmap.jpg" },
+      uranus: { map: "/textures/uranusmap.jpg" },
+      neptune: { map: "/textures/neptunemap.jpg" },
+    };
+
     PLANETS.forEach((spec, i) => {
       const pivot = new THREE.Group();
       scene.add(pivot);
 
-      const tex = createPlanetTexture(spec.id);
-      disposableTextures.push(tex);
-
-      const geo = new THREE.SphereGeometry(spec.radius, 48, 36);
+      const geo = new THREE.SphereGeometry(spec.radius, 56, 42);
       let mat: THREE.Material;
       if (spec.id === "sun") {
-        mat = new THREE.MeshBasicMaterial({ map: tex });
+        const sunTex = loader.load(assetPath("/textures/sunmap.jpg"));
+        sunTex.colorSpace = THREE.SRGBColorSpace;
+        disposableTextures.push(sunTex);
+        mat = new THREE.MeshBasicMaterial({ map: sunTex });
       } else if (spec.id === "earth") {
         const eColor = loader.load(assetPath("/textures/earth_atmos_2048.jpg"));
         eColor.colorSpace = THREE.SRGBColorSpace;
@@ -117,13 +128,40 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
           specular: new THREE.Color("#4a8fd4"),
           shininess: 22,
         });
+      } else if (PLANET_TEXTURES[spec.id]) {
+        const cfg = PLANET_TEXTURES[spec.id]!;
+        const pMap = loader.load(assetPath(cfg.map));
+        pMap.colorSpace = THREE.SRGBColorSpace;
+        disposableTextures.push(pMap);
+        let pBump: THREE.Texture | undefined;
+        if (cfg.bump) {
+          pBump = loader.load(assetPath(cfg.bump));
+          disposableTextures.push(pBump);
+        }
+        mat = new THREE.MeshStandardMaterial({
+          map: pMap,
+          bumpMap: pBump,
+          bumpScale: cfg.bumpScale ?? 0,
+          roughness: spec.id === "jupiter" || spec.id === "saturn" ? 0.84 : 0.78,
+          metalness: 0.04,
+        });
       } else {
+        const tex = createPlanetTexture(spec.id);
+        disposableTextures.push(tex);
         mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.76, metalness: 0.04 });
       }
       const mesh = new THREE.Mesh(geo, mat);
       mesh.rotation.z = spec.tilt;
       if (spec.id === "earth") {
         mesh.add(createAtmosphereMesh(spec.radius * 1.08, "#56b4ff", 0.72, 3.0));
+      } else if (spec.id === "mars") {
+        mesh.add(createAtmosphereMesh(spec.radius * 1.06, "#e87a4a", 0.32, 3.6));
+      } else if (spec.id === "venus") {
+        mesh.add(createAtmosphereMesh(spec.radius * 1.07, "#f6c97a", 0.42, 3.2));
+      } else if (spec.id === "neptune") {
+        mesh.add(createAtmosphereMesh(spec.radius * 1.07, "#3b82f6", 0.45, 3.2));
+      } else if (spec.id === "uranus") {
+        mesh.add(createAtmosphereMesh(spec.radius * 1.07, "#67e8f9", 0.38, 3.4));
       }
       pivot.add(mesh);
 
@@ -138,23 +176,24 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
         mesh.add(cloud);
       }
 
-      // Soft Sun glow halo
+      // Multi-layer solar corona glow
       if (spec.id === "sun") {
         const glow = new THREE.Mesh(
-          new THREE.SphereGeometry(spec.radius * 1.24, 24, 24),
+          new THREE.SphereGeometry(spec.radius * 1.24, 32, 32),
           new THREE.MeshBasicMaterial({
-            color: "#ffbb33",
+            color: "#ffaa22",
             transparent: true,
-            opacity: 0.16,
+            opacity: 0.2,
             side: THREE.BackSide,
           }),
         );
         mesh.add(glow);
+        mesh.add(createAtmosphereMesh(spec.radius * 1.15, "#ffcf55", 0.85, 2.2));
       }
 
       // Planetary rings (Saturn & Uranus)
       if (spec.hasRing && spec.ringInner && spec.ringOuter) {
-        const rGeo = new THREE.RingGeometry(spec.ringInner, spec.ringOuter, 64);
+        const rGeo = new THREE.RingGeometry(spec.ringInner, spec.ringOuter, 96);
         const pos = rGeo.attributes.position;
         const uv = rGeo.attributes.uv;
         for (let k = 0; k < pos.count; k++) {
@@ -163,13 +202,20 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
           const len = Math.hypot(x, y);
           uv.setXY(k, (len - spec.ringInner) / (spec.ringOuter - spec.ringInner), 0.5);
         }
-        const rTex = createRingTexture(spec.id === "saturn" ? "saturn" : "uranus");
+        const rTex =
+          spec.id === "saturn"
+            ? (() => {
+                const t = loader.load(assetPath("/textures/saturnringcolor.jpg"));
+                t.colorSpace = THREE.SRGBColorSpace;
+                return t;
+              })()
+            : createRingTexture("uranus");
         disposableTextures.push(rTex);
         const rMat = new THREE.MeshBasicMaterial({
           map: rTex,
           side: THREE.DoubleSide,
           transparent: true,
-          opacity: spec.id === "saturn" ? 0.92 : 0.55,
+          opacity: spec.id === "saturn" ? 0.88 : 0.55,
           depthWrite: false,
         });
         const ring = new THREE.Mesh(rGeo, rMat);
@@ -177,7 +223,7 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
         mesh.add(ring);
       }
 
-      // Earth's Moon
+      // Earth's Moon (real 1K NASA lunar surface + crater bump relief)
       let moonPivot: THREE.Group | undefined;
       let moonMesh: THREE.Mesh | undefined;
       if (spec.hasMoon) {
@@ -185,10 +231,11 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
         pivot.add(moonPivot);
         const mTex = loader.load(assetPath("/textures/moon_1024.jpg"));
         mTex.colorSpace = THREE.SRGBColorSpace;
-        disposableTextures.push(mTex);
+        const mBump = loader.load(assetPath("/textures/moonbump1k.jpg"));
+        disposableTextures.push(mTex, mBump);
         moonMesh = new THREE.Mesh(
-          new THREE.SphereGeometry(0.24, 20, 16),
-          new THREE.MeshStandardMaterial({ map: mTex, roughness: 0.95 }),
+          new THREE.SphereGeometry(0.24, 28, 22),
+          new THREE.MeshStandardMaterial({ map: mTex, bumpMap: mBump, bumpScale: 0.018, roughness: 0.95 }),
         );
         moonMesh.position.set(1.75, 0.12, 0);
         moonPivot.add(moonMesh);
@@ -211,22 +258,24 @@ export default function SolarSystemScene({ lang }: { lang: ExploreLang }) {
       planetObjects[spec.id] = { spec, pivot, mesh, cloud, moonPivot, moonMesh, angle: startAngle };
     });
 
-    // Subtle Asteroid Belt between Mars & Jupiter
-    const beltCount = 360;
-    const beltPos = new Float32Array(beltCount * 3);
+    // 3D Rocky Instanced Asteroid Belt between Mars & Jupiter
+    const beltCount = 320;
+    const rockGeo = new THREE.DodecahedronGeometry(0.09, 0);
+    const rockMat = new THREE.MeshStandardMaterial({ color: "#9ca3af", roughness: 0.92, metalness: 0.08 });
+    const belt = new THREE.InstancedMesh(rockGeo, rockMat, beltCount);
+    const dummy = new THREE.Object3D();
     for (let i = 0; i < beltCount; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const r = 15.1 + Math.random() * 1.4;
-      beltPos[i * 3] = Math.cos(a) * r;
-      beltPos[i * 3 + 1] = (Math.random() - 0.5) * 0.6;
-      beltPos[i * 3 + 2] = Math.sin(a) * r;
+      const a = (i / beltCount) * Math.PI * 2 + (i % 7) * 0.09;
+      const r = 15.0 + ((i * 19) % 100) / 100 * 1.5;
+      dummy.position.set(Math.cos(a) * r, (((i * 37) % 100) / 100 - 0.5) * 0.65, Math.sin(a) * r);
+      dummy.rotation.set(i * 0.7, i * 1.3, i * 0.4);
+      const sx = 0.6 + ((i * 13) % 10) * 0.12;
+      const sy = 0.5 + ((i * 23) % 10) * 0.1;
+      const sz = 0.6 + ((i * 31) % 10) * 0.12;
+      dummy.scale.set(sx, sy, sz);
+      dummy.updateMatrix();
+      belt.setMatrixAt(i, dummy.matrix);
     }
-    const beltGeo = new THREE.BufferGeometry();
-    beltGeo.setAttribute("position", new THREE.BufferAttribute(beltPos, 3));
-    const belt = new THREE.Points(
-      beltGeo,
-      new THREE.PointsMaterial({ color: "#cbd5e1", size: 0.14, transparent: true, opacity: 0.55 }),
-    );
     scene.add(belt);
 
     // Raycast click to pick planets directly in 3D

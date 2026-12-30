@@ -8,6 +8,8 @@ import { EXPLORE_UI, L, scriptClass, type ExploreLang, type Localized } from "@/
 import { createStarfield } from "./textures";
 import { createBrushedMetalBump } from "./pbrTextures";
 import { applyStudioEnvironment } from "./studioEnv";
+import { loadNormalizedGLB } from "./glbLoader";
+import { assetPath } from "@/lib/paths";
 
 type PartId = "capsule" | "second" | "first" | "fins" | "engines" | "tower";
 
@@ -128,11 +130,23 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
   const [launched, setLaunched] = useState(false);
   const [altitude, setAltitude] = useState(0);
   const [noVoiceWarn, setNoVoiceWarn] = useState(false);
-  const simRef = useRef({ launched: false, y: 0, vy: 0, separated: false });
+  const [inspectCapsule, setInspectCapsule] = useState(false);
+  const simRef = useRef({ launched: false, y: 0, vy: 0, separated: false, inspectCapsule: false });
+  const rocketRef = useRef<THREE.Group | null>(null);
+  const towerRef = useRef<THREE.Group | null>(null);
+  const capsuleInspectRef = useRef<THREE.Group | null>(null);
+
+  useEffect(() => {
+    simRef.current.inspectCapsule = inspectCapsule;
+    if (rocketRef.current) rocketRef.current.visible = !inspectCapsule;
+    if (towerRef.current) towerRef.current.visible = !inspectCapsule;
+    if (capsuleInspectRef.current) capsuleInspectRef.current.visible = inspectCapsule;
+  }, [inspectCapsule]);
 
   const reset = () => {
-    simRef.current = { launched: false, y: 0, vy: 0, separated: false };
+    simRef.current = { launched: false, y: 0, vy: 0, separated: false, inspectCapsule: false };
     setLaunched(false);
+    setInspectCapsule(false);
     setAltitude(0);
     setNoVoiceWarn(false);
   };
@@ -183,92 +197,97 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
     pad.position.y = -0.25;
     scene.add(pad);
 
-    // Launch Tower
+    // Steel Truss Launch Tower (detailed lattice frame + crew umbilical arm)
     const tower = new THREE.Group();
-    const pillar = new THREE.Mesh(
-      new THREE.BoxGeometry(0.65, 7.6, 0.65),
-      new THREE.MeshStandardMaterial({ color: "#e11d48", roughness: 0.6 }),
-    );
-    pillar.position.set(-2.3, 3.8, 0);
-    const arm = new THREE.Mesh(
-      new THREE.BoxGeometry(2.1, 0.25, 0.3),
-      new THREE.MeshStandardMaterial({ color: "#94a3b8" }),
-    );
-    arm.position.set(-1.3, 6.2, 0);
-    tower.add(pillar, arm);
+    const redSteel = new THREE.MeshStandardMaterial({ color: "#dc2626", metalness: 0.65, roughness: 0.4, bumpMap: brushed, bumpScale: 0.015 });
+    const graySteel = new THREE.MeshStandardMaterial({ color: "#94a3b8", metalness: 0.8, roughness: 0.35 });
+    const cornerOffsets: [number, number][] = [[-2.75, -0.45], [-2.75, 0.45], [-1.95, -0.45], [-1.95, 0.45]];
+    cornerOffsets.forEach(([x, z]) => {
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 8.6, 10), redSteel);
+      col.position.set(x, 4.3, z);
+      tower.add(col);
+    });
+    for (let lvl = 0; lvl < 8; lvl++) {
+      const y = 0.6 + lvl * 1.05;
+      const plat = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.08, 1.02), redSteel);
+      plat.position.set(-2.35, y, 0);
+      tower.add(plat);
+    }
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.22, 0.32), graySteel);
+    arm.position.set(-1.1, 6.4, 0);
+    tower.add(arm);
     scene.add(tower);
+    towerRef.current = tower;
 
-    // Rocket Assembly
+    // Rocket Assembly — Official NASA Saturn V 3D GLB Model (905 KB, Public Domain)
     const rocket = new THREE.Group();
     scene.add(rocket);
+    rocketRef.current = rocket;
 
-    // First stage booster (brushed aerospace alloy)
-    const firstStage = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.75, 0.82, 3.6, 40),
-      new THREE.MeshStandardMaterial({
-        color: "#e6ecf2",
-        roughness: 0.34,
-        metalness: 0.45,
-        bumpMap: brushed,
-        bumpScale: 0.012,
-      }),
+    // Standalone 3D Crew Capsule Inspector (Nano Banana -> 3D GLB)
+    const capsuleInspect = new THREE.Group();
+    capsuleInspect.visible = false;
+    capsuleInspect.position.y = 3.2;
+    scene.add(capsuleInspect);
+    capsuleInspectRef.current = capsuleInspect;
+
+    const disposers: (() => void)[] = [];
+    let cancelled = false;
+    loadNormalizedGLB("/models/opensource/SaturnV.glb", { targetSize: 8.6, groundOnY: true, envMapIntensity: 1.35 })
+      .then(({ group, dispose }) => {
+        if (cancelled) {
+          dispose();
+          return;
+        }
+        disposers.push(dispose);
+        group.position.y = 0.15;
+        rocket.add(group);
+      })
+      .catch(() => {
+        const fb = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.68, 0.78, 6.8, 32),
+          new THREE.MeshStandardMaterial({ color: "#e6ecf2", roughness: 0.32, metalness: 0.45, bumpMap: brushed }),
+        );
+        fb.position.y = 3.5;
+        rocket.add(fb);
+      });
+
+    loadNormalizedGLB("/models/rocket_capsule.glb", { targetSize: 4.8, envMapIntensity: 1.4 })
+      .then(({ group, dispose }) => {
+        if (cancelled) {
+          dispose();
+          return;
+        }
+        disposers.push(dispose);
+        capsuleInspect.add(group);
+      })
+      .catch(() => {
+        const fbCap = new THREE.Mesh(
+          new THREE.ConeGeometry(1.5, 2.6, 36),
+          new THREE.MeshStandardMaterial({ color: "#e2e8f0", roughness: 0.3, metalness: 0.35 }),
+        );
+        capsuleInspect.add(fbCap);
+      });
+
+    // Multi-layered Volumetric Exhaust Flame + Glow Core
+    const flameGroup = new THREE.Group();
+    const outerFlame = new THREE.Mesh(
+      new THREE.ConeGeometry(0.72, 3.2, 24),
+      new THREE.MeshBasicMaterial({ color: "#fb923c", transparent: true, opacity: 0.78 }),
     );
-    firstStage.position.y = 2.1;
-    rocket.add(firstStage);
-
-    // Stripe
-    const stripe = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.77, 0.77, 0.35, 28),
-      new THREE.MeshStandardMaterial({ color: "#1e293b" }),
+    outerFlame.rotation.x = Math.PI;
+    outerFlame.position.y = -1.5;
+    const innerFlame = new THREE.Mesh(
+      new THREE.ConeGeometry(0.38, 2.2, 20),
+      new THREE.MeshBasicMaterial({ color: "#fef08a", transparent: true, opacity: 0.95 }),
     );
-    stripe.position.y = 3.2;
-    rocket.add(stripe);
-
-    // Second stage
-    const secondStage = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.62, 0.74, 2.0, 28),
-      new THREE.MeshStandardMaterial({ color: "#e2e8f0", roughness: 0.35 }),
-    );
-    secondStage.position.y = 4.9;
-    rocket.add(secondStage);
-
-    // Crew Capsule nose cone
-    const capsule = new THREE.Mesh(
-      new THREE.ConeGeometry(0.62, 1.55, 28),
-      new THREE.MeshStandardMaterial({ color: "#f6c959", roughness: 0.3 }),
-    );
-    capsule.position.y = 6.65;
-    rocket.add(capsule);
-
-    // Fins (4 around base)
-    for (let i = 0; i < 4; i++) {
-      const a = (i / 4) * Math.PI * 2;
-      const fin = new THREE.Mesh(
-        new THREE.BoxGeometry(0.14, 1.15, 0.65),
-        new THREE.MeshStandardMaterial({ color: "#e11d48", roughness: 0.45 }),
-      );
-      fin.position.set(Math.sin(a) * 0.9, 0.9, Math.cos(a) * 0.9);
-      fin.rotation.y = a;
-      rocket.add(fin);
-    }
-
-    // Engine nozzle (heat-tempered titanium/steel)
-    const nozzle = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.32, 0.56, 0.55, 32),
-      new THREE.MeshStandardMaterial({ color: "#525b66", metalness: 0.9, roughness: 0.28, bumpMap: brushed, bumpScale: 0.02 }),
-    );
-    nozzle.position.y = 0.28;
-    rocket.add(nozzle);
-
-    // Exhaust flame cone
-    const flame = new THREE.Mesh(
-      new THREE.ConeGeometry(0.55, 2.4, 20),
-      new THREE.MeshBasicMaterial({ color: "#fb923c", transparent: true, opacity: 0.9 }),
-    );
-    flame.rotation.x = Math.PI;
-    flame.position.y = -1.2;
-    flame.visible = false;
-    rocket.add(flame);
+    innerFlame.rotation.x = Math.PI;
+    innerFlame.position.y = -1.0;
+    const exhaustLight = new THREE.PointLight("#ff8c24", 0, 14, 1.4);
+    exhaustLight.position.set(0, -1.0, 0);
+    flameGroup.add(outerFlame, innerFlame, exhaustLight);
+    flameGroup.visible = false;
+    rocket.add(flameGroup);
 
     let rafId = 0;
     let last = performance.now();
@@ -280,14 +299,17 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
       last = now;
       const s = simRef.current;
 
-      if (s.launched) {
+      if (s.inspectCapsule) {
+        capsuleInspect.rotation.y += dt * 0.45;
+      } else if (s.launched) {
         s.vy = Math.min(s.vy + dt * 5.2, 16);
         s.y += s.vy * dt;
-        flame.visible = true;
-        flame.scale.set(0.9 + Math.random() * 0.25, 0.8 + Math.random() * 0.45, 0.9 + Math.random() * 0.25);
+        flameGroup.visible = true;
+        flameGroup.scale.set(0.9 + Math.random() * 0.28, 0.8 + Math.random() * 0.5, 0.9 + Math.random() * 0.28);
+        exhaustLight.intensity = 6 + Math.random() * 3;
         rocket.position.y = s.y;
         camera.position.y = THREE.MathUtils.lerp(camera.position.y, 5.2 + Math.min(s.y, 26), dt * 2.5);
-        controls.target.y = THREE.MathUtils.lerp(controls.target.y, 3.2 + Math.min(s.y, 26), dt * 2.5);
+        controls.target.y = THREE.MathUtils.lerp(controls.target.y, 3.6 + Math.min(s.y, 26), dt * 2.5);
         altTick += dt;
         if (altTick > 0.12) {
           altTick = 0;
@@ -296,9 +318,10 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
       } else {
         s.y = 0;
         rocket.position.y = 0;
-        flame.visible = false;
+        flameGroup.visible = false;
+        exhaustLight.intensity = 0;
         camera.position.y = THREE.MathUtils.lerp(camera.position.y, 5.2, dt * 3);
-        controls.target.y = THREE.MathUtils.lerp(controls.target.y, 3.2, dt * 3);
+        controls.target.y = THREE.MathUtils.lerp(controls.target.y, 3.6, dt * 3);
       }
 
       controls.update();
@@ -317,8 +340,10 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
     window.addEventListener("resize", onResize);
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
+      disposers.forEach((d) => d());
       disposeEnv();
       brushed.dispose();
       controls.dispose();
@@ -345,6 +370,26 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
         <p className={`text-xs sm:text-sm text-white/85 leading-snug ${cls(L(info.desc, lang))}`}>
           {L(info.desc, lang)}
         </p>
+        {selected === "capsule" && (
+          <div className="space-y-1.5">
+            <div className="rounded-2xl overflow-hidden bg-white p-1 border border-white/15">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={assetPath("/renders/rocket_capsule.jpg")}
+                alt="Photorealistic Crew Capsule"
+                className="w-full h-24 object-contain"
+              />
+            </div>
+            <button
+              onClick={() => setInspectCapsule((v) => !v)}
+              className="w-full rounded-xl py-1.5 bg-white/15 hover:bg-white/25 text-xs font-semibold"
+            >
+              {inspectCapsule
+                ? lang === "bn" ? "🚀 পুরো রকেট দেখো" : "🚀 Back to Saturn V"
+                : lang === "bn" ? "🔍 ৩ডি ক্যাপসুল দেখো" : "🔍 Inspect 3D Capsule"}
+            </button>
+          </div>
+        )}
         <div className="flex gap-2">
           <button
             onClick={() => {

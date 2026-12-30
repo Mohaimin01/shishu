@@ -50,11 +50,16 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
     scene.add(sunDir);
     scene.add(new THREE.AmbientLight("#1e293b", 0.35));
 
-    // Mini glowing Sun marker off to the side
+    const loader = new THREE.TextureLoader();
+
+    // Realistic textured Sun marker with corona glow
+    const sunTex = loader.load(assetPath("/textures/sunmap.jpg"));
+    sunTex.colorSpace = THREE.SRGBColorSpace;
     const sunOrb = new THREE.Mesh(
-      new THREE.SphereGeometry(0.9, 24, 24),
-      new THREE.MeshBasicMaterial({ color: "#f6c959" }),
+      new THREE.SphereGeometry(0.95, 32, 32),
+      new THREE.MeshBasicMaterial({ map: sunTex }),
     );
+    sunOrb.add(createAtmosphereMesh(1.12, "#ffbe3b", 0.85, 2.2));
     sunOrb.position.set(11.5, 1.8, 3.6);
     scene.add(sunOrb);
 
@@ -62,7 +67,6 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
     earthGroup.rotation.z = 0.41; // 23.5 deg axial tilt
     scene.add(earthGroup);
 
-    const loader = new THREE.TextureLoader();
     const earthColor = loader.load(assetPath("/textures/earth_atmos_2048.jpg"));
     earthColor.colorSpace = THREE.SRGBColorSpace;
     const earthNormal = loader.load(assetPath("/textures/earth_normal_2048.jpg"));
@@ -179,6 +183,7 @@ export default function EarthScene({ lang }: { lang: ExploreLang }) {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
       controls.dispose();
+      sunTex.dispose();
       earthColor.dispose();
       earthNormal.dispose();
       earthSpec.dispose();

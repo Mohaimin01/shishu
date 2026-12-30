@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { speak } from "@/lib/audio";
 import { EXPLORE_UI, L, scriptClass, type ExploreLang, type Localized } from "@/lib/exploreData";
+import { applyStudioEnvironment } from "./studioEnv";
 
 type MoleculeId = "h2o" | "co2" | "o2" | "ch4" | "atom";
 
@@ -159,28 +160,38 @@ export default function ChemistryScene({ lang }: { lang: ExploreLang }) {
       return;
     }
 
-    // Molecule spheres + cylinder bonds
+    // Photorealistic clearcoat atomic spheres + scientifically accurate single/double covalent bonds
     active.atoms.forEach((at) => {
       const m = new THREE.Mesh(
-        new THREE.SphereGeometry(at.r, 32, 24),
-        new THREE.MeshStandardMaterial({ color: at.color, roughness: 0.28, metalness: 0.15 }),
+        new THREE.SphereGeometry(at.r, 44, 32),
+        new THREE.MeshPhysicalMaterial({
+          color: at.color,
+          roughness: 0.14,
+          metalness: 0.25,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.06,
+        }),
       );
       m.position.set(...at.pos);
       group.add(m);
     });
 
+    const isDoubleBond = active.id === "co2" || active.id === "o2";
+    const bondMat = new THREE.MeshStandardMaterial({ color: "#cbd5e1", metalness: 0.85, roughness: 0.22 });
     (active.bonds ?? []).forEach(([i, j]) => {
       const a = new THREE.Vector3(...active.atoms[i].pos);
       const b = new THREE.Vector3(...active.atoms[j].pos);
       const dir = b.clone().sub(a);
       const len = dir.length();
-      const cyl = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.16, 0.16, len, 14),
-        new THREE.MeshStandardMaterial({ color: "#cbd5e1", roughness: 0.4 }),
-      );
-      cyl.position.copy(a).add(b).multiplyScalar(0.5);
-      cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
-      group.add(cyl);
+      const unit = dir.clone().normalize();
+      const offsets = isDoubleBond ? [-0.15, 0.15] : [0];
+      offsets.forEach((off) => {
+        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(isDoubleBond ? 0.095 : 0.15, isDoubleBond ? 0.095 : 0.15, len, 18), bondMat);
+        cyl.position.copy(a).add(b).multiplyScalar(0.5);
+        cyl.position.y += off;
+        cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), unit);
+        group.add(cyl);
+      });
     });
   }, [active]);
 
@@ -200,6 +211,7 @@ export default function ChemistryScene({ lang }: { lang: ExploreLang }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
+    const disposeEnv = applyStudioEnvironment(renderer, scene);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -246,6 +258,7 @@ export default function ChemistryScene({ lang }: { lang: ExploreLang }) {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
+      disposeEnv();
       controls.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);

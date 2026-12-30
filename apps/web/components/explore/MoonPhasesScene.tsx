@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { EXPLORE_UI, L, moonPhaseInfo, scriptClass, type ExploreLang } from "@/lib/exploreData";
 import { createStarfield } from "./textures";
+import { createAtmosphereMesh } from "./studioEnv";
 import { assetPath } from "@/lib/paths";
 
 /** Live SVG inset preview showing how the Moon looks from Earth at any orbital angle. */
@@ -83,21 +84,26 @@ export default function MoonPhasesScene({ lang }: { lang: ExploreLang }) {
     sunLight.position.set(18, 0, 0);
     scene.add(sunLight);
 
+    const loader = new THREE.TextureLoader();
+    const sunTex = loader.load(assetPath("/textures/sunmap.jpg"));
+    sunTex.colorSpace = THREE.SRGBColorSpace;
     const sunOrb = new THREE.Mesh(
-      new THREE.SphereGeometry(1.6, 28, 28),
-      new THREE.MeshBasicMaterial({ color: "#f6c959" }),
+      new THREE.SphereGeometry(1.65, 36, 36),
+      new THREE.MeshBasicMaterial({ map: sunTex }),
     );
+    sunOrb.add(createAtmosphereMesh(1.9, "#ffbe3b", 0.85, 2.2));
     sunOrb.position.set(13, 0, 0);
     scene.add(sunOrb);
 
-    // Earth in the center (real 2K NASA texture)
-    const loader = new THREE.TextureLoader();
+    // Earth in the center (real 2K NASA texture + atmosphere)
     const earthTex = loader.load(assetPath("/textures/earth_atmos_2048.jpg"));
     earthTex.colorSpace = THREE.SRGBColorSpace;
+    const earthNormal = loader.load(assetPath("/textures/earth_normal_2048.jpg"));
     const earth = new THREE.Mesh(
-      new THREE.SphereGeometry(1.65, 48, 36),
-      new THREE.MeshStandardMaterial({ map: earthTex, roughness: 0.72 }),
+      new THREE.SphereGeometry(1.65, 56, 42),
+      new THREE.MeshStandardMaterial({ map: earthTex, normalMap: earthNormal, roughness: 0.72 }),
     );
+    earth.add(createAtmosphereMesh(1.76, "#56b4ff", 0.65, 3.0));
     scene.add(earth);
 
     // Orbit circle
@@ -114,12 +120,13 @@ export default function MoonPhasesScene({ lang }: { lang: ExploreLang }) {
       ),
     );
 
-    // Moon (real 1K NASA lunar surface)
+    // Moon (real 1K NASA lunar surface + crater bump relief)
     const moonTex = loader.load(assetPath("/textures/moon_1024.jpg"));
     moonTex.colorSpace = THREE.SRGBColorSpace;
+    const moonBump = loader.load(assetPath("/textures/moonbump1k.jpg"));
     const moon = new THREE.Mesh(
-      new THREE.SphereGeometry(0.68, 40, 32),
-      new THREE.MeshStandardMaterial({ map: moonTex, roughness: 0.96 }),
+      new THREE.SphereGeometry(0.68, 48, 36),
+      new THREE.MeshStandardMaterial({ map: moonTex, bumpMap: moonBump, bumpScale: 0.035, roughness: 0.96 }),
     );
     scene.add(moon);
 
@@ -153,8 +160,11 @@ export default function MoonPhasesScene({ lang }: { lang: ExploreLang }) {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
       controls.dispose();
+      sunTex.dispose();
       earthTex.dispose();
+      earthNormal.dispose();
       moonTex.dispose();
+      moonBump.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);
     };

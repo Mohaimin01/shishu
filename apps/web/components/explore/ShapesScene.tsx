@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { speak } from "@/lib/audio";
 import { EXPLORE_UI, L, SHAPES, scriptClass, type ExploreLang, type ShapeId } from "@/lib/exploreData";
+import { applyStudioEnvironment } from "./studioEnv";
 
 function buildGeometry(id: ShapeId): THREE.BufferGeometry {
   switch (id) {
@@ -52,12 +53,14 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
     }
 
     const geo = buildGeometry(shapeId);
-    const mat = new THREE.MeshStandardMaterial({
+    const mat = new THREE.MeshPhysicalMaterial({
       color: active.color,
-      roughness: 0.36,
-      metalness: 0.12,
+      roughness: 0.16,
+      metalness: 0.25,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.06,
       transparent: showEdges,
-      opacity: showEdges ? 0.25 : 1,
+      opacity: showEdges ? 0.24 : 1,
     });
     const mesh = new THREE.Mesh(geo, mat);
     const wire = new THREE.LineSegments(
@@ -86,6 +89,7 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
+    const disposeEnv = applyStudioEnvironment(renderer, scene);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -110,7 +114,13 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
 
     // Initial shape
     const geo = buildGeometry("cube");
-    const mat = new THREE.MeshStandardMaterial({ color: SHAPES[0].color, roughness: 0.36, metalness: 0.12 });
+    const mat = new THREE.MeshPhysicalMaterial({
+      color: SHAPES[0].color,
+      roughness: 0.16,
+      metalness: 0.25,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.06,
+    });
     const mesh = new THREE.Mesh(geo, mat);
     const wire = new THREE.LineSegments(
       new THREE.EdgesGeometry(geo),
@@ -155,6 +165,7 @@ export default function ShapesScene({ lang }: { lang: ExploreLang }) {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
+      disposeEnv();
       controls.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);
