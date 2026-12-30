@@ -121,16 +121,18 @@ export default function GearsScene({ lang }: { lang: ExploreLang }) {
   const [drivenTeeth, setDrivenTeeth] = useState(20);
   const [spinning, setSpinning] = useState(true);
   const [speed, setSpeed] = useState(1.2);
-  const [mode, setMode] = useState<"lab" | "cad">("lab");
+  const [mode, setMode] = useState<"lab" | "trans" | "cad">("lab");
 
   const labGroupRef = useRef<THREE.Group | null>(null);
+  const transGroupRef = useRef<THREE.Group | null>(null);
   const cadGroupRef = useRef<THREE.Group | null>(null);
   const gearsRef = useRef<{ driver?: THREE.Object3D; driven?: THREE.Object3D }>({});
-  const stateRef = useRef({ driverTeeth: 12, drivenTeeth: 20, spinning: true, speed: 1.2, mode: "lab" as "lab" | "cad" });
+  const stateRef = useRef({ driverTeeth: 12, drivenTeeth: 20, spinning: true, speed: 1.2, mode: "lab" as "lab" | "trans" | "cad" });
 
   useEffect(() => {
     stateRef.current = { driverTeeth, drivenTeeth, spinning, speed, mode };
     if (labGroupRef.current) labGroupRef.current.visible = mode === "lab";
+    if (transGroupRef.current) transGroupRef.current.visible = mode === "trans";
     if (cadGroupRef.current) cadGroupRef.current.visible = mode === "cad";
   }, [driverTeeth, drivenTeeth, spinning, speed, mode]);
 
@@ -205,21 +207,31 @@ export default function GearsScene({ lang }: { lang: ExploreLang }) {
     scene.add(labGroup);
     labGroupRef.current = labGroup;
 
-    // Real open-source industrial CAD Gearbox (Khronos Group GearboxAssy.glb, CC-BY 4.0)
+    // Real NVIDIA SimReady Manual Transmission (CC-BY 4.0) & Khronos CAD Gearbox (CC-BY 4.0)
+    const transGroup = new THREE.Group();
+    transGroup.visible = false;
+    scene.add(transGroup);
+    transGroupRef.current = transGroup;
+
     const cadGroup = new THREE.Group();
     cadGroup.visible = false;
     scene.add(cadGroup);
     cadGroupRef.current = cadGroup;
 
-    let disposeCad: (() => void) | null = null;
+    const disposers: (() => void)[] = [];
     let cancelled = false;
-    loadNormalizedGLB("/models/opensource/GearboxAssy.glb", { targetSize: 5.4, envMapIntensity: 1.35 })
+    loadNormalizedGLB("/models/opensource/NVIDIA_ManualTransmission.glb", { renderer, targetSize: 5.6, envMapIntensity: 1.45 })
       .then(({ group, dispose }) => {
-        if (cancelled) {
-          dispose();
-          return;
-        }
-        disposeCad = dispose;
+        if (cancelled) { dispose(); return; }
+        disposers.push(dispose);
+        transGroup.add(group);
+      })
+      .catch(() => { /* ignore */ });
+
+    loadNormalizedGLB("/models/opensource/GearboxAssy.glb", { renderer, targetSize: 5.4, envMapIntensity: 1.35 })
+      .then(({ group, dispose }) => {
+        if (cancelled) { dispose(); return; }
+        disposers.push(dispose);
         cadGroup.add(group);
       })
       .catch(() => { /* keep lab mode available */ });
@@ -236,6 +248,8 @@ export default function GearsScene({ lang }: { lang: ExploreLang }) {
         const w1 = dt * st.speed;
         driver.rotation.z += w1;
         driven.rotation.z -= w1 * (st.driverTeeth / st.drivenTeeth);
+      } else if (st.mode === "trans" && st.spinning) {
+        transGroup.rotation.y += dt * 0.35 * st.speed;
       } else if (st.mode === "cad" && st.spinning) {
         cadGroup.rotation.y += dt * 0.35 * st.speed;
       }
@@ -258,7 +272,7 @@ export default function GearsScene({ lang }: { lang: ExploreLang }) {
       cancelled = true;
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
-      disposeCad?.();
+      disposers.forEach((d) => d());
       disposeEnv();
       controls.dispose();
       renderer.dispose();
@@ -274,18 +288,24 @@ export default function GearsScene({ lang }: { lang: ExploreLang }) {
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
       <aside className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 w-[240px] sm:w-[275px] glass rounded-3xl p-4 bg-[#0f163b]/90 border border-white/20 text-white space-y-2.5">
-        <div className="flex rounded-full bg-white/10 p-0.5 text-[11px] font-bold">
+        <div className="flex rounded-full bg-white/10 p-0.5 text-[10px] font-bold">
           <button
             onClick={() => setMode("lab")}
             className={`flex-1 rounded-full py-1.5 transition ${mode === "lab" ? "bg-[#f6c959] text-[#0b1230]" : "text-white/75"}`}
           >
-            ⚙️ {lang === "bn" ? "রেশিও ল্যাব" : "Ratio Lab"}
+            ⚙️ {lang === "bn" ? "রেশিও" : "Ratio"}
+          </button>
+          <button
+            onClick={() => setMode("trans")}
+            className={`flex-1 rounded-full py-1.5 transition ${mode === "trans" ? "bg-[#f6c959] text-[#0b1230]" : "text-white/75"}`}
+          >
+            🏎️ {lang === "bn" ? "ট্রান্সমিশন" : "Car Box"}
           </button>
           <button
             onClick={() => setMode("cad")}
             className={`flex-1 rounded-full py-1.5 transition ${mode === "cad" ? "bg-[#f6c959] text-[#0b1230]" : "text-white/75"}`}
           >
-            🏭 {lang === "bn" ? "আসল গিয়ারবক্স" : "Real Gearbox"}
+            🏭 CAD
           </button>
         </div>
 
@@ -303,13 +323,22 @@ export default function GearsScene({ lang }: { lang: ExploreLang }) {
                 : "Smaller output gear spins faster — built for high speed!"}
             </p>
           </>
+        ) : mode === "trans" ? (
+          <>
+            <h2 className="text-base font-bold">🏎️ {lang === "bn" ? "আসল ম্যানুয়াল ট্রান্সমিশন" : "Real Manual Transmission"}</h2>
+            <p className="text-xs text-white/85 leading-snug">
+              {lang === "bn"
+                ? "আসল গাড়ির ম্যানুয়াল গিয়ারবক্স (NVIDIA SimReady, CC-BY 4.0) — ঘুরিয়ে জুম করে বেলহাউজিং ও শ্যাফট দেখো!"
+                : "Studio-grade real automotive manual transmission (NVIDIA SimReady, CC-BY 4.0) — orbit & zoom to inspect every housing bolt & shaft!"}
+            </p>
+          </>
         ) : (
           <>
             <h2 className="text-base font-bold">🏭 {lang === "bn" ? "আসল ইন্ডাস্ট্রিয়াল গিয়ারবক্স" : "Real CAD Gearbox"}</h2>
             <p className="text-xs text-white/85 leading-snug">
               {lang === "bn"
                 ? "এটি একটি সত্যিকারের প্রকৌশলী CAD ৩ডি গিয়ারবক্স অ্যাসেম্বলি — জুম করে ভেতরের শ্যাফট ও গিয়ার দেখো!"
-                : "Real engineering CAD multi-stage gearbox assembly (Khronos CC-BY 4.0) — orbit & zoom to inspect every shaft, bearing & tooth!"}
+                : "Real engineering CAD multi-stage gearbox assembly (Khronos Group, CC-BY 4.0) — orbit & zoom to inspect every shaft, bearing & tooth!"}
             </p>
           </>
         )}

@@ -4,21 +4,57 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { ExploreLang, Localized } from "@/lib/exploreData";
-import { createTireTreadBump } from "./pbrTextures";
 import { applyStudioEnvironment } from "./studioEnv";
 import { loadNormalizedGLB } from "./glbLoader";
-import { assetPath } from "@/lib/paths";
 
 type BodyId = "sport" | "sedan" | "suv" | "pickup";
 type EngineId = "ev" | "hybrid" | "v4" | "v8";
 type GearId = "single" | "manual5" | "auto8" | "cvt";
 type WheelId = "city" | "offroad" | "sport";
 
-const BODIES: Record<BodyId, { label: Localized; h: number; w: number; len: number; aero: number; weight: number; thumb?: string; glb?: string }> = {
-  sport: { label: { en: "Sport Coupe (3D Ferrari)", bn: "স্পোর্টস কার (আসল ৩ডি)" }, h: 0.56, w: 2.1, len: 4.3, aero: 1.25, weight: 0.92 },
-  sedan: { label: { en: "Luxury Sedan (3D)", bn: "সেডান (৩ডি)" }, h: 0.72, w: 2.0, len: 4.3, aero: 1.05, weight: 1.0, thumb: "/renders/car_sedan.jpg", glb: "/models/car_sedan.glb" },
-  suv: { label: { en: "4x4 SUV (3D)", bn: "এসইউভি (৩ডি)" }, h: 1.1, w: 2.18, len: 4.45, aero: 0.86, weight: 1.35, thumb: "/renders/car_suv.jpg", glb: "/models/car_suv.glb" },
-  pickup: { label: { en: "4x4 Pickup (3D)", bn: "পিকআপ ট্রাক (৩ডি)" }, h: 1.0, w: 2.2, len: 4.8, aero: 0.8, weight: 1.45, thumb: "/renders/car_pickup.jpg", glb: "/models/car_pickup.glb" },
+const BODIES: Record<
+  BodyId,
+  {
+    label: Localized;
+    glb: string;
+    paintMaterials: string[];
+    aero: number;
+    weight: number;
+    credit: string;
+  }
+> = {
+  sport: {
+    label: { en: "Ferrari 458 Sport", bn: "ফেরারি স্পোর্টস কার" },
+    glb: "/models/opensource/ferrari.glb",
+    paintMaterials: ["Body_Color"],
+    aero: 1.28,
+    weight: 0.92,
+    credit: "Three.js (MIT)",
+  },
+  sedan: {
+    label: { en: "BMW 320i Sedan", bn: "বিএমডব্লিউ সেডান" },
+    glb: "/models/opensource/bmw-320i.glb",
+    paintMaterials: ["material_0"],
+    aero: 1.06,
+    weight: 1.0,
+    credit: "rifdanzz (CC-BY)",
+  },
+  suv: {
+    label: { en: "Audi Q3 SUV", bn: "অডি Q3 এসইউভি" },
+    glb: "/models/opensource/audi-q3.glb",
+    paintMaterials: ["Carpaint_Pearl_Orange"],
+    aero: 0.88,
+    weight: 1.32,
+    credit: "3DCars4U (CC-BY)",
+  },
+  pickup: {
+    label: { en: "Chevy Silverado 4x4", bn: "সিলভারাডো পিকআপ" },
+    glb: "/models/opensource/chevrolet-silverado.glb",
+    paintMaterials: ["M_Body_paint.002"],
+    aero: 0.8,
+    weight: 1.48,
+    credit: "Ddiaz Design (CC-BY)",
+  },
 };
 
 const ENGINES: Record<EngineId, { label: Localized; power: number; eco: number }> = {
@@ -35,146 +71,13 @@ const GEARS: Record<GearId, { label: Localized; speedMult: number; accelMult: nu
   cvt: { label: { en: "CVT Smooth", bn: "CVT স্মুথ" }, speedMult: 1.0, accelMult: 1.05 },
 };
 
-const WHEELS: Record<WheelId, { label: Localized; radius: number; width: number }> = {
-  city: { label: { en: "City", bn: "সিটি" }, radius: 0.46, width: 0.32 },
-  offroad: { label: { en: "Off-Road", bn: "অফ-রোড" }, radius: 0.58, width: 0.44 },
-  sport: { label: { en: "Sport Wide", bn: "স্পোর্টস" }, radius: 0.48, width: 0.4 },
+const WHEELS: Record<WheelId, { label: Localized }> = {
+  city: { label: { en: "City", bn: "সিটি" } },
+  offroad: { label: { en: "Off-Road", bn: "অফ-রোড" } },
+  sport: { label: { en: "Sport Wide", bn: "স্পোর্টস" } },
 };
 
 const PAINTS = ["#dc2626", "#2563eb", "#f6c959", "#10b981", "#e2e8f0"];
-
-/** Sculpted aerodynamic clearcoat car body for modular Sedan & SUV presets with real glass, alloy rims & brake calipers. */
-function buildSculptedCar(body: "sedan" | "suv", paint: string, wheel: WheelId, engine: EngineId): { group: THREE.Group; wheels: THREE.Object3D[] } {
-  const g = new THREE.Group();
-  const wheels: THREE.Object3D[] = [];
-  const w = WHEELS[wheel];
-  const isSuv = body === "suv";
-
-  const paintMat = new THREE.MeshPhysicalMaterial({
-    color: paint,
-    metalness: 0.55,
-    roughness: 0.16,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.05,
-  });
-  const glassMat = new THREE.MeshPhysicalMaterial({
-    color: "#0b1424",
-    roughness: 0.06,
-    metalness: 0.25,
-    clearcoat: 1.0,
-    transparent: true,
-    opacity: 0.9,
-  });
-  const trimMat = new THREE.MeshStandardMaterial({ color: "#1e293b", roughness: 0.4, metalness: 0.65 });
-  const chromeMat = new THREE.MeshStandardMaterial({ color: "#e2e8f0", metalness: 0.96, roughness: 0.12 });
-
-  // Sculpted side-profile ExtrudeGeometry for realistic aerodynamic silhouette
-  const profile = new THREE.Shape();
-  if (isSuv) {
-    profile.moveTo(-2.25, 0.35);
-    profile.lineTo(2.25, 0.35);
-    profile.lineTo(2.3, 0.85);
-    profile.lineTo(2.12, 1.15);
-    profile.lineTo(1.15, 1.22);
-    profile.lineTo(0.68, 1.88);
-    profile.lineTo(-1.65, 1.88);
-    profile.lineTo(-2.15, 1.22);
-    profile.lineTo(-2.28, 0.72);
-    profile.closePath();
-  } else {
-    profile.moveTo(-2.28, 0.32);
-    profile.lineTo(2.28, 0.32);
-    profile.lineTo(2.32, 0.68);
-    profile.lineTo(2.02, 0.95);
-    profile.lineTo(1.05, 1.02);
-    profile.lineTo(0.32, 1.52);
-    profile.lineTo(-0.98, 1.52);
-    profile.lineTo(-1.95, 1.04);
-    profile.lineTo(-2.28, 0.82);
-    profile.closePath();
-  }
-
-  const bodyGeo = new THREE.ExtrudeGeometry(profile, {
-    depth: isSuv ? 1.88 : 1.8,
-    bevelEnabled: true,
-    bevelThickness: 0.16,
-    bevelSize: 0.12,
-    bevelSegments: 4,
-  });
-  bodyGeo.center();
-  const bodyMesh = new THREE.Mesh(bodyGeo, paintMat);
-  bodyMesh.position.y = w.radius + (isSuv ? 0.64 : 0.46);
-  g.add(bodyMesh);
-
-  // Tinted panoramic glass greenhouse inset
-  const glassW = isSuv ? 1.72 : 1.62;
-  const greenhouse = new THREE.Mesh(
-    new THREE.BoxGeometry(isSuv ? 2.45 : 2.15, isSuv ? 0.56 : 0.42, glassW),
-    glassMat,
-  );
-  greenhouse.position.set(isSuv ? -0.35 : -0.26, w.radius + (isSuv ? 1.18 : 0.9), 0);
-  g.add(greenhouse);
-
-  // Front grille + glowing LED headlights + rear LED lightbar
-  const grille = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.34, 1.25), trimMat);
-  grille.position.set(2.32, w.radius + 0.38, 0);
-  g.add(grille);
-
-  [-0.68, 0.68].forEach((z) => {
-    const hl = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.14, 0.44), new THREE.MeshBasicMaterial({ color: "#f8fafc" }));
-    hl.position.set(2.26, w.radius + 0.56, z);
-    g.add(hl);
-    const tl = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.14, 0.46), new THREE.MeshBasicMaterial({ color: "#ef4444" }));
-    tl.position.set(-2.32, w.radius + 0.56, z);
-    g.add(tl);
-    // Side wing mirrors
-    const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.24), paintMat);
-    mirror.position.set(0.75, w.radius + (isSuv ? 1.05 : 0.82), z * 1.48);
-    g.add(mirror);
-  });
-
-  // Engine accent badge glowing through hood intake
-  const engineGlow = new THREE.Mesh(
-    new THREE.BoxGeometry(0.68, 0.06, 0.72),
-    new THREE.MeshBasicMaterial({
-      color: engine === "ev" ? "#38bdf8" : engine === "hybrid" ? "#4ade80" : engine === "v8" ? "#f97316" : "#f6c959",
-    }),
-  );
-  engineGlow.position.set(1.45, w.radius + (isSuv ? 0.94 : 0.76), 0);
-  g.add(engineGlow);
-
-  // 4 Multi-Spoke Alloy Wheels + Red Brake Calipers
-  const treadBump = createTireTreadBump();
-  const tireMat = new THREE.MeshStandardMaterial({ color: "#14171c", roughness: 0.88, bumpMap: treadBump, bumpScale: 0.045 });
-  const caliperMat = new THREE.MeshStandardMaterial({ color: "#ef4444", metalness: 0.5, roughness: 0.3 });
-  const offsets: [number, number][] = [
-    [1.42, isSuv ? 1.02 : 0.96],
-    [1.42, isSuv ? -1.02 : -0.96],
-    [-1.42, isSuv ? 1.02 : 0.96],
-    [-1.42, isSuv ? -1.02 : -0.96],
-  ];
-  offsets.forEach(([x, z]) => {
-    const wheelG = new THREE.Group();
-    wheelG.position.set(x, w.radius, z);
-    const tire = new THREE.Mesh(new THREE.CylinderGeometry(w.radius, w.radius, w.width, 36), tireMat);
-    tire.rotation.x = Math.PI / 2;
-    const rim = new THREE.Mesh(new THREE.CylinderGeometry(w.radius * 0.64, w.radius * 0.64, w.width + 0.02, 24), chromeMat);
-    rim.rotation.x = Math.PI / 2;
-    wheelG.add(tire, rim);
-    for (let s = 0; s < 5; s++) {
-      const sp = new THREE.Mesh(new THREE.BoxGeometry(w.radius * 1.15, 0.06, w.width + 0.04), trimMat);
-      sp.rotation.z = (s / 5) * Math.PI;
-      wheelG.add(sp);
-    }
-    const caliper = new THREE.Mesh(new THREE.BoxGeometry(w.radius * 0.34, w.radius * 0.42, w.width * 0.55), caliperMat);
-    caliper.position.set(-w.radius * 0.25, 0, 0);
-    wheelG.add(caliper);
-    g.add(wheelG);
-    wheels.push(wheelG);
-  });
-
-  return { group: g, wheels };
-}
 
 export default function CarBuilderScene({ lang }: { lang: ExploreLang }) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -184,134 +87,89 @@ export default function CarBuilderScene({ lang }: { lang: ExploreLang }) {
   const [wheel, setWheel] = useState<WheelId>("sport");
   const [paint, setPaint] = useState(PAINTS[0]);
   const [driving, setDriving] = useState(true);
+  const [loading, setLoading] = useState(true);
 
+  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const carGroupRef = useRef<THREE.Group | null>(null);
   const ferrariWheelsRef = useRef<THREE.Object3D[]>([]);
-  const customWheelsRef = useRef<THREE.Object3D[]>([]);
-  const ferrariBodyMatRef = useRef<THREE.MeshPhysicalMaterial | null>(null);
+  const paintMatsRef = useRef<THREE.MeshPhysicalMaterial[]>([]);
   const driveRef = useRef(true);
 
   useEffect(() => {
     driveRef.current = driving;
   }, [driving]);
 
-  // Swap real GLB models (Ferrari 458 for Sport, Cesium Truck for Pickup) & sculpted PBR bodies (Sedan/SUV)
+  // Live paint update without reloading the 3D car mesh
+  useEffect(() => {
+    paintMatsRef.current.forEach((m) => {
+      m.color.set(paint);
+    });
+  }, [paint]);
+
+  // Load real high-quality artist-modeled car GLB whenever user switches vehicle
   useEffect(() => {
     const g = carGroupRef.current;
     if (!g) return;
     while (g.children.length > 0) g.remove(g.children[0]);
     ferrariWheelsRef.current = [];
-    customWheelsRef.current = [];
-    ferrariBodyMatRef.current = null;
+    paintMatsRef.current = [];
+    setLoading(true);
 
     let cancelled = false;
     let disposeCurrent: (() => void) | null = null;
+    const spec = BODIES[body];
 
-    if (body === "sport") {
-      loadNormalizedGLB("/models/opensource/ferrari.glb", { targetSize: 5.2, groundOnY: true, envMapIntensity: 1.55 })
-        .then(({ group, dispose }) => {
-          if (cancelled) {
-            dispose();
-            return;
+    loadNormalizedGLB(spec.glb, {
+      renderer: rendererRef.current ?? undefined,
+      targetSize: 5.4,
+      groundOnY: true,
+      envMapIntensity: 1.55,
+    })
+      .then(({ group, dispose }) => {
+        if (cancelled) {
+          dispose();
+          return;
+        }
+        disposeCurrent = dispose;
+        const paintMat = new THREE.MeshPhysicalMaterial({
+          color: paint,
+          metalness: 0.78,
+          roughness: 0.22,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.05,
+          envMapIntensity: 1.6,
+        });
+        const targets = new Set(spec.paintMaterials);
+        const ferrariWheelNames = new Set(["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"]);
+
+        group.traverse((obj) => {
+          if (ferrariWheelNames.has(obj.name)) {
+            ferrariWheelsRef.current.push(obj);
           }
-          disposeCurrent = dispose;
-          const paintMat = new THREE.MeshPhysicalMaterial({
-            color: paint,
-            metalness: 0.9,
-            roughness: 0.25,
-            clearcoat: 1.0,
-            clearcoatRoughness: 0.04,
-          });
-          ferrariBodyMatRef.current = paintMat;
-          const wheelNames = new Set(["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"]);
-          group.traverse((obj) => {
-            if (wheelNames.has(obj.name)) {
-              ferrariWheelsRef.current.push(obj);
+          if ((obj as THREE.Mesh).isMesh) {
+            const mesh = obj as THREE.Mesh;
+            const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+            if (mats.length === 1 && mats[0] && targets.has(mats[0].name)) {
+              mesh.material = paintMat;
+            } else if (mats.length > 1) {
+              mesh.material = mats.map((m) => (m && targets.has(m.name) ? paintMat : m));
             }
-            if ((obj as THREE.Mesh).isMesh) {
-              const mesh = obj as THREE.Mesh;
-              const mat = mesh.material as THREE.MeshStandardMaterial;
-              if (mat && mat.name === "Body_Color") {
-                mesh.material = paintMat;
-              }
-            }
-          });
-          g.add(group);
-        })
-        .catch(() => {
-          if (!cancelled) {
-            const fb = buildSculptedCar("sedan", paint, wheel, engine);
-            g.add(fb.group);
-            customWheelsRef.current = fb.wheels;
           }
         });
-    } else {
-      const targetGlb = BODIES[body].glb;
-      const loadFallback = () => {
-        if (cancelled) return;
-        if (body === "pickup") {
-          loadNormalizedGLB("/models/opensource/CesiumMilkTruck.glb", { targetSize: 5.0, groundOnY: true, envMapIntensity: 1.3 })
-            .then(({ group, dispose }) => {
-              if (cancelled) { dispose(); return; }
-              disposeCurrent = dispose;
-              group.traverse((obj) => {
-                if (obj.name.toLowerCase().includes("wheel")) customWheelsRef.current.push(obj);
-                if ((obj as THREE.Mesh).isMesh) {
-                  const mat = (obj as THREE.Mesh).material as THREE.MeshStandardMaterial;
-                  if (mat && mat.name === "truck") { mat.color.set(paint); mat.metalness = 0.35; mat.roughness = 0.3; }
-                }
-              });
-              g.add(group);
-            })
-            .catch(() => {
-              const fb = buildSculptedCar("suv", paint, wheel, engine);
-              g.add(fb.group);
-              customWheelsRef.current = fb.wheels;
-            });
-        } else {
-          const built = buildSculptedCar(body, paint, wheel, engine);
-          g.add(built.group);
-          customWheelsRef.current = built.wheels;
-        }
-      };
-
-      if (targetGlb) {
-        loadNormalizedGLB(targetGlb, { targetSize: 5.2, groundOnY: true, envMapIntensity: 1.4 })
-          .then(({ group, dispose }) => {
-            if (cancelled) {
-              dispose();
-              return;
-            }
-            disposeCurrent = dispose;
-            // Apply subtle metallic clearcoat tint matching user's paint choice
-            const tint = new THREE.Color(paint).lerp(new THREE.Color("#ffffff"), 0.45);
-            group.traverse((obj) => {
-              if ((obj as THREE.Mesh).isMesh) {
-                const mats = Array.isArray((obj as THREE.Mesh).material)
-                  ? ((obj as THREE.Mesh).material as THREE.MeshStandardMaterial[])
-                  : [(obj as THREE.Mesh).material as THREE.MeshStandardMaterial];
-                mats.forEach((m) => {
-                  if (m && m.color) {
-                    m.color.copy(tint);
-                    m.metalness = 0.35;
-                    m.roughness = 0.26;
-                  }
-                });
-              }
-            });
-            g.add(group);
-          })
-          .catch(loadFallback);
-      } else {
-        loadFallback();
-      }
-    }
+        paintMatsRef.current = [paintMat];
+        g.add(group);
+        setLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) setLoading(false);
+      });
 
     return () => {
       cancelled = true;
       disposeCurrent?.();
     };
-  }, [body, engine, wheel, paint]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [body]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -323,32 +181,33 @@ export default function CarBuilderScene({ lang }: { lang: ExploreLang }) {
     scene.background = new THREE.Color("#070b1d");
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(5.2, 2.6, 6.0);
+    camera.position.set(5.2, 2.5, 6.0);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
+    rendererRef.current = renderer;
     const disposeEnv = applyStudioEnvironment(renderer, scene);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.target.set(0, 0.85, 0);
-    controls.minDistance = 3.5;
+    controls.minDistance = 3.2;
     controls.maxDistance = 14;
 
-    scene.add(new THREE.AmbientLight("#e2e8f0", 0.72));
-    const d1 = new THREE.DirectionalLight("#ffffff", 2.0);
+    scene.add(new THREE.AmbientLight("#e2e8f0", 0.78));
+    const d1 = new THREE.DirectionalLight("#ffffff", 2.1);
     d1.position.set(6, 10, 8);
     scene.add(d1);
-    const d2 = new THREE.DirectionalLight("#7dd3fc", 0.85);
+    const d2 = new THREE.DirectionalLight("#7dd3fc", 0.9);
     d2.position.set(-6, 4, -6);
     scene.add(d2);
 
     // Showroom studio turntable + glowing ring edge
     const stage = new THREE.Mesh(
-      new THREE.CylinderGeometry(4.1, 4.3, 0.22, 56),
-      new THREE.MeshStandardMaterial({ color: "#131c31", metalness: 0.75, roughness: 0.25 }),
+      new THREE.CylinderGeometry(4.1, 4.3, 0.22, 64),
+      new THREE.MeshStandardMaterial({ color: "#131c31", metalness: 0.75, roughness: 0.22 }),
     );
     stage.position.y = -0.11;
     const stageRim = new THREE.Mesh(
@@ -370,12 +229,9 @@ export default function CarBuilderScene({ lang }: { lang: ExploreLang }) {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
       if (driveRef.current) {
-        carGroup.rotation.y += dt * 0.32;
+        carGroup.rotation.y += dt * 0.34;
         ferrariWheelsRef.current.forEach((wh) => {
           wh.rotation.x -= dt * 4.8;
-        });
-        customWheelsRef.current.forEach((wh) => {
-          wh.rotation.z -= dt * 4.8;
         });
       }
       controls.update();
@@ -399,6 +255,7 @@ export default function CarBuilderScene({ lang }: { lang: ExploreLang }) {
       disposeEnv();
       controls.dispose();
       renderer.dispose();
+      rendererRef.current = null;
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);
     };
   }, []);
@@ -411,19 +268,18 @@ export default function CarBuilderScene({ lang }: { lang: ExploreLang }) {
     <div className="relative w-full h-full overflow-hidden">
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
-      {/* Live performance card + Nano Banana concept studio preview */}
-      <aside className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 w-[225px] sm:w-[255px] glass rounded-3xl p-4 bg-[#0f163b]/90 border border-white/20 text-white space-y-2">
-        <h2 className="text-sm font-bold">🚗 {lang === "bn" ? "গাড়ির পারফরম্যান্স" : "Your Car Stats"}</h2>
-        {BODIES[body].thumb && (
-          <div className="rounded-2xl overflow-hidden bg-white p-1 border border-white/15">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={assetPath(BODIES[body].thumb!)}
-              alt={BODIES[body].label.en}
-              className="w-full h-24 object-contain"
-            />
-          </div>
-        )}
+      {loading && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-10">
+          <span className="glass rounded-full px-4 py-2 text-xs font-semibold text-[#f6c959]">
+            {lang === "bn" ? "৩ডি গাড়ি লোড হচ্ছে..." : "Loading 3D vehicle..."}
+          </span>
+        </div>
+      )}
+
+      {/* Live performance card */}
+      <aside className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 w-[220px] sm:w-[250px] glass rounded-3xl p-4 bg-[#0f163b]/90 border border-white/20 text-white space-y-2">
+        <h2 className="text-sm font-bold">🚗 {lang === "bn" ? BODIES[body].label.bn : BODIES[body].label.en}</h2>
+        <p className="text-[10px] text-white/55">3D Model: {BODIES[body].credit}</p>
         <div className="grid grid-cols-1 gap-1.5 text-xs">
           <div className="flex justify-between rounded-xl bg-white/10 px-3 py-1.5">
             <span className="text-white/70">{lang === "bn" ? "সর্বোচ্চ গতি" : "Top Speed"}</span>
@@ -442,7 +298,7 @@ export default function CarBuilderScene({ lang }: { lang: ExploreLang }) {
           onClick={() => setDriving((d) => !d)}
           className="w-full rounded-xl py-1.5 bg-[#f6c959] text-[#0b1230] text-xs font-bold min-h-[34px]"
         >
-          {driving ? (lang === "bn" ? "⏸ থামাও" : "⏸ Park") : (lang === "bn" ? "▶️ চালাও" : "▶️ Spin Wheels")}
+          {driving ? (lang === "bn" ? "⏸ থামাও" : "⏸ Park") : (lang === "bn" ? "▶️ ঘোরাও" : "▶️ Spin Showroom")}
         </button>
       </aside>
 

@@ -7,7 +7,79 @@ import type { ExploreLang } from "@/lib/exploreData";
 import { createBrushedMetalBump } from "./pbrTextures";
 import { applyStudioEnvironment } from "./studioEnv";
 import { loadNormalizedGLB } from "./glbLoader";
-import { assetPath } from "@/lib/paths";
+
+type EngineMode = "cutaway" | "v8" | "ev" | "cad2cyl" | "piston" | "sparkplug" | "crankshaft";
+
+const ENGINE_MODES: { id: EngineMode; emoji: string; en: string; bn: string; glb?: string; size?: number; infoEn: string; infoBn: string }[] = [
+  {
+    id: "cutaway",
+    emoji: "🔥",
+    en: "Live 4-Stroke",
+    bn: "৪-স্ট্রোক লাইভ",
+    infoEn: "Watch the piston, connecting rod, crankshaft, intake/exhaust valves, camshafts & spark plug work together in real time!",
+    infoBn: "পিস্টন, রড, ক্র্যাংকশ্যাফট, ইনটেক/এক্সহস্ট ভালভ, ক্যামশ্যাফট ও স্পার্ক প্লাগ একসাথে কাজ করতে দেখো!",
+  },
+  {
+    id: "v8",
+    emoji: "🏎️",
+    en: "Real V8 Engine",
+    bn: "আসল V8 ইঞ্জিন",
+    glb: "/models/opensource/NVIDIA_V8_Engine.glb",
+    size: 5.8,
+    infoEn: "Studio-grade V8 automotive engine (NVIDIA SimReady, CC-BY 4.0) with 8 cylinders, twin banks, exhaust headers, pulleys & belts!",
+    infoBn: "আসল V8 গাড়ির ইঞ্জিন (NVIDIA SimReady) — ৮টি সিলিন্ডার, বেল্ট ও পুলি ঘুরিয়ে জুম করে দেখো!",
+  },
+  {
+    id: "ev",
+    emoji: "⚡",
+    en: "Electric EV Motor",
+    bn: "ইলেকট্রিক EV মোটর",
+    glb: "/models/opensource/NVIDIA_EV_Motor.glb",
+    size: 5.2,
+    infoEn: "Real electric vehicle drive motor (NVIDIA SimReady, CC-BY 4.0) — uses clean magnetic fields instead of burning fuel!",
+    infoBn: "আসল ইলেকট্রিক গাড়ির মোটর — জ্বালানি ছাড়াই চুম্বকীয় শক্তিতে চাকা ঘোরায়!",
+  },
+  {
+    id: "cad2cyl",
+    emoji: "🏭",
+    en: "2-Cylinder CAD",
+    bn: "২-সিলিন্ডার CAD",
+    glb: "/models/opensource/2CylinderEngine.glb",
+    size: 5.8,
+    infoEn: "Industrial 2-Cylinder CAD engine assembly (Khronos Group, CC-BY 4.0) with twin pistons, flywheel & drive belts.",
+    infoBn: "আসল ২-সিলিন্ডার প্রকৌশলী CAD ইঞ্জিন মডেল (Khronos CC-BY 4.0)।",
+  },
+  {
+    id: "piston",
+    emoji: "🔩",
+    en: "Real Piston",
+    bn: "আসল পিস্টন",
+    glb: "/models/opensource/NVIDIA_Piston.glb",
+    size: 4.5,
+    infoEn: "Real forged engine piston & connecting rod (NVIDIA SimReady, CC-BY 4.0) — slides inside the cylinder thousands of times per minute!",
+    infoBn: "আসল পিস্টন ও কানেক্টিং রড — প্রতি মিনিটে হাজার বার সিলিন্ডারের ভেতর ওঠানামা করে!",
+  },
+  {
+    id: "crankshaft",
+    emoji: "⚙️",
+    en: "Real Crankshaft",
+    bn: "আসল ক্র্যাংকশ্যাফট",
+    glb: "/models/opensource/NVIDIA_Crankshaft.glb",
+    size: 5.6,
+    infoEn: "Real forged steel crankshaft (NVIDIA SimReady, CC-BY 4.0) — turns up-and-down piston force into spinning wheel power!",
+    infoBn: "আসল স্টিল ক্র্যাংকশ্যাফট — পিস্টনের ওঠানামার শক্তিকে চাকা ঘোরানোর গতিতে বদলে দেয়!",
+  },
+  {
+    id: "sparkplug",
+    emoji: "✨",
+    en: "Real Spark Plug",
+    bn: "আসল স্পার্ক প্লাগ",
+    glb: "/models/opensource/NVIDIA_SparkPlug.glb",
+    size: 4.4,
+    infoEn: "Real ceramic & steel spark plug (NVIDIA SimReady, CC-BY 4.0) — fires a tiny lightning bolt to ignite the fuel-air mixture!",
+    infoBn: "আসল স্পার্ক প্লাগ — ক্ষুদ্র বৈদ্যুতিক স্ফুলিঙ্গ দিয়ে ইঞ্জিনে শক্তি তৈরি করে!",
+  },
+];
 
 const STROKES = [
   {
@@ -48,19 +120,59 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
   const mountRef = useRef<HTMLDivElement>(null);
   const [rpm, setRpm] = useState(1.4);
   const [strokeIdx, setStrokeIdx] = useState(0);
-  const [mode, setMode] = useState<"cutaway" | "cad">("cutaway");
-  const [showPartCard, setShowPartCard] = useState<"none" | "piston" | "spark">("none");
+  const [mode, setMode] = useState<EngineMode>("cutaway");
+  const [loading, setLoading] = useState(false);
 
-  const stateRef = useRef({ rpm: 1.4, angle: 0, mode: "cutaway" as "cutaway" | "cad" });
+  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
+  const stateRef = useRef({ rpm: 1.4, angle: 0, mode: "cutaway" as EngineMode });
   const cutawayRef = useRef<THREE.Group | null>(null);
-  const cadRef = useRef<THREE.Group | null>(null);
+  const showcaseRef = useRef<THREE.Group | null>(null);
 
   useEffect(() => {
     stateRef.current.rpm = rpm;
     stateRef.current.mode = mode;
     if (cutawayRef.current) cutawayRef.current.visible = mode === "cutaway";
-    if (cadRef.current) cadRef.current.visible = mode === "cad";
+    if (showcaseRef.current) showcaseRef.current.visible = mode !== "cutaway";
   }, [rpm, mode]);
+
+  // Swap high-quality NVIDIA SimReady / Khronos CAD GLB when inspecting real engine modes
+  useEffect(() => {
+    const holder = showcaseRef.current;
+    if (!holder) return;
+    while (holder.children.length > 0) holder.remove(holder.children[0]);
+    const spec = ENGINE_MODES.find((m) => m.id === mode);
+    if (!spec?.glb) {
+      setLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    let disposeGlb: (() => void) | null = null;
+    setLoading(true);
+    loadNormalizedGLB(spec.glb, {
+      renderer: rendererRef.current ?? undefined,
+      targetSize: spec.size ?? 5.4,
+      envMapIntensity: 1.45,
+    })
+      .then(({ group, dispose }) => {
+        if (cancelled) {
+          dispose();
+          return;
+        }
+        disposeGlb = dispose;
+        group.position.y = 0.6;
+        holder.add(group);
+        setLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+      disposeGlb?.();
+    };
+  }, [mode]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -72,22 +184,23 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
     scene.background = new THREE.Color("#070b1d");
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 120);
-    camera.position.set(3.2, 2.0, 9.6);
+    camera.position.set(3.4, 2.0, 9.6);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
+    rendererRef.current = renderer;
     const disposeEnv = applyStudioEnvironment(renderer, scene);
     const brushed = createBrushedMetalBump();
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.target.set(0, 0.6, 0);
-    controls.minDistance = 4.0;
+    controls.minDistance = 3.5;
     controls.maxDistance = 18;
 
-    scene.add(new THREE.AmbientLight("#cbd5e1", 0.65));
+    scene.add(new THREE.AmbientLight("#cbd5e1", 0.72));
     const keyLight = new THREE.DirectionalLight("#ffffff", 2.1);
     keyLight.position.set(7, 9, 8);
     scene.add(keyLight);
@@ -99,83 +212,33 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
     scene.add(combLight);
 
     // =========================================================================
-    // MODE 1: REALISTIC WORKING 4-STROKE CUTAWAY ENGINE (FULL KINEMATICS)
+    // LIVE ANIMATED 4-STROKE CUTAWAY ENGINE (PRECISION KINEMATICS)
     // =========================================================================
     const cutaway = new THREE.Group();
     scene.add(cutaway);
     cutawayRef.current = cutaway;
 
-    const castAlumMat = new THREE.MeshStandardMaterial({
-      color: "#7c8899",
-      metalness: 0.82,
-      roughness: 0.34,
-      bumpMap: brushed,
-      bumpScale: 0.02,
-    });
-    const forgedSteelMat = new THREE.MeshStandardMaterial({
-      color: "#aeb8c6",
-      metalness: 0.92,
-      roughness: 0.22,
-      bumpMap: brushed,
-      bumpScale: 0.015,
-    });
-    const cncPistonMat = new THREE.MeshStandardMaterial({
-      color: "#e2e8f0",
-      metalness: 0.95,
-      roughness: 0.16,
-      bumpMap: brushed,
-      bumpScale: 0.012,
-    });
-    const darkSteelMat = new THREE.MeshStandardMaterial({
-      color: "#334155",
-      metalness: 0.88,
-      roughness: 0.32,
-      bumpMap: brushed,
-      bumpScale: 0.02,
-    });
-    const chromeRingMat = new THREE.MeshStandardMaterial({
-      color: "#f8fafc",
-      metalness: 0.98,
-      roughness: 0.1,
-    });
-    const ceramicMat = new THREE.MeshPhysicalMaterial({
-      color: "#f8fafc",
-      roughness: 0.12,
-      clearcoat: 1.0,
-    });
+    const castAlumMat = new THREE.MeshStandardMaterial({ color: "#7c8899", metalness: 0.82, roughness: 0.34, bumpMap: brushed, bumpScale: 0.02 });
+    const forgedSteelMat = new THREE.MeshStandardMaterial({ color: "#aeb8c6", metalness: 0.92, roughness: 0.22, bumpMap: brushed, bumpScale: 0.015 });
+    const cncPistonMat = new THREE.MeshStandardMaterial({ color: "#e2e8f0", metalness: 0.95, roughness: 0.16, bumpMap: brushed, bumpScale: 0.012 });
+    const darkSteelMat = new THREE.MeshStandardMaterial({ color: "#334155", metalness: 0.88, roughness: 0.32, bumpMap: brushed, bumpScale: 0.02 });
+    const chromeRingMat = new THREE.MeshStandardMaterial({ color: "#f8fafc", metalness: 0.98, roughness: 0.1 });
+    const ceramicMat = new THREE.MeshPhysicalMaterial({ color: "#f8fafc", roughness: 0.12, clearcoat: 1.0 });
 
-    // Cutaway Cylinder Block (220-degree open cutaway so internal motion is crystal clear)
     const blockSleeve = new THREE.Mesh(
       new THREE.CylinderGeometry(1.52, 1.52, 3.6, 48, 1, true, Math.PI * 0.36, Math.PI * 1.28),
-      new THREE.MeshStandardMaterial({
-        color: "#64748b",
-        metalness: 0.85,
-        roughness: 0.28,
-        side: THREE.DoubleSide,
-        bumpMap: brushed,
-        bumpScale: 0.015,
-      }),
+      new THREE.MeshStandardMaterial({ color: "#64748b", metalness: 0.85, roughness: 0.28, side: THREE.DoubleSide, bumpMap: brushed, bumpScale: 0.015 }),
     );
     blockSleeve.position.y = 1.2;
     cutaway.add(blockSleeve);
 
-    // Translucent Front Glass Cutaway Liner
     const glassLiner = new THREE.Mesh(
       new THREE.CylinderGeometry(1.5, 1.5, 3.6, 40, 1, true, -Math.PI * 0.36, Math.PI * 0.72),
-      new THREE.MeshPhysicalMaterial({
-        color: "#93c5fd",
-        transparent: true,
-        opacity: 0.14,
-        roughness: 0.08,
-        metalness: 0.1,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      }),
+      new THREE.MeshPhysicalMaterial({ color: "#93c5fd", transparent: true, opacity: 0.14, roughness: 0.08, metalness: 0.1, side: THREE.DoubleSide, depthWrite: false }),
     );
     glassLiner.position.y = 1.2;
     cutaway.add(glassLiner);
 
-    // Cooling Fins around outer rear half of cylinder block
     for (let i = 0; i < 8; i++) {
       const fin = new THREE.Mesh(
         new THREE.CylinderGeometry(1.88, 1.88, 0.1, 40, 1, false, Math.PI * 0.4, Math.PI * 1.2),
@@ -185,7 +248,6 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
       cutaway.add(fin);
     }
 
-    // Cylinder Head Cap + Intake & Exhaust Manifolds
     const headBase = new THREE.Mesh(
       new THREE.CylinderGeometry(1.85, 1.85, 0.55, 40, 1, false, Math.PI * 0.35, Math.PI * 1.3),
       castAlumMat,
@@ -209,7 +271,6 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
     exhaustManifold.position.set(1.55, 3.55, 0);
     cutaway.add(exhaustManifold);
 
-    // Working Intake & Exhaust Poppet Valves + Springs + Overhead Camshaft Lobes
     function createValveAssembly(xOffset: number, tintColor: string) {
       const valveGroup = new THREE.Group();
       valveGroup.position.set(xOffset, 3.05, 0);
@@ -223,7 +284,6 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
       head.position.y = 0.02;
       valveGroup.add(stem, head);
 
-      // Coil spring rings around stem
       const springGroup = new THREE.Group();
       springGroup.position.set(xOffset, 3.42, 0);
       for (let s = 0; s < 5; s++) {
@@ -233,7 +293,6 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
         springGroup.add(coil);
       }
 
-      // Rotating Cam Lobe above valve
       const camPivot = new THREE.Group();
       camPivot.position.set(xOffset, 4.55, 0);
       const camShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.55, 20), forgedSteelMat);
@@ -250,68 +309,49 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
     const intakeValve = createValveAssembly(-0.68, "#7dd3fc");
     const exhaustValve = createValveAssembly(0.68, "#fdba74");
 
-    // Detailed Ceramic & Steel Spark Plug (loads Nano Banana 3D GLB when present, procedural fallback)
+    // Precision ceramic & steel Spark Plug + live ignition arc
     const sparkPlug = new THREE.Group();
     sparkPlug.position.set(0, 3.05, 0);
-    const sparkPlugFallback = new THREE.Group();
     const spThread = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.42, 18), darkSteelMat);
     spThread.position.y = 0.22;
     const spHex = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.24, 6), forgedSteelMat);
     spHex.position.y = 0.52;
     const spCeramic = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.85, 20), ceramicMat);
     spCeramic.position.y = 1.05;
-    const spStripe = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.16, 0.16, 0.12, 20),
-      new THREE.MeshStandardMaterial({ color: "#2563eb", roughness: 0.2 }),
-    );
+    const spStripe = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.12, 20), new THREE.MeshStandardMaterial({ color: "#2563eb", roughness: 0.2 }));
     spStripe.position.y = 1.05;
     const spTerminal = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.22, 14), forgedSteelMat);
     spTerminal.position.y = 1.56;
-    sparkPlugFallback.add(spThread, spHex, spCeramic, spStripe, spTerminal);
-    const sparkArc = new THREE.Mesh(
-      new THREE.OctahedronGeometry(0.24, 1),
-      new THREE.MeshBasicMaterial({ color: "#fef08a" }),
-    );
+    const sparkArc = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 1), new THREE.MeshBasicMaterial({ color: "#fef08a" }));
     sparkArc.position.y = -0.06;
-    sparkPlug.add(sparkPlugFallback, sparkArc);
+    sparkPlug.add(spThread, spHex, spCeramic, spStripe, spTerminal, sparkArc);
     cutaway.add(sparkPlug);
 
-    // Volumetric Gas / Combustion Chamber Glow
-    const chamberMat = new THREE.MeshBasicMaterial({
-      color: "#38bdf8",
-      transparent: true,
-      opacity: 0.35,
-      depthWrite: false,
-    });
+    const chamberMat = new THREE.MeshBasicMaterial({ color: "#38bdf8", transparent: true, opacity: 0.35, depthWrite: false });
     const chamber = new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.42, 1, 36), chamberMat);
     cutaway.add(chamber);
 
-    // Detailed Forged CNC Piston (loads Nano Banana 3D GLB when present, procedural fallback)
+    // CNC Forged Aluminum Piston with 3 Chrome Compression Rings & Wrist Pin
     const pistonGroup = new THREE.Group();
-    const pistonFallback = new THREE.Group();
     const pistonBody = new THREE.Mesh(new THREE.CylinderGeometry(1.38, 1.36, 0.96, 48), cncPistonMat);
-    pistonFallback.add(pistonBody);
+    pistonGroup.add(pistonBody);
     [0.34, 0.22, 0.1].forEach((ry) => {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(1.39, 0.028, 10, 48), chromeRingMat);
       ring.rotation.x = Math.PI / 2;
       ring.position.y = ry;
-      pistonFallback.add(ring);
+      pistonGroup.add(ring);
     });
     const wristPin = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 2.3, 20), forgedSteelMat);
     wristPin.rotation.x = Math.PI / 2;
     wristPin.position.y = -0.15;
-    pistonFallback.add(wristPin);
-    pistonGroup.add(pistonFallback);
+    pistonGroup.add(wristPin);
     cutaway.add(pistonGroup);
 
-    // Counterweighted Forged Crankshaft + Flywheel
     const crank = new THREE.Group();
     crank.position.set(0, -2.05, 0);
-    // Rear toothed flywheel
     const flywheel = new THREE.Mesh(new THREE.CylinderGeometry(1.48, 1.48, 0.24, 48), darkSteelMat);
     flywheel.rotation.x = Math.PI / 2;
     flywheel.position.z = -0.55;
-    // Counterweight webs (half-moon counterweights opposite the crank pin)
     const webShape = new THREE.Shape();
     webShape.absarc(0, 0, 1.15, Math.PI * 1.05, Math.PI * 1.95, false);
     webShape.lineTo(0.42, 0.95);
@@ -323,7 +363,6 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
     webFront.position.z = 0.28;
     const webBack = new THREE.Mesh(webGeo, forgedSteelMat);
     webBack.position.z = -0.28;
-    // Main journal + crank pin
     const mainJournal = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 1.7, 24), chromeRingMat);
     mainJournal.rotation.x = Math.PI / 2;
     const crankPin = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.56, 20), chromeRingMat);
@@ -332,7 +371,6 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
     crank.add(flywheel, webFront, webBack, mainJournal, crankPin);
     cutaway.add(crank);
 
-    // Forged I-Beam Connecting Rod with Big-End Bearing Cap
     const rodGroup = new THREE.Group();
     const rodBeam = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.55, 0.2), forgedSteelMat);
     const rodFlangeL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.4, 0.28), darkSteelMat);
@@ -349,41 +387,12 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
     cutaway.add(rodGroup);
 
     // =========================================================================
-    // MODE 2: REAL OPEN-SOURCE CAD 2-CYLINDER ENGINE (Khronos Group CC-BY 4.0)
+    // REAL STUDIO-GRADE ENGINE & COMPONENT SHOWCASE HOLDER (NVIDIA + KHRONOS)
     // =========================================================================
-    const cadGroup = new THREE.Group();
-    cadGroup.visible = false;
-    scene.add(cadGroup);
-    cadRef.current = cadGroup;
-
-    const glbDisposers: (() => void)[] = [];
-    let cancelled = false;
-    loadNormalizedGLB("/models/opensource/2CylinderEngine.glb", { targetSize: 6.2, envMapIntensity: 1.4 })
-      .then(({ group, dispose }) => {
-        if (cancelled) { dispose(); return; }
-        glbDisposers.push(dispose);
-        cadGroup.add(group);
-      })
-      .catch(() => { /* keep cutaway mode working */ });
-
-    // Replace procedural piston & spark plug with Nano Banana 3D GLB models automatically when present
-    loadNormalizedGLB("/models/engine_piston.glb", { targetSize: 2.75, envMapIntensity: 1.45 })
-      .then(({ group, dispose }) => {
-        if (cancelled) { dispose(); return; }
-        glbDisposers.push(dispose);
-        pistonFallback.visible = false;
-        pistonGroup.add(group);
-      })
-      .catch(() => { /* keep CNC procedural piston */ });
-
-    loadNormalizedGLB("/models/engine_sparkplug.glb", { targetSize: 1.65, groundOnY: true, envMapIntensity: 1.4 })
-      .then(({ group, dispose }) => {
-        if (cancelled) { dispose(); return; }
-        glbDisposers.push(dispose);
-        sparkPlugFallback.visible = false;
-        sparkPlug.add(group);
-      })
-      .catch(() => { /* keep procedural spark plug */ });
+    const showcase = new THREE.Group();
+    showcase.visible = false;
+    scene.add(showcase);
+    showcaseRef.current = showcase;
 
     let rafId = 0;
     let last = performance.now();
@@ -395,8 +404,8 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
       last = now;
 
       const st = stateRef.current;
-      if (st.mode === "cad") {
-        cadGroup.rotation.y += dt * 0.35 * Math.max(0.5, st.rpm * 0.5);
+      if (st.mode !== "cutaway") {
+        showcase.rotation.y += dt * 0.36 * Math.max(0.4, st.rpm * 0.45);
         combLight.intensity = 0;
         controls.update();
         renderer.render(scene, camera);
@@ -406,9 +415,8 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
       st.angle = (st.angle + dt * st.rpm * 2.2) % (Math.PI * 4);
       const a = st.angle;
       const stroke = Math.floor(a / Math.PI) % 4;
-      const phase = (a % Math.PI) / Math.PI; // 0..1 within current stroke
+      const phase = (a % Math.PI) / Math.PI;
 
-      // Exact slider-crank piston motion
       const crankR = 0.85;
       const rodL = 2.65;
       const pinX = Math.sin(a) * crankR;
@@ -416,7 +424,6 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
       const pistonY = pinY + Math.sqrt(Math.max(0.2, rodL * rodL - pinX * pinX));
       pistonGroup.position.y = pistonY;
 
-      // Connecting rod spans exactly between crank pin and piston wrist pin
       const wristY = pistonY - 0.15;
       const dx = 0 - pinX;
       const dy = wristY - pinY;
@@ -425,11 +432,9 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
       rodGroup.rotation.z = -Math.atan2(dx, dy);
       crank.rotation.z = -a;
 
-      // Overhead camshafts spin at half crankshaft speed (4-stroke timing!)
       intakeValve.camPivot.rotation.z = -(a / 2) + Math.PI * 0.25;
       exhaustValve.camPivot.rotation.z = -(a / 2) - Math.PI * 0.25;
 
-      // Real Valve Lift Timing: Intake opens during stroke 0; Exhaust opens during stroke 3
       const intakeLift = stroke === 0 ? Math.sin(phase * Math.PI) * 0.42 : 0;
       const exhaustLift = stroke === 3 ? Math.sin(phase * Math.PI) * 0.42 : 0;
       intakeValve.valveGroup.position.y = 3.05 - intakeLift;
@@ -437,7 +442,6 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
       exhaustValve.valveGroup.position.y = 3.05 - exhaustLift;
       exhaustValve.springGroup.scale.y = 1 - exhaustLift * 0.55;
 
-      // Chamber stretches between piston crown and cylinder head
       const crownY = pistonY + 0.48;
       const chHeight = Math.max(0.18, 3.02 - crownY);
       chamber.scale.set(1, chHeight, 1);
@@ -445,7 +449,6 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
       chamberMat.color.set(STROKES[stroke].color);
       chamberMat.opacity = stroke === 2 ? 0.65 * (1 - phase * 0.5) : 0.28;
 
-      // Live spark flash & orange combustion point light at ignition
       const igniting = stroke === 2 && phase < 0.28;
       sparkArc.visible = igniting;
       sparkArc.scale.setScalar(igniting ? 0.9 + Math.random() * 0.5 : 0.01);
@@ -472,98 +475,55 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
     window.addEventListener("resize", onResize);
 
     return () => {
-      cancelled = true;
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
-      glbDisposers.forEach((d) => d());
       disposeEnv();
       brushed.dispose();
       controls.dispose();
       renderer.dispose();
+      rendererRef.current = null;
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);
     };
   }, []);
 
   const st = STROKES[strokeIdx];
+  const activeSpec = ENGINE_MODES.find((m) => m.id === mode) ?? ENGINE_MODES[0];
 
   return (
     <div className="relative w-full h-full overflow-hidden">
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
-      <aside className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 w-[250px] sm:w-[285px] glass rounded-3xl p-4 bg-[#0f163b]/92 border border-white/20 text-white space-y-2.5">
-        <div className="flex rounded-full bg-white/10 p-0.5 text-[11px] font-bold">
-          <button
-            onClick={() => setMode("cutaway")}
-            className={`flex-1 rounded-full py-1.5 transition ${mode === "cutaway" ? "bg-[#f6c959] text-[#0b1230]" : "text-white/75"}`}
-          >
-            🔥 {lang === "bn" ? "৪-স্ট্রোক লাইভ" : "Live 4-Stroke"}
-          </button>
-          <button
-            onClick={() => setMode("cad")}
-            className={`flex-1 rounded-full py-1.5 transition ${mode === "cad" ? "bg-[#f6c959] text-[#0b1230]" : "text-white/75"}`}
-          >
-            🏭 {lang === "bn" ? "আসল ২-সিলিন্ডার" : "Real CAD Engine"}
-          </button>
+      {loading && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center z-10">
+          <span className="glass rounded-full px-4 py-2 text-xs font-semibold text-[#f6c959]">
+            {lang === "bn" ? "৩ডি ইঞ্জিন লোড হচ্ছে..." : "Loading studio 3D engine..."}
+          </span>
         </div>
+      )}
 
+      <aside className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 w-[245px] sm:w-[280px] glass rounded-3xl p-4 bg-[#0f163b]/92 border border-white/20 text-white space-y-2">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-white/60">
+          {activeSpec.emoji} {lang === "bn" ? activeSpec.bn : activeSpec.en}
+        </p>
         {mode === "cutaway" ? (
           <>
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-white/60">
-              {lang === "bn" ? "৪-স্ট্রোক ইঞ্জিন · ভালভ ও ক্যামশ্যাফট" : "4-Stroke Engine · Live Valves & Cams"}
-            </p>
             <h2 className="text-base font-bold" style={{ color: st.color }}>
               {lang === "bn" ? st.name.bn : st.name.en}
             </h2>
             <p className="text-xs text-white/85 leading-snug">
               {lang === "bn" ? st.desc.bn : st.desc.en}
             </p>
-
-            {/* Photorealistic Nano Banana component close-ups */}
-            <div className="pt-1 flex gap-1.5">
-              <button
-                onClick={() => setShowPartCard((p) => (p === "piston" ? "none" : "piston"))}
-                className={`flex-1 rounded-xl py-1.5 text-[11px] font-semibold border transition ${
-                  showPartCard === "piston" ? "bg-[#f6c959] text-[#0b1230] border-[#f6c959]" : "bg-white/10 border-white/15"
-                }`}
-              >
-                🔩 {lang === "bn" ? "পিস্টন" : "Piston"}
-              </button>
-              <button
-                onClick={() => setShowPartCard((p) => (p === "spark" ? "none" : "spark"))}
-                className={`flex-1 rounded-xl py-1.5 text-[11px] font-semibold border transition ${
-                  showPartCard === "spark" ? "bg-[#f6c959] text-[#0b1230] border-[#f6c959]" : "bg-white/10 border-white/15"
-                }`}
-              >
-                ⚡ {lang === "bn" ? "স্পার্ক প্লাগ" : "Spark Plug"}
-              </button>
-            </div>
-
-            {showPartCard !== "none" && (
-              <div className="rounded-2xl overflow-hidden bg-white p-1.5 border border-white/20">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={assetPath(showPartCard === "piston" ? "/renders/engine_piston.jpg" : "/renders/engine_sparkplug.jpg")}
-                  alt={showPartCard === "piston" ? "CNC Forged Engine Piston" : "Iridium Spark Plug"}
-                  className="w-full h-36 object-contain rounded-xl"
-                />
-              </div>
-            )}
           </>
         ) : (
-          <>
-            <h2 className="text-base font-bold">🏭 {lang === "bn" ? "আসল ২-সিলিন্ডার CAD ইঞ্জিন" : "Real 2-Cylinder CAD Engine"}</h2>
-            <p className="text-xs text-white/85 leading-snug">
-              {lang === "bn"
-                ? "এটি একটি আসল প্রকৌশলী ৩ডি ইঞ্জিন মডেল (Khronos CC-BY 4.0)। ঘুরিয়ে জুম করে পুলি, ফ্লাইহুইল ও সিলিন্ডার হেড দেখো!"
-                : "Genuine multi-part engineering CAD 2-Cylinder Engine model (Khronos Group, CC-BY 4.0). Drag & zoom to explore real pulleys, cylinders & bolts!"}
-            </p>
-          </>
+          <p className="text-xs text-white/85 leading-snug">
+            {lang === "bn" ? activeSpec.infoBn : activeSpec.infoEn}
+          </p>
         )}
       </aside>
 
-      <div className="absolute bottom-4 left-3 right-3 z-20 flex flex-col items-center gap-2 pointer-events-none">
-        <div className="pointer-events-auto glass rounded-full px-4 py-2 flex items-center gap-3 text-xs font-semibold">
-          <span>🐢 {lang === "bn" ? "গতি (RPM)" : "Engine RPM"}</span>
+      <div className="absolute bottom-3 left-3 right-3 z-20 flex flex-col items-center gap-2 pointer-events-none">
+        <div className="pointer-events-auto glass rounded-full px-4 py-1.5 flex items-center gap-3 text-xs font-semibold">
+          <span>🐢 {lang === "bn" ? "গতি (RPM)" : "Speed / RPM"}</span>
           <input
             type="range"
             min="0.3"
@@ -574,6 +534,23 @@ export default function EngineScene({ lang }: { lang: ExploreLang }) {
             className="w-28 accent-[#f6c959]"
           />
           <span className="text-[#f6c959]">{Math.round(rpm * 1000)}</span>
+        </div>
+
+        <div className="pointer-events-auto max-w-full overflow-x-auto flex items-center gap-1.5 pb-0.5">
+          {ENGINE_MODES.map((m) => (
+            <button
+              key={m.id}
+              onClick={() => setMode(m.id)}
+              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold border transition flex items-center gap-1 ${
+                mode === m.id
+                  ? "bg-[#f6c959] text-[#0b1230] border-[#f6c959]"
+                  : "glass border-white/20 text-white hover:border-[#f6c959]/70"
+              }`}
+            >
+              <span>{m.emoji}</span>
+              <span>{lang === "bn" ? m.bn : m.en}</span>
+            </button>
+          ))}
         </div>
       </div>
     </div>

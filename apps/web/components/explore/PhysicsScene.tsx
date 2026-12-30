@@ -6,7 +6,6 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { L, scriptClass, type ExploreLang, type Localized } from "@/lib/exploreData";
 import { applyStudioEnvironment } from "./studioEnv";
 import { createBrushedMetalBump } from "./pbrTextures";
-import { loadNormalizedGLB } from "./glbLoader";
 import { assetPath } from "@/lib/paths";
 
 type WorldId = "earth" | "moon" | "mars" | "jupiter";
@@ -157,21 +156,8 @@ export default function PhysicsScene({ lang }: { lang: ExploreLang }) {
     );
     pivot.add(rope);
 
-    const bob = new THREE.Group();
-    const bobFallback = buildBrassPendulumBob(brushed);
-    bob.add(bobFallback);
+    const bob = buildBrassPendulumBob(brushed);
     pivot.add(bob);
-
-    let disposeBobGlb: (() => void) | null = null;
-    let cancelled = false;
-    loadNormalizedGLB("/models/physics_bob.glb", { targetSize: 1.55, envMapIntensity: 1.5 })
-      .then(({ group, dispose }) => {
-        if (cancelled) { dispose(); return; }
-        disposeBobGlb = dispose;
-        bobFallback.visible = false;
-        bob.add(group);
-      })
-      .catch(() => { /* keep lathe-turned brass bob */ });
 
     // Real NASA-textured planetary gravity stage below the pendulum
     const loader = new THREE.TextureLoader();
@@ -229,10 +215,8 @@ export default function PhysicsScene({ lang }: { lang: ExploreLang }) {
     window.addEventListener("resize", onResize);
 
     return () => {
-      cancelled = true;
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
-      disposeBobGlb?.();
       Object.values(textures).forEach((t) => t.dispose());
       disposeEnv();
       brushed.dispose();

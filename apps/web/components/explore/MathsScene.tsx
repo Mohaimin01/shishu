@@ -5,7 +5,6 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import type { ExploreLang } from "@/lib/exploreData";
 import { applyStudioEnvironment } from "./studioEnv";
-import { loadNormalizedGLB } from "./glbLoader";
 import { assetPath } from "@/lib/paths";
 
 const BN = /[\u0980-\u09FF]/;
@@ -15,9 +14,7 @@ export default function MathsScene({ lang }: { lang: ExploreLang }) {
   const [denom, setDenom] = useState(4);
   const [numer, setNumer] = useState(3);
   const [viewMode, setViewMode] = useState<"pizza" | "blocks">("pizza");
-  const [pizzaGlbReady, setPizzaGlbReady] = useState(false);
   const groupRef = useRef<THREE.Group | null>(null);
-  const pizzaTemplateRef = useRef<THREE.Group | null>(null);
 
   const safeNumer = Math.min(numer, denom);
 
@@ -27,40 +24,9 @@ export default function MathsScene({ lang }: { lang: ExploreLang }) {
     while (group.children.length > 0) group.remove(group.children[0]);
 
     if (viewMode === "pizza") {
+      // Photorealistic 3D Gourmet Pizza Fraction Slices (crust + tomato sauce + melted cheese + pepperoni)
       const radius = 2.65;
       const sliceAngle = (Math.PI * 2) / denom;
-      const tmpl = pizzaTemplateRef.current;
-
-      if (tmpl) {
-        // Arrange REAL Nano Banana -> 3D GLB pizza slices radially around the plate!
-        const scaleW = Math.min(1.15, (6 / denom) * 0.92);
-        for (let i = 0; i < denom; i++) {
-          const lit = i < safeNumer;
-          const mid = (i + 0.5) * sliceAngle;
-          const sliceG = tmpl.clone(true);
-          sliceG.scale.setScalar(scaleW);
-          sliceG.traverse((obj) => {
-            if ((obj as THREE.Mesh).isMesh) {
-              const mesh = obj as THREE.Mesh;
-              const orig = mesh.material as THREE.MeshStandardMaterial;
-              if (orig) {
-                const mat = orig.clone();
-                mat.transparent = !lit;
-                mat.opacity = lit ? 1 : 0.24;
-                if (!lit && mat.color) mat.color.multiplyScalar(0.45);
-                mesh.material = mat;
-              }
-            }
-          });
-          const dist = lit ? 1.55 : 1.32;
-          sliceG.position.set(Math.cos(mid) * dist, lit ? 0.35 : 0.08, -Math.sin(mid) * dist);
-          sliceG.rotation.y = mid + Math.PI / 2;
-          group.add(sliceG);
-        }
-        return;
-      }
-
-      // Procedural 3D Pizza fallback if GLB not yet present
 
       const crustMat = new THREE.MeshStandardMaterial({ color: "#d99142", roughness: 0.72, metalness: 0.04 });
       const cheeseMat = new THREE.MeshPhysicalMaterial({ color: "#f6c959", roughness: 0.34, clearcoat: 0.35 });
@@ -146,7 +112,7 @@ export default function MathsScene({ lang }: { lang: ExploreLang }) {
       box.position.set(x, lit ? 0.3 : 0, 0);
       group.add(box);
     }
-  }, [denom, safeNumer, viewMode, pizzaGlbReady]);
+  }, [denom, safeNumer, viewMode]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -187,17 +153,6 @@ export default function MathsScene({ lang }: { lang: ExploreLang }) {
     scene.add(group);
     groupRef.current = group;
 
-    let disposePizza: (() => void) | null = null;
-    let cancelled = false;
-    loadNormalizedGLB("/models/maths_pizza_slice.glb", { targetSize: 2.35, groundOnY: true, envMapIntensity: 1.25 })
-      .then(({ group: glbGroup, dispose }) => {
-        if (cancelled) { dispose(); return; }
-        disposePizza = dispose;
-        pizzaTemplateRef.current = glbGroup;
-        setPizzaGlbReady(true);
-      })
-      .catch(() => { /* keep procedural 3D pizza fallback */ });
-
     let rafId = 0;
     let last = performance.now();
     const animate = (now: number) => {
@@ -221,11 +176,8 @@ export default function MathsScene({ lang }: { lang: ExploreLang }) {
     window.addEventListener("resize", onResize);
 
     return () => {
-      cancelled = true;
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
-      disposePizza?.();
-      pizzaTemplateRef.current = null;
       disposeEnv();
       controls.dispose();
       renderer.dispose();

@@ -9,7 +9,6 @@ import { createStarfield } from "./textures";
 import { createBrushedMetalBump } from "./pbrTextures";
 import { applyStudioEnvironment } from "./studioEnv";
 import { loadNormalizedGLB } from "./glbLoader";
-import { assetPath } from "@/lib/paths";
 
 type PartId = "capsule" | "second" | "first" | "fins" | "engines" | "tower";
 
@@ -130,23 +129,25 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
   const [launched, setLaunched] = useState(false);
   const [altitude, setAltitude] = useState(0);
   const [noVoiceWarn, setNoVoiceWarn] = useState(false);
-  const [inspectCapsule, setInspectCapsule] = useState(false);
-  const simRef = useRef({ launched: false, y: 0, vy: 0, separated: false, inspectCapsule: false });
+  const [craft, setCraft] = useState<"saturnv" | "lunar" | "shuttle">("saturnv");
+  const simRef = useRef({ launched: false, y: 0, vy: 0, separated: false, craft: "saturnv" as "saturnv" | "lunar" | "shuttle" });
   const rocketRef = useRef<THREE.Group | null>(null);
   const towerRef = useRef<THREE.Group | null>(null);
-  const capsuleInspectRef = useRef<THREE.Group | null>(null);
+  const lunarRef = useRef<THREE.Group | null>(null);
+  const shuttleRef = useRef<THREE.Group | null>(null);
 
   useEffect(() => {
-    simRef.current.inspectCapsule = inspectCapsule;
-    if (rocketRef.current) rocketRef.current.visible = !inspectCapsule;
-    if (towerRef.current) towerRef.current.visible = !inspectCapsule;
-    if (capsuleInspectRef.current) capsuleInspectRef.current.visible = inspectCapsule;
-  }, [inspectCapsule]);
+    simRef.current.craft = craft;
+    if (rocketRef.current) rocketRef.current.visible = craft === "saturnv";
+    if (towerRef.current) towerRef.current.visible = craft === "saturnv";
+    if (lunarRef.current) lunarRef.current.visible = craft === "lunar";
+    if (shuttleRef.current) shuttleRef.current.visible = craft === "shuttle";
+  }, [craft]);
 
   const reset = () => {
-    simRef.current = { launched: false, y: 0, vy: 0, separated: false, inspectCapsule: false };
+    simRef.current = { launched: false, y: 0, vy: 0, separated: false, craft: "saturnv" };
     setLaunched(false);
-    setInspectCapsule(false);
+    setCraft("saturnv");
     setAltitude(0);
     setNoVoiceWarn(false);
   };
@@ -224,50 +225,45 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
     scene.add(rocket);
     rocketRef.current = rocket;
 
-    // Standalone 3D Crew Capsule Inspector (Nano Banana -> 3D GLB)
-    const capsuleInspect = new THREE.Group();
-    capsuleInspect.visible = false;
-    capsuleInspect.position.y = 3.2;
-    scene.add(capsuleInspect);
-    capsuleInspectRef.current = capsuleInspect;
+    // Official NASA Apollo Lunar Module & Space Shuttle 3D GLB Models (NASA Public Domain)
+    const lunarGroup = new THREE.Group();
+    lunarGroup.visible = false;
+    lunarGroup.position.y = 3.2;
+    scene.add(lunarGroup);
+    lunarRef.current = lunarGroup;
+
+    const shuttleGroup = new THREE.Group();
+    shuttleGroup.visible = false;
+    shuttleGroup.position.y = 3.2;
+    scene.add(shuttleGroup);
+    shuttleRef.current = shuttleGroup;
 
     const disposers: (() => void)[] = [];
     let cancelled = false;
-    loadNormalizedGLB("/models/opensource/SaturnV.glb", { targetSize: 8.6, groundOnY: true, envMapIntensity: 1.35 })
+    loadNormalizedGLB("/models/opensource/SaturnV.glb", { renderer, targetSize: 8.6, groundOnY: true, envMapIntensity: 1.35 })
       .then(({ group, dispose }) => {
-        if (cancelled) {
-          dispose();
-          return;
-        }
+        if (cancelled) { dispose(); return; }
         disposers.push(dispose);
         group.position.y = 0.15;
         rocket.add(group);
       })
-      .catch(() => {
-        const fb = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.68, 0.78, 6.8, 32),
-          new THREE.MeshStandardMaterial({ color: "#e6ecf2", roughness: 0.32, metalness: 0.45, bumpMap: brushed }),
-        );
-        fb.position.y = 3.5;
-        rocket.add(fb);
-      });
+      .catch(() => { /* keep pad visible */ });
 
-    loadNormalizedGLB("/models/rocket_capsule.glb", { targetSize: 4.8, envMapIntensity: 1.4 })
+    loadNormalizedGLB("/models/opensource/ApolloLunarModule.glb", { renderer, targetSize: 5.6, envMapIntensity: 1.4 })
       .then(({ group, dispose }) => {
-        if (cancelled) {
-          dispose();
-          return;
-        }
+        if (cancelled) { dispose(); return; }
         disposers.push(dispose);
-        capsuleInspect.add(group);
+        lunarGroup.add(group);
       })
-      .catch(() => {
-        const fbCap = new THREE.Mesh(
-          new THREE.ConeGeometry(1.5, 2.6, 36),
-          new THREE.MeshStandardMaterial({ color: "#e2e8f0", roughness: 0.3, metalness: 0.35 }),
-        );
-        capsuleInspect.add(fbCap);
-      });
+      .catch(() => { /* ignore */ });
+
+    loadNormalizedGLB("/models/opensource/SpaceShuttle.glb", { renderer, targetSize: 6.4, envMapIntensity: 1.4 })
+      .then(({ group, dispose }) => {
+        if (cancelled) { dispose(); return; }
+        disposers.push(dispose);
+        shuttleGroup.add(group);
+      })
+      .catch(() => { /* ignore */ });
 
     // Multi-layered Volumetric Exhaust Flame + Glow Core
     const flameGroup = new THREE.Group();
@@ -299,8 +295,10 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
       last = now;
       const s = simRef.current;
 
-      if (s.inspectCapsule) {
-        capsuleInspect.rotation.y += dt * 0.45;
+      if (s.craft === "lunar") {
+        lunarGroup.rotation.y += dt * 0.38;
+      } else if (s.craft === "shuttle") {
+        shuttleGroup.rotation.y += dt * 0.38;
       } else if (s.launched) {
         s.vy = Math.min(s.vy + dt * 5.2, 16);
         s.y += s.vy * dt;
@@ -359,37 +357,37 @@ export default function RocketScene({ lang }: { lang: ExploreLang }) {
     <div className="relative w-full h-full overflow-hidden">
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
-      <aside className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 w-[235px] sm:w-[270px] glass rounded-3xl p-4 bg-[#0f163b]/90 border border-white/20 text-white space-y-2.5">
+      <aside className="absolute right-3 top-3 sm:right-4 sm:top-4 z-20 w-[245px] sm:w-[280px] glass rounded-3xl p-4 bg-[#0f163b]/90 border border-white/20 text-white space-y-2.5">
+        <div className="flex rounded-full bg-white/10 p-0.5 text-[10px] font-bold">
+          <button
+            onClick={() => setCraft("saturnv")}
+            className={`flex-1 rounded-full py-1 transition ${craft === "saturnv" ? "bg-[#f6c959] text-[#0b1230]" : "text-white/75"}`}
+          >
+            🚀 Saturn V
+          </button>
+          <button
+            onClick={() => setCraft("lunar")}
+            className={`flex-1 rounded-full py-1 transition ${craft === "lunar" ? "bg-[#f6c959] text-[#0b1230]" : "text-white/75"}`}
+          >
+            🌕 Lunar
+          </button>
+          <button
+            onClick={() => setCraft("shuttle")}
+            className={`flex-1 rounded-full py-1 transition ${craft === "shuttle" ? "bg-[#f6c959] text-[#0b1230]" : "text-white/75"}`}
+          >
+            🛸 Shuttle
+          </button>
+        </div>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="text-2xl" aria-hidden>{info.emoji}</span>
             <h2 className={`text-base font-bold ${cls(L(info.name, lang))}`}>{L(info.name, lang)}</h2>
           </div>
-          {launched && <span className="text-xs font-bold text-[#f6c959]">{altitude} km</span>}
+          {launched && craft === "saturnv" && <span className="text-xs font-bold text-[#f6c959]">{altitude} km</span>}
         </div>
         <p className={`text-xs sm:text-sm text-white/85 leading-snug ${cls(L(info.desc, lang))}`}>
           {L(info.desc, lang)}
         </p>
-        {selected === "capsule" && (
-          <div className="space-y-1.5">
-            <div className="rounded-2xl overflow-hidden bg-white p-1 border border-white/15">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={assetPath("/renders/rocket_capsule.jpg")}
-                alt="Photorealistic Crew Capsule"
-                className="w-full h-24 object-contain"
-              />
-            </div>
-            <button
-              onClick={() => setInspectCapsule((v) => !v)}
-              className="w-full rounded-xl py-1.5 bg-white/15 hover:bg-white/25 text-xs font-semibold"
-            >
-              {inspectCapsule
-                ? lang === "bn" ? "🚀 পুরো রকেট দেখো" : "🚀 Back to Saturn V"
-                : lang === "bn" ? "🔍 ৩ডি ক্যাপসুল দেখো" : "🔍 Inspect 3D Capsule"}
-            </button>
-          </div>
-        )}
         <div className="flex gap-2">
           <button
             onClick={() => {

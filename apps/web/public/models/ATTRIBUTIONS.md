@@ -1,27 +1,33 @@
 # 3D Models & Textures Attributions
 
-All bundled 3D models and planetary textures in Shishu are free, open-source, or public domain, bundled locally for 100% offline PWA & Android APK operation.
+All bundled 3D models and planetary textures in Shishu are studio-grade, open-source, or public-domain assets bundled locally for 100% offline PWA & Android APK operation (with offline Draco, Meshopt, and Basis/KTX2 decoding).
 
-## Open-Source & Public Domain 3D Models (`public/models/opensource/`)
-- **`SaturnV.glb`** — NASA 3D Resources (`nasa/NASA-3D-Resources`). License: Public Domain (NASA Media Usage Guidelines).
-- **`2CylinderEngine.glb`** — Khronos Group glTF Sample Models (`KhronosGroup/glTF-Sample-Models`). License: CC-BY 4.0.
-- **`GearboxAssy.glb`** — Khronos Group glTF Sample Models (`KhronosGroup/glTF-Sample-Models`). License: CC-BY 4.0.
-- **`CesiumMilkTruck.glb`** — Khronos Group / Analytical Graphics glTF Sample Models. License: CC-BY 4.0.
-- **`ferrari.glb`** — Three.js official examples (`mrdoob/three.js`). License: MIT.
+## Automotive & Mechanical Engines (NVIDIA SimReady, CC-BY 4.0)
+Original author: **NVIDIA SimReady** (`nvidia/simready-assets`), web-optimized via `codepawl/simready-glb`. License: **CC-BY 4.0**.
+- **`NVIDIA_V8_Engine.glb`** — Complete V8 automotive engine assembly (`EngineScene.tsx`)
+- **`NVIDIA_EV_Motor.glb`** — Electric vehicle drive motor (`EngineScene.tsx`)
+- **`NVIDIA_Piston.glb`** — Engine piston & connecting rod (`EngineScene.tsx`)
+- **`NVIDIA_Crankshaft.glb`** — Forged steel crankshaft (`EngineScene.tsx`)
+- **`NVIDIA_SparkPlug.glb`** — Ceramic & steel spark plug (`EngineScene.tsx`)
+- **`NVIDIA_ManualTransmission.glb`** — Automotive manual transmission (`GearsScene.tsx`)
 
-## Nano Banana → Image-to-3D Generated Models (`public/models/`, `public/renders/`, `assets-src/renders/`)
-All 11 high-resolution Nano Banana studio renders were reconstructed into textured/vertex-colored 3D `.glb` meshes via InstantMesh (Apache 2.0) and TripoSR (MIT) and wired directly into Shishu's 3D labs:
-- **`biology_mitochondria.glb`** (73.8k faces) — `BiologyScene.tsx`
-- **`biology_chloroplast.glb`** (85.7k faces) — `BiologyScene.tsx`
-- **`biology_nucleus.glb`** (200.1k faces) — `BiologyScene.tsx`
-- **`car_sedan.glb`** (48.1k faces) — `CarBuilderScene.tsx`
-- **`car_suv.glb`** (58.6k faces) — `CarBuilderScene.tsx`
-- **`car_pickup.glb`** (55.0k faces) — `CarBuilderScene.tsx`
-- **`rocket_capsule.glb`** (62.7k faces) — `RocketScene.tsx`
-- **`engine_piston.glb`** (122.1k faces) — `EngineScene.tsx`
-- **`engine_sparkplug.glb`** (19.8k faces) — `EngineScene.tsx`
-- **`physics_bob.glb`** (47.1k faces) — `PhysicsScene.tsx`
-- **`maths_pizza_slice.glb`** (46.8k faces) — `MathsScene.tsx`
+## Vehicles (`CarBuilderScene.tsx`)
+- **`ferrari.glb`** — Ferrari 458 Italia from Three.js official examples (`mrdoob/three.js`). License: **MIT**.
+- **`bmw-320i.glb`** — BMW 320i by `rifdanzz` via `pedrosoandre/carros` (Sketchfab). License: **CC Attribution (CC-BY)**.
+- **`audi-q3.glb`** — Audi Q3 by `3DCars4U` via `pedrosoandre/carros` (Sketchfab). License: **CC Attribution (CC-BY)**.
+- **`chevrolet-silverado.glb`** — Chevrolet Silverado by `Ddiaz Design` via `pedrosoandre/carros` (Sketchfab). License: **CC Attribution (CC-BY)**.
+
+## Engineering CAD Assemblies (Khronos Group, CC-BY 4.0)
+- **`2CylinderEngine.glb`** — Khronos Group glTF Sample Models (`EngineScene.tsx`). License: **CC-BY 4.0**.
+- **`GearboxAssy.glb`** — Khronos Group glTF Sample Models (`GearsScene.tsx`). License: **CC-BY 4.0**.
+
+## Spacecraft (NASA, Public Domain)
+- **`SaturnV.glb`** — NASA 3D Resources (`nasa/NASA-3D-Resources`). License: **NASA Public Domain**.
+- **`ApolloLunarModule.glb`** — NASA 3D Resources via `codepawl/nasa-3d-glb`. License: **NASA Public Domain**.
+- **`SpaceShuttle.glb`** — NASA 3D Resources via `codepawl/nasa-3d-glb`. License: **NASA Public Domain**.
+
+## Biology (`BiologyScene.tsx`)
+- **`PlantCell.glb`** — Scientific Plant Cell with 10 named organelles (`cell-wall`, `cell-membrane`, `vacuole`, `nucleus`, `nucleolus`, `chloroplasts`, `grana`, `mitochondria`, `golgi`, `plasmodesmata`) from `researchbyayan/BioEZ-assets`. License: **MIT**.
 
 ## Planetary Textures (`public/textures/`)
 - Earth (2K color, normal, specular, 1K clouds) & Moon (1K color, 1K bump): NASA Visible Earth / JPL / Three.js examples (Public Domain / MIT).
