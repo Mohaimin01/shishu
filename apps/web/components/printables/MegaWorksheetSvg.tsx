@@ -25,6 +25,12 @@ import {
   type MegaWordSearchTheme,
   type WorksheetEntry,
 } from "@/lib/worksheetLibrary";
+import {
+  renderCutBuildCraft,
+  renderCutBuildScene,
+  renderCutPatternTrain,
+  renderCutPictureSudoku,
+} from "@/components/printables/CutGlueWorksheets";
 
 export type MegaWorksheetSvgProps = {
   entry: WorksheetEntry;
@@ -908,81 +914,13 @@ export default function MegaWorksheetSvg({
         );
       }
       case "cut-shapes":
+        return renderCutBuildCraft({ entry, showAnswers, font });
       case "cut-animals":
+        return renderCutPictureSudoku({ entry, showAnswers, font });
       case "cut-size":
-      case "cut-pattern": {
-        const base = Number(entry.paramA ?? 1);
-        const shapePool = seededShuffle(PRESCHOOL_SHAPES_DATA, entry.seed).slice(0, 4);
-        const emojiPool = seededShuffle([...ANIMAL_EMOJIS, ...NATURE_EMOJIS], entry.seed).slice(0, 4);
-        const sizes = [26, 40, 56];
-        return (
-          <g>
-            {/* Top target glue board */}
-            {Array.from({ length: entry.subtype === "cut-size" ? 3 : 4 }, (_, i) => {
-              const isSize = entry.subtype === "cut-size";
-              const slotW = isSize ? 210 : 162;
-              const x = (isSize ? 68 : 56) + i * (slotW + 14);
-              const y = 224;
-              return (
-                <g key={i}>
-                  <rect x={x} y={y} width={slotW} height={240} rx="22" fill="#F8FAFC" stroke={entry.accent} strokeWidth="2.5" />
-                  <text x={x + slotW / 2} y={y + 38} textAnchor="middle" fontSize="20" fontWeight="800" fill={entry.accent} fontFamily={font}>
-                    {isSize ? ["S", "M", "L"][i] : `#${i + 1}`}
-                  </text>
-                  {entry.subtype === "cut-shapes" && (
-                    <ShapeGlyph shape={shapePool[i].id} cx={x + slotW / 2} cy={y + 136} r={46} fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="3" dash="6 5" />
-                  )}
-                  {entry.subtype === "cut-animals" && (
-                    <text x={x + slotW / 2} y={y + 158} textAnchor="middle" fontSize="72" opacity={showAnswers ? 1 : 0.25}>{emojiPool[i]}</text>
-                  )}
-                  {isSize && (
-                    <ShapeGlyph shape={shapePool[0].id} cx={x + slotW / 2} cy={y + 140} r={sizes[i]} fill={showAnswers ? "#EDE9FE" : "#FFFFFF"} stroke="#CBD5E1" strokeWidth="2.5" dash="6 4" />
-                  )}
-                  {entry.subtype === "cut-pattern" && (
-                    <ShapeGlyph
-                      shape={shapePool[i % 2].id}
-                      cx={x + slotW / 2}
-                      cy={y + 136}
-                      r={44}
-                      fill={i < 3 || showAnswers ? shapePool[i % 2].color : "#FFFFFF"}
-                      stroke={i < 3 ? "#334155" : entry.accent}
-                      strokeWidth="2.5"
-                      dash={i === 3 && !showAnswers ? "6 4" : undefined}
-                    />
-                  )}
-                </g>
-              );
-            })}
-            {/* Cut separator line */}
-            <line x1="48" y1="540" x2="746" y2="540" stroke="#64748B" strokeWidth="2.5" strokeDasharray="10 8" />
-            <text x="82" y="532" fontSize="26">✂️</text>
-            {/* Bottom cut-out pieces tray (shuffled) */}
-            {seededShuffle(Array.from({ length: entry.subtype === "cut-size" ? 3 : 4 }, (_, i) => i), entry.seed + 55).map((origIdx, pos) => {
-              const isSize = entry.subtype === "cut-size";
-              const w = isSize ? 190 : 150;
-              const x = (isSize ? 92 : 64) + pos * (w + 18);
-              const y = 602;
-              return (
-                <g key={pos}>
-                  <rect x={x} y={y} width={w} height={220} rx="22" fill="#FFFFFF" stroke="#475569" strokeWidth="3" strokeDasharray="10 7" />
-                  {entry.subtype === "cut-shapes" && (
-                    <ShapeGlyph shape={shapePool[origIdx].id} cx={x + w / 2} cy={y + 112} r={46} fill={shapePool[origIdx].color} stroke="#1F2937" strokeWidth={2.5} />
-                  )}
-                  {entry.subtype === "cut-animals" && (
-                    <text x={x + w / 2} y={y + 136} textAnchor="middle" fontSize="78">{emojiPool[origIdx]}</text>
-                  )}
-                  {isSize && (
-                    <ShapeGlyph shape={shapePool[0].id} cx={x + w / 2} cy={y + 114} r={sizes[origIdx]} fill={COLOR_POOL[base % COLOR_POOL.length].hex} stroke="#1F2937" strokeWidth="2.5" />
-                  )}
-                  {entry.subtype === "cut-pattern" && (
-                    <ShapeGlyph shape={shapePool[origIdx % 2].id} cx={x + w / 2} cy={y + 112} r={44} fill={shapePool[origIdx % 2].color} stroke="#1F2937" strokeWidth={2.5} />
-                  )}
-                </g>
-              );
-            })}
-          </g>
-        );
-      }
+        return renderCutBuildScene({ entry, showAnswers, font });
+      case "cut-pattern":
+        return renderCutPatternTrain({ entry, showAnswers, font });
       case "color-scene":
         return (
           <g>

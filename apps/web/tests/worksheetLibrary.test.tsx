@@ -77,6 +77,17 @@ describe("Mega Worksheet Library", () => {
       expect(container.querySelector("svg")?.getAttribute("viewBox")).toBe("0 0 794 1123");
       unmount();
     }
+
+    // Verify all 4 rich Cut & Glue assembly subtypes (Build-a-Craft, 4x4 Picture Sudoku, Build-a-Scene, Pattern Train)
+    for (const subtype of ["cut-shapes", "cut-animals", "cut-size", "cut-pattern"] as const) {
+      const sample = WORKSHEET_LIBRARY.find((w) => w.subtype === subtype)!;
+      const { container, unmount } = render(<MegaWorksheetSvg entry={sample} lang="en" showAnswers={false} />);
+      expect(container.querySelector("svg")).not.toBeNull();
+      unmount();
+      const ans = render(<MegaWorksheetSvg entry={sample} lang="en" showAnswers />);
+      expect(ans.container.querySelector("svg")).not.toBeNull();
+      ans.unmount();
+    }
   });
 
   it("supports browsing, filtering, previewing, and pack selection in PrintablesStudio", () => {
