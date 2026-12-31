@@ -1,10 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import HubHeader from "@/components/hub/HubHeader";
-import { chime, speak } from "@/lib/audio";
-import { VOCAB_CARDS, VOCAB_THEMES, type VocabTheme } from "@/lib/hubData";
+import LanguageDialogueLab from "@/components/hub/LanguageDialogueLab";
+import LanguageDiscoverLab from "@/components/hub/LanguageDiscoverLab";
+import LanguageEducatorCard from "@/components/hub/LanguageEducatorCard";
+import LanguageGamesLab from "@/components/hub/LanguageGamesLab";
+import LanguagePassportLab from "@/components/hub/LanguagePassportLab";
+import { chime, pop, speak } from "@/lib/audio";
 import {
   EXPLORE_LANGS,
   isRtl,
@@ -12,70 +16,198 @@ import {
   scriptClass,
   tHub,
   useHubLang,
+  type FullLocalized,
   type HubLang,
 } from "@/lib/hubI18n";
-import { useHubStore } from "@/lib/hubStore";
-
-type LangMode = "cards" | "match";
+import {
+  LANGUAGE_BADGES,
+  LANGUAGE_CARDS,
+  LANGUAGE_STAMPS,
+  LANGUAGE_THEMES,
+  type LanguageBadgeId,
+  type LanguageStampId,
+  type LanguageTab,
+  type LanguageThemeId,
+  type LanguageTier,
+} from "@/lib/languageData";
+import {
+  cleanSpokenText,
+  getCardsForTheme,
+  getDailyLanguageSpark,
+} from "@/lib/languageEngine";
+import { tLang } from "@/lib/languageI18n";
+import {
+  DEFAULT_SYNCED_LANGUAGE,
+  useLanguageStore,
+  type LanguageStoreData,
+} from "@/lib/languageStore";
+import { WORKSHEET_CATEGORY_MAP } from "@/lib/worksheetLibrary";
+import { useSettings } from "@/store";
 
 export default function LanguageStudio() {
   const [lang, setLang] = useHubLang();
-  const [targetLang, setTargetLang] = useState<HubLang>("bn");
-  const [theme, setTheme] = useState<VocabTheme | "all">("all");
-  const [mode, setMode] = useState<LangMode>("cards");
-  const [quizIdx, setQuizIdx] = useState(0);
-  const [quizStatus, setQuizStatus] = useState<"idle" | "correct" | "retry">("idle");
+  const [tab, setTab] = useState<LanguageTab>("discover");
+  const [theme, setTheme] = useState<LanguageThemeId | "all">("all");
+  const [selectedCardId, setSelectedCardId] = useState<string>("v-hello");
+  const [langState, setLangState] = useState<LanguageStoreData>(
+    DEFAULT_SYNCED_LANGUAGE,
+  );
+  const [dayKey, setDayKey] = useState<string>("2026-01-01");
+  const [nowMs, setNowMs] = useState<number>(0);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
+  const [unlockToast, setUnlockToast] = useState<{
+    emoji: string;
+    label: FullLocalized;
+  } | null>(null);
+  const hydratedRef = useRef(false);
+  const prevUnlockedRef = useRef<{
+    badges: LanguageBadgeId[];
+    stamps: LanguageStampId[];
+  } | null>(null);
 
-  const completeActivity = useHubStore((s) => s.completeActivity);
-  const recordQuizCorrect = useHubStore((s) => s.recordQuizCorrect);
-  const resetStreak = useHubStore((s) => s.resetStreak);
-  const completedIds = useHubStore((s) => s.completedIds);
+  // Hydration-safe store, clock, and settings synchronization (zero mount-time writes)
+  useEffect(() => {
+    setDayKey(new Date().toISOString().slice(0, 10));
+    setNowMs(Date.now());
 
-  const activeTarget: HubLang = targetLang === lang ? (lang === "en" ? "bn" : "en") : targetLang;
+    const syncLanguage = () => {
+      const st = useLanguageStore.getState();
 
-  const cards = useMemo(
-    () => (theme === "all" ? VOCAB_CARDS : VOCAB_CARDS.filter((c) => c.theme === theme)),
-    [theme],
+      if (!hydratedRef.current) {
+        hydratedRef.current = true;
+        prevUnlockedRef.current = {
+          badges: st.unlockedBadges,
+          stamps: st.unlockedStamps,
+        };
+      } else if (prevUnlockedRef.current) {
+        const prev = prevUnlockedRef.current;
+        const newBadgeId = st.unlockedBadges.find((id) => !prev.badges.includes(id));
+        const newStampId = st.unlockedStamps.find((id) => !prev.stamps.includes(id));
+
+        if (newBadgeId) {
+          const spec = LANGUAGE_BADGES.find((b) => b.id === newBadgeId);
+          if (spec) {
+            setUnlockToast({ emoji: spec.emoji, label: spec.title });
+          }
+        } else if (newStampId) {
+          const spec = LANGUAGE_STAMPS.find((s) => s.id === newStampId);
+          if (spec) {
+            setUnlockToast({ emoji: spec.emoji, label: spec.label });
+          }
+        }
+
+        prevUnlockedRef.current = {
+          badges: st.unlockedBadges,
+          stamps: st.unlockedStamps,
+        };
+      }
+
+      setLangState({
+        tier: st.tier,
+        targetLang: st.targetLang,
+        quietMode: st.quietMode,
+        practicedCardIds: st.practicedCardIds,
+        exploredTargetLangs: st.exploredTargetLangs,
+        quizSolvedCount: st.quizSolvedCount,
+        quizStreak: st.quizStreak,
+        bestQuizStreak: st.bestQuizStreak,
+        memoryGamesWon: st.memoryGamesWon,
+        bestMemoryCombo: st.bestMemoryCombo,
+        completedSentenceIds: st.completedSentenceIds,
+        completedMissionIds: st.completedMissionIds,
+        reviewCount: st.reviewCount,
+        wordMastery: st.wordMastery,
+        unlockedBadges: st.unlockedBadges,
+        unlockedStamps: st.unlockedStamps,
+      });
+    };
+
+    const syncSound = () => {
+      setSoundEnabled(useSettings.getState().sound !== false);
+    };
+
+    syncLanguage();
+    syncSound();
+
+    const unsubLanguage = useLanguageStore.subscribe(syncLanguage);
+    const unsubSettings = useSettings.subscribe(syncSound);
+    return () => {
+      unsubLanguage();
+      unsubSettings();
+    };
+  }, []);
+
+  const activeTarget: HubLang =
+    langState.targetLang === lang
+      ? lang === "en"
+        ? "bn"
+        : "en"
+      : langState.targetLang;
+
+  const safeSpeak = useCallback(
+    (text: string, target: HubLang = activeTarget, rate = 0.9): boolean => {
+      if (useSettings.getState().sound === false || langState.quietMode) {
+        return false;
+      }
+      const cleaned = cleanSpokenText(text);
+      if (!cleaned) return false;
+      return speak(cleaned, target, rate);
+    },
+    [activeTarget, langState.quietMode],
   );
 
-  const currentCard = cards[quizIdx % cards.length] ?? VOCAB_CARDS[0];
+  const safeChime = useCallback(
+    (success: boolean) => {
+      if (useSettings.getState().sound === false || langState.quietMode) return;
+      chime(success);
+    },
+    [langState.quietMode],
+  );
 
-  const quizOptions = useMemo(() => {
-    const pool = cards.length >= 4 ? cards : VOCAB_CARDS;
-    const baseIdx = pool.findIndex((c) => c.id === currentCard.id);
-    const start = baseIdx >= 0 ? baseIdx : 0;
-    const picks = [currentCard];
-    for (let step = 1; step < pool.length && picks.length < 4; step++) {
-      const candidate = pool[(start + step * 3) % pool.length];
-      if (!picks.some((p) => p.id === candidate.id)) picks.push(candidate);
-    }
-    // Deterministic rotation so the correct answer moves across positions 0..3
-    const shift = quizIdx % picks.length;
-    return [...picks.slice(shift), ...picks.slice(0, shift)];
-  }, [cards, currentCard, quizIdx]);
+  const safePop = useCallback(() => {
+    if (useSettings.getState().sound === false || langState.quietMode) return;
+    pop();
+  }, [langState.quietMode]);
 
-  const handleHearCard = (cardId: string, text: string) => {
-    speak(text, activeTarget);
-    completeActivity("languages", `${activeTarget}-${cardId}`, 1);
+  const cards = useMemo(() => getCardsForTheme(theme), [theme]);
+  const dailySpark = getDailyLanguageSpark(dayKey);
+
+  const tierOptions: {
+    tier: LanguageTier;
+    emoji: string;
+    key: "tier1Title" | "tier2Title" | "tier3Title";
+  }[] = [
+    { tier: 1, emoji: "🌱", key: "tier1Title" },
+    { tier: 2, emoji: "🧭", key: "tier2Title" },
+    { tier: 3, emoji: "🌍", key: "tier3Title" },
+  ];
+
+  const tabOptions: {
+    id: LanguageTab;
+    key: "tabDiscover" | "tabPlay" | "tabBuild" | "tabPassport";
+    emoji: string;
+  }[] = [
+    { id: "discover", key: "tabDiscover", emoji: "🔍" },
+    { id: "play", key: "tabPlay", emoji: "🎮" },
+    { id: "build", key: "tabBuild", emoji: "🧩" },
+    { id: "passport", key: "tabPassport", emoji: "🛂" },
+  ];
+
+  const switchTab = useCallback((nextTab: LanguageTab) => {
+    setNowMs(Date.now());
+    setTab(nextTab);
+  }, []);
+
+  const handleTryDailySpark = () => {
+    safePop();
+    setTheme("all");
+    setSelectedCardId(dailySpark.focusCardId);
+    switchTab(dailySpark.suggestedTab);
   };
 
-  const handleQuizPick = (pickedId: string) => {
-    if (pickedId === currentCard.id) {
-      setQuizStatus("correct");
-      chime(true);
-      recordQuizCorrect("languages");
-      completeActivity("languages", `match-${activeTarget}-${currentCard.id}`, 2);
-    } else {
-      setQuizStatus("retry");
-      chime(false);
-      resetStreak();
-    }
-  };
-
-  const nextQuiz = () => {
-    setQuizIdx((i) => (i + 1) % cards.length);
-    setQuizStatus("idle");
-  };
+  const englishPrintLabel = `${L(WORKSHEET_CATEGORY_MAP["english-alphabet"].label, lang)} · 130`;
+  const banglaPrintLabel = `${L(WORKSHEET_CATEGORY_MAP["bangla-script"].label, lang)} · 80`;
+  const arabicPrintLabel = `${L(WORKSHEET_CATEGORY_MAP["arabic-script"].label, lang)} · 80`;
 
   return (
     <main dir={isRtl(lang) ? "rtl" : "ltr"} className="min-h-screen px-4 sm:px-6 pb-16">
@@ -88,217 +220,355 @@ export default function LanguageStudio() {
       />
 
       <div className="max-w-5xl mx-auto space-y-5">
-        {/* Controls bar */}
-        <section className="card flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <label className="flex items-center gap-2 text-sm font-semibold">
-              <span className="text-muted">{tHub("targetLang", lang)}:</span>
-              <select
-                value={activeTarget}
-                onChange={(e) => setTargetLang(e.target.value as HubLang)}
-                aria-label={tHub("targetLang", lang)}
-                className="min-h-[40px] rounded-xl bg-bg px-3 ring-1 ring-text/15 font-semibold"
-              >
-                {EXPLORE_LANGS.filter((l) => l.code !== lang).map((l) => (
-                  <option key={l.code} value={l.code}>
-                    {l.flag} {l.native}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => setMode("cards")}
-                aria-pressed={mode === "cards"}
-                className={`px-4 min-h-[40px] rounded-xl text-sm font-semibold ${
-                  mode === "cards" ? "bg-primary text-white" : "bg-bg text-text ring-1 ring-text/10"
-                }`}
-              >
-                🗂️ {tHub("flashcards", lang)}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMode("match");
-                  setQuizStatus("idle");
-                }}
-                aria-pressed={mode === "match"}
-                className={`px-4 min-h-[40px] rounded-xl text-sm font-semibold ${
-                  mode === "match" ? "bg-primary text-white" : "bg-bg text-text ring-1 ring-text/10"
-                }`}
-              >
-                🎯 {tHub("listenAndMatch", lang)}
-              </button>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/words"
-              className="px-3.5 min-h-[38px] rounded-xl bg-[#EFFAF7] text-[#1E6F63] ring-1 ring-[#2A9D8F]/30 text-xs sm:text-sm font-semibold inline-flex items-center"
-            >
-              {tHub("openWordRows", lang)}
-            </Link>
-            <Link
-              href="/learn"
-              className="px-3.5 min-h-[38px] rounded-xl bg-bg text-text ring-1 ring-text/15 text-xs sm:text-sm font-semibold inline-flex items-center"
-            >
-              {tHub("openLetterPlay", lang)}
-            </Link>
-          </div>
-        </section>
-
-        {/* Theme filter pills */}
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setTheme("all");
-              setQuizIdx(0);
-              setQuizStatus("idle");
-            }}
-            className={`px-3.5 min-h-[38px] rounded-full text-xs sm:text-sm font-semibold ${
-              theme === "all" ? "bg-[#2A9D8F] text-white" : "bg-surface text-text ring-1 ring-text/10"
-            }`}
-          >
-            {tHub("all", lang)} ({VOCAB_CARDS.length})
-          </button>
-          {VOCAB_THEMES.map((th) => (
-            <button
-              key={th.id}
-              type="button"
-              onClick={() => {
-                setTheme(th.id);
-                setQuizIdx(0);
-                setQuizStatus("idle");
-              }}
-              className={`px-3.5 min-h-[38px] rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 ${
-                theme === th.id ? "bg-[#2A9D8F] text-white" : "bg-surface text-text ring-1 ring-text/10"
-              }`}
-            >
-              <span aria-hidden>{th.emoji}</span>
-              <span className={scriptClass(L(th.label, lang))}>{L(th.label, lang)}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* Mode 1: Vocabulary Cards */}
-        {mode === "cards" && (
-          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            {cards.map((card) => {
-              const targetWord = L(card.words, activeTarget);
-              const nativeWord = L(card.words, lang);
-              const done = completedIds.includes(`languages:${activeTarget}-${card.id}`);
-              return (
-                <div
-                  key={card.id}
-                  className="card p-4 flex items-center justify-between gap-3 ring-1 ring-text/10 hover:shadow-md transition duration-gentle"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span aria-hidden className="text-3xl shrink-0">
-                      {card.emoji}
-                    </span>
-                    <div className="min-w-0">
-                      <p
-                        dir={isRtl(activeTarget) ? "rtl" : "ltr"}
-                        className={`text-lg font-bold text-text truncate ${scriptClass(targetWord)}`}
-                      >
-                        {targetWord}
-                      </p>
-                      <p className={`text-xs text-muted truncate ${scriptClass(nativeWord)}`}>
-                        {nativeWord} {done ? "✓" : ""}
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleHearCard(card.id, targetWord)}
-                    aria-label={`${tHub("hear", lang)} ${targetWord}`}
-                    className="w-11 h-11 rounded-2xl bg-[#EFFAF7] text-[#1E6F63] ring-1 ring-[#2A9D8F]/30 flex items-center justify-center text-lg shrink-0 hover:bg-[#2A9D8F] hover:text-white active:scale-95 transition duration-gentle"
-                  >
-                    🔊
-                  </button>
-                </div>
-              );
-            })}
-          </section>
-        )}
-
-        {/* Mode 2: Listen & Match Quiz */}
-        {mode === "match" && (
-          <section className="card max-w-2xl space-y-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wide text-muted">
-                {tHub("listenAndMatch", lang)} · {(quizIdx % cards.length) + 1}/{cards.length}
-              </span>
-              <button
-                type="button"
-                onClick={() => speak(L(currentCard.words, activeTarget), activeTarget)}
-                className="px-4 min-h-[40px] rounded-xl bg-[#2A9D8F] text-white text-sm font-semibold inline-flex items-center gap-1.5"
-              >
-                🔊 {tHub("hear", lang)}
-              </button>
-            </div>
-
-            <div className="text-center py-4 bg-bg rounded-3xl">
-              <p
-                dir={isRtl(activeTarget) ? "rtl" : "ltr"}
-                className={`text-3xl font-bold text-text ${scriptClass(L(currentCard.words, activeTarget))}`}
-              >
-                {L(currentCard.words, activeTarget)}
+        {/* Daily Language Spark Banner */}
+        <section
+          aria-label={tLang("dailySparkLabel", lang)}
+          className="rounded-3xl bg-[#FFF9EB] border border-[#F4C430]/45 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3"
+        >
+          <div className="flex items-start sm:items-center gap-3 min-w-0">
+            <span aria-hidden className="text-2xl shrink-0">
+              {dailySpark.emoji}
+            </span>
+            <div className="min-w-0">
+              <p className={`text-xs font-bold uppercase tracking-wide text-[#7B5B00] ${scriptClass(tLang("dailySparkLabel", lang))}`}>
+                ✨ {tLang("dailySparkLabel", lang)} ·{" "}
+                <span className={scriptClass(L(dailySpark.title, lang))}>
+                  {L(dailySpark.title, lang)}
+                </span>
+              </p>
+              <p className={`text-sm font-medium text-text ${scriptClass(L(dailySpark.prompt, lang))}`}>
+                {L(dailySpark.prompt, lang)}
               </p>
             </div>
+          </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              {quizOptions.map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => handleQuizPick(opt.id)}
-                  className="rounded-2xl p-4 bg-surface ring-1 ring-text/15 hover:bg-bg active:scale-95 transition duration-gentle flex flex-col items-center gap-1.5 min-h-[96px] justify-center"
+          <button
+            type="button"
+            onClick={handleTryDailySpark}
+            className={`px-4 min-h-[44px] rounded-2xl bg-[#F4C430] text-[#2B2B2B] text-xs sm:text-sm font-bold hover:brightness-95 transition duration-gentle shrink-0 ${scriptClass(tLang("dailySparkTryBtn", lang))}`}
+          >
+            {tLang("dailySparkTryBtn", lang)} {isRtl(lang) ? "←" : "→"}
+          </button>
+        </section>
+
+        {/* Gentle Badge/Stamp Unlock Toast (post-hydration actions only) */}
+        {unlockToast && (
+          <div
+            role="status"
+            className="rounded-2xl bg-[#E8F3EE] border border-primary/35 px-4 py-3 flex items-center justify-between gap-3 shadow-sm"
+          >
+            <p className="text-sm font-bold text-primary-dark flex flex-wrap items-center gap-2">
+              <span aria-hidden className="text-xl">
+                {unlockToast.emoji}
+              </span>
+              <span className={scriptClass(L(unlockToast.label, lang))}>
+                {`${tHub("unlockedCelebrate", lang)} — ${L(unlockToast.label, lang)}`}
+              </span>
+            </p>
+            <button
+              type="button"
+              onClick={() => setUnlockToast(null)}
+              aria-label={tLang("educatorHide", lang)}
+              className="min-w-[44px] min-h-[44px] rounded-xl bg-surface ring-1 ring-text/15 text-sm font-bold text-text hover:bg-bg shrink-0"
+            >
+              ✕
+            </button>
+          </div>
+        )}
+
+        {/* Controls Bar: Target Language, Tiers, Quiet Mode, Classic Links */}
+        <section className="card p-3 sm:p-5 space-y-2.5 sm:space-y-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+              <label className="flex items-center gap-2 text-xs sm:text-sm font-semibold">
+                <span className={`text-muted ${scriptClass(tHub("targetLang", lang))}`}>
+                  {tHub("targetLang", lang)}:
+                </span>
+                <select
+                  value={activeTarget}
+                  onChange={(e) => {
+                    safePop();
+                    useLanguageStore.getState().setTargetLang(e.target.value as HubLang);
+                  }}
+                  aria-label={tHub("targetLang", lang)}
+                  className="min-h-[44px] rounded-xl bg-bg px-2.5 sm:px-3 ring-1 ring-text/15 font-semibold"
                 >
-                  <span aria-hidden className="text-3xl">
-                    {opt.emoji}
+                  {EXPLORE_LANGS.filter((l) => l.code !== lang).map((l) => (
+                    <option key={l.code} value={l.code}>
+                      {l.flag} {l.native}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <button
+                type="button"
+                aria-pressed={langState.quietMode}
+                onClick={() => {
+                  const nextQuiet = !langState.quietMode;
+                  useLanguageStore.getState().setQuietMode(nextQuiet);
+                }}
+                className={`px-3 sm:px-3.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 ring-1 transition duration-gentle ${
+                  langState.quietMode
+                    ? "bg-[#FFF9EB] text-[#7B5B00] ring-[#F4C430]/70"
+                    : "bg-bg text-text ring-text/15 hover:bg-surface"
+                }`}
+              >
+                <span aria-hidden>{langState.quietMode ? "🤫" : "🔊"}</span>
+                <span className={scriptClass(tLang("quietMode", lang))}>
+                  {tLang("quietMode", lang)}
+                </span>
+              </button>
+
+              {langState.quietMode && (
+                <span
+                  role="status"
+                  className={`px-3 py-1 rounded-full bg-[#FFF9EB] text-[#7B5B00] text-xs font-semibold ${scriptClass(tLang("quietModeHint", lang))}`}
+                >
+                  {tLang("quietModeHint", lang)}
+                </span>
+              )}
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 sm:gap-2">
+              <Link
+                href="/words"
+                className={`px-3 min-h-[44px] rounded-xl bg-[#EFFAF7] text-[#1E6F63] ring-1 ring-[#2A9D8F]/30 text-xs sm:text-sm font-semibold inline-flex items-center ${scriptClass(tHub("openWordRows", lang))}`}
+              >
+                {tHub("openWordRows", lang)}
+              </Link>
+              <Link
+                href="/learn"
+                className={`px-3 min-h-[44px] rounded-xl bg-bg text-text ring-1 ring-text/15 text-xs sm:text-sm font-semibold inline-flex items-center ${scriptClass(tHub("openLetterPlay", lang))}`}
+              >
+                {tHub("openLetterPlay", lang)}
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 pt-2 border-t border-text/10">
+            {/* 4 Navigation Tabs */}
+            <nav aria-label={tHub("languagesTitle", lang)} className="flex flex-wrap gap-1.5 sm:gap-2">
+              {tabOptions.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    safePop();
+                    switchTab(item.id);
+                  }}
+                  aria-pressed={tab === item.id}
+                  className={`px-3 sm:px-4 min-h-[44px] rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 sm:gap-2 transition duration-gentle ${
+                    tab === item.id
+                      ? "bg-primary text-white shadow-sm"
+                      : "bg-bg text-text ring-1 ring-text/10 hover:bg-surface"
+                  }`}
+                >
+                  <span aria-hidden>{item.emoji}</span>
+                  <span className={scriptClass(tLang(item.key, lang))}>
+                    {tLang(item.key, lang)}
                   </span>
-                  <span className={`text-sm font-bold text-text ${scriptClass(L(opt.words, lang))}`}>
-                    {L(opt.words, lang)}
+                </button>
+              ))}
+            </nav>
+
+            {/* 3-Tier Curriculum Selector */}
+            <div
+              role="group"
+              aria-label={tHub("tierLabel", lang)}
+              className="inline-flex flex-wrap rounded-2xl bg-bg p-1 ring-1 ring-text/10 gap-1"
+            >
+              {tierOptions.map((opt) => (
+                <button
+                  key={opt.tier}
+                  type="button"
+                  onClick={() => {
+                    safePop();
+                    useLanguageStore.getState().setTier(opt.tier);
+                  }}
+                  aria-pressed={langState.tier === opt.tier}
+                  className={`px-2.5 sm:px-3 min-h-[44px] rounded-xl text-xs font-semibold flex items-center gap-1.5 transition duration-gentle ${
+                    langState.tier === opt.tier
+                      ? "bg-primary text-white shadow-sm"
+                      : "text-muted hover:text-text"
+                  }`}
+                >
+                  <span aria-hidden>{opt.emoji}</span>
+                  <span className={scriptClass(tLang(opt.key, lang))}>
+                    {tLang(opt.key, lang)}
                   </span>
                 </button>
               ))}
             </div>
+          </div>
+        </section>
 
-            {quizStatus === "retry" && (
-              <p role="status" className="text-sm text-[#B36A2E] bg-[#FFF5E8] rounded-2xl px-4 py-2.5">
-                {tHub("tryAgain", lang)}
-              </p>
-            )}
-            {quizStatus === "correct" && (
-              <div role="status" className="flex flex-wrap items-center justify-between gap-3 bg-[#E8F3EE] rounded-2xl p-4">
-                <p className="text-sm font-bold text-primary-dark">🌟 {tHub("greatJob", lang)}</p>
-                <button
-                  type="button"
-                  onClick={nextQuiz}
-                  className="btn-primary min-h-[42px] px-5 text-sm"
-                >
-                  {tHub("next", lang)} →
-                </button>
-              </div>
-            )}
-          </section>
+        {/* Theme Filter Pills (shared across Discover & Play) */}
+        {(tab === "discover" || tab === "play") && (
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                safePop();
+                setTheme("all");
+              }}
+              aria-pressed={theme === "all"}
+              className={`px-3.5 min-h-[44px] rounded-full text-xs sm:text-sm font-semibold ${
+                theme === "all"
+                  ? "bg-[#2A9D8F] text-white"
+                  : "bg-surface text-text ring-1 ring-text/10"
+              } ${scriptClass(tHub("all", lang))}`}
+            >
+              {tHub("all", lang)} ({LANGUAGE_CARDS.length})
+            </button>
+            {LANGUAGE_THEMES.map((th) => (
+              <button
+                key={th.id}
+                type="button"
+                onClick={() => {
+                  safePop();
+                  setTheme(th.id);
+                }}
+                aria-pressed={theme === th.id}
+                className={`px-3.5 min-h-[44px] rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 ${
+                  theme === th.id
+                    ? "bg-[#2A9D8F] text-white"
+                    : "bg-surface text-text ring-1 ring-text/10"
+                }`}
+              >
+                <span aria-hidden>{th.emoji}</span>
+                <span className={scriptClass(L(th.label, lang))}>
+                  {L(th.label, lang)}
+                </span>
+              </button>
+            ))}
+          </div>
         )}
 
+        {/* Tab 1: Discover & Concept Bridge */}
+        {tab === "discover" && (
+          <LanguageDiscoverLab
+            lang={lang}
+            activeTarget={activeTarget}
+            tier={langState.tier}
+            cards={cards}
+            selectedCardId={selectedCardId}
+            practicedCardIds={langState.practicedCardIds}
+            wordMastery={langState.wordMastery}
+            onSelectCard={setSelectedCardId}
+            onPracticeCard={(target, cardId) =>
+              useLanguageStore.getState().recordCardPracticed(target, cardId)
+            }
+            onSpeak={safeSpeak}
+          />
+        )}
+
+        {/* Tab 2: Sound & Memory Games */}
+        {tab === "play" && (
+          <LanguageGamesLab
+            lang={lang}
+            activeTarget={activeTarget}
+            tier={langState.tier}
+            theme={theme}
+            cards={cards}
+            quietMode={langState.quietMode}
+            soundEnabled={soundEnabled}
+            onSpeak={safeSpeak}
+            onChime={safeChime}
+            onPop={safePop}
+            onQuizOutcome={(target, cardId, correct, now) => {
+              const ts = Number.isFinite(now) && now > 0 ? now : Date.now();
+              setNowMs(ts);
+              useLanguageStore.getState().recordQuizOutcome(target, cardId, correct, ts);
+            }}
+            onMemoryWin={(target, moves, pairCount) =>
+              useLanguageStore.getState().recordMemoryWin(target, moves, pairCount)
+            }
+          />
+        )}
+
+        {/* Tab 3: Sentence Builder & Global Culture Quests */}
+        {tab === "build" && (
+          <LanguageDialogueLab
+            lang={lang}
+            activeTarget={activeTarget}
+            tier={langState.tier}
+            theme={theme}
+            quietMode={langState.quietMode}
+            soundEnabled={soundEnabled}
+            completedSentenceIds={langState.completedSentenceIds}
+            completedMissionIds={langState.completedMissionIds}
+            onSpeak={safeSpeak}
+            onChime={safeChime}
+            onPop={safePop}
+            onSentenceSolved={(target, sentenceId) =>
+              useLanguageStore.getState().recordSentenceSolved(target, sentenceId)
+            }
+            onMissionSolved={(missionId) =>
+              useLanguageStore.getState().recordMissionSolved(missionId)
+            }
+          />
+        )}
+
+        {/* Tab 4: Language Passport & Gentle Spaced Review */}
+        {tab === "passport" && (
+          <LanguagePassportLab
+            lang={lang}
+            activeTarget={activeTarget}
+            nowMs={nowMs}
+            practicedCardIds={langState.practicedCardIds}
+            wordMastery={langState.wordMastery}
+            unlockedStamps={langState.unlockedStamps}
+            unlockedBadges={langState.unlockedBadges}
+            onSpeak={safeSpeak}
+            onChime={safeChime}
+            onPop={safePop}
+            onGentleReview={(target, cardId, remembered, now) => {
+              const ts = Number.isFinite(now) && now > 0 ? now : Date.now();
+              setNowMs(ts);
+              useLanguageStore.getState().recordGentleReview(target, cardId, remembered, ts);
+            }}
+          />
+        )}
+
+        {/* Collapsible School & Family Standards Guide */}
+        <LanguageEducatorCard lang={lang} activeTab={tab} />
+
+        {/* Localized Printable Script & Word Search Footer */}
         <section className="rounded-2xl bg-[#EFFAF7] border border-[#2A9D8F]/25 p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-bold text-text">🖨 Printable Script &amp; Word Search Packs (410 sheets)</p>
-            <p className="text-xs text-muted">English A–Z (130), Bangla full alphabet (80), Arabic 28 letters (80), Word Search (120).</p>
+            <p className={`text-sm font-bold text-text ${scriptClass(tLang("printablesTitle", lang))}`}>
+              🖨 {tLang("printablesTitle", lang)}
+            </p>
+            <p className={`text-xs text-muted ${scriptClass(tLang("printablesDesc", lang))}`}>
+              {tLang("printablesDesc", lang)}
+            </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Link href="/printables?cat=english-alphabet" className="rounded-full px-3 h-9 bg-surface border border-text/15 text-xs font-bold inline-flex items-center hover:bg-bg">English 130</Link>
-            <Link href="/printables?cat=bangla-script" className="rounded-full px-3 h-9 bg-surface border border-text/15 text-xs font-bold inline-flex items-center hover:bg-bg">বাংলা 80</Link>
-            <Link href="/printables?cat=arabic-script" className="rounded-full px-3 h-9 bg-surface border border-text/15 text-xs font-bold inline-flex items-center hover:bg-bg">العربية 80</Link>
-            <Link href="/printables?cat=word-search" className="rounded-full px-3 h-9 bg-primary text-white text-xs font-bold inline-flex items-center hover:bg-primary-dark">Word Search 120 →</Link>
+            <Link
+              href="/printables?cat=english-alphabet"
+              className={`rounded-full px-3 min-h-[44px] bg-surface border border-text/15 text-xs font-bold inline-flex items-center hover:bg-bg ${scriptClass(englishPrintLabel)}`}
+            >
+              {englishPrintLabel}
+            </Link>
+            <Link
+              href="/printables?cat=bangla-script"
+              className={`rounded-full px-3 min-h-[44px] bg-surface border border-text/15 text-xs font-bold inline-flex items-center hover:bg-bg ${scriptClass(banglaPrintLabel)}`}
+            >
+              {banglaPrintLabel}
+            </Link>
+            <Link
+              href="/printables?cat=arabic-script"
+              className={`rounded-full px-3 min-h-[44px] bg-surface border border-text/15 text-xs font-bold inline-flex items-center hover:bg-bg ${scriptClass(arabicPrintLabel)}`}
+            >
+              {arabicPrintLabel}
+            </Link>
+            <Link
+              href="/printables?cat=word-search"
+              className={`rounded-full px-3 min-h-[44px] bg-primary text-white text-xs font-bold inline-flex items-center hover:bg-primary-dark ${scriptClass(tLang("printablesWordSearch", lang))}`}
+            >
+              {tLang("printablesWordSearch", lang)}
+            </Link>
           </div>
         </section>
       </div>
