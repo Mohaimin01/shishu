@@ -29,6 +29,7 @@ import { useSettings } from "@/store";
 import { useGarden } from "@/lib/gardenStore";
 import { useGamify } from "@/lib/gamify";
 import { useHubStore } from "@/lib/hubStore";
+import { useBusinessStore } from "@/lib/businessStore";
 import { pickBestVoice, speak } from "@/lib/audio";
 import { HUB_LANGS, HUB_UI, isRtl, tHub, type HubLang, type HubUiKey } from "@/lib/hubI18n";
 import Home from "@/app/page";
@@ -87,6 +88,7 @@ function resetStores() {
     bestStreak: 0,
     currentStreak: 0,
   });
+  useBusinessStore.getState().resetBusinessProfile();
 }
 
 beforeEach(() => {
@@ -381,6 +383,9 @@ describe("Subject Studios & Printable Resources", () => {
     expect(screen.getByText(tHub("profit", "en"))).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: new RegExp(tHub("tabCoins", "en")) }));
+    expect(screen.getByRole("button", { name: "+1" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Dollars \(\$\)/i }));
     expect(screen.getByRole("button", { name: "+$1" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: new RegExp(tHub("tabSaving", "en")) }));

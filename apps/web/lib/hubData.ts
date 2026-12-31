@@ -1,6 +1,16 @@
 "use client";
 
 import type { HubLang, FullLocalized } from "@/lib/hubI18n";
+import {
+  BUSINESS_STANDS,
+  CURRENCY_MODES as BUSINESS_CURRENCY_MODES,
+  ETHICAL_SCENARIOS,
+  NEEDS_WANTS_ITEMS,
+  SAVING_GOALS,
+  type EthicalScenario,
+  type NeedsWantsItem,
+  type SavingGoal,
+} from "@/lib/businessData";
 
 // ---------- 1. PRESCHOOL FOUNDATIONS ----------
 
@@ -348,28 +358,16 @@ export type ShopStandSpec = {
   tip: FullLocalized;
 };
 
-export const SHOP_STANDS: ShopStandSpec[] = [
-  {
-    id: "lemonade",
-    emoji: "🍋",
-    name: { en: "Fresh Lemonade Stand", bn: "তাজা লেবুর শরবতের দোকান", ar: "كشك عصير الليمون", hi: "ताज़ा नींबू पानी स्टॉल", ur: "تازہ لیموں پانی اسٹال", es: "Puesto de limonada", fr: "Stand de citronnade" },
-    unitCost: 2,
-    minPrice: 2,
-    maxPrice: 8,
-    defaultPrice: 4,
-    tip: { en: "A fair price brings happy neighbors and steady profit!", bn: "ন্যায্য দাম রাখলে বেশি ক্রেতা আসে ও লাভও ভালো হয়!", ar: "السعر العادل يجلب زبائن سعداء وربحاً مستمراً!", hi: "उचित कीमत से खुश ग्राहक और अच्छा मुनाफ़ा मिलता है!", ur: "مناسب قیمت سے خوش گاہک اور اچھا منافع ملتا ہے!", es: "¡Un precio justo atrae vecinos felices y ganancias!", fr: "Un prix juste attire les voisins et assure un bon bénéfice !" },
-  },
-  {
-    id: "mango",
-    emoji: "🥭",
-    name: { en: "Mango Smoothie Bar", bn: "আমের শরবতের দোকান", ar: "ركن عصير المانجو", hi: "आम लस्सी बार", ur: "آم اسموتھی بار", es: "Barra de mango", fr: "Bar à mangue" },
-    unitCost: 3,
-    minPrice: 3,
-    maxPrice: 10,
-    defaultPrice: 5,
-    tip: { en: "Fresh fruit costs a bit more, so price above cost to earn profit.", bn: "তাজা ফলের খরচ একটু বেশি, তাই খরচের চেয়ে বেশি দামে বিক্রি করো।", ar: "الفاكهة الطازجة تكلفتها أعلى، لذا بِع بسعر أعلى من التكلفة.", hi: "ताज़े फल की लागत ज़्यादा है, इसलिए लागत से ऊपर दाम रखें।", ur: "تازہ پھل کی لاگت زیادہ ہے، اس لیے لاگت سے زیادہ قیمت رکھیں۔", es: "La fruta fresca cuesta más; vende por encima del costo.", fr: "Les fruits frais coûtent plus cher, vends au-dessus du coût." },
-  },
-];
+export const SHOP_STANDS: ShopStandSpec[] = BUSINESS_STANDS.slice(0, 2).map((stand) => ({
+  id: stand.id,
+  emoji: stand.emoji,
+  name: stand.name,
+  unitCost: stand.baseCost,
+  minPrice: stand.minPrice,
+  maxPrice: stand.maxPrice,
+  defaultPrice: stand.sweetPrice,
+  tip: stand.tip,
+}));
 
 export type CoinDenom = { value: number; label: string };
 export type CurrencyMode = {
@@ -379,117 +377,24 @@ export type CurrencyMode = {
   coins: CoinDenom[];
 };
 
-export const CURRENCY_MODES: CurrencyMode[] = [
-  {
-    id: "usd",
-    symbol: "$",
-    name: { en: "Dollars ($)", bn: "ডলার ($)", ar: "دولار ($)", hi: "डॉलर ($)", ur: "ڈالر ($)", es: "Dólares ($)", fr: "Dollars ($)" },
-    coins: [
-      { value: 1, label: "$1" },
-      { value: 2, label: "$2" },
-      { value: 5, label: "$5" },
-      { value: 10, label: "$10" },
-    ],
-  },
-  {
-    id: "bdt",
-    symbol: "৳",
-    name: { en: "Taka (৳)", bn: "টাকা (৳)", ar: "تاكا (৳)", hi: "टका (৳)", ur: "ٹکا (৳)", es: "Taka (৳)", fr: "Taka (৳)" },
-    coins: [
-      { value: 1, label: "৳1" },
-      { value: 2, label: "৳2" },
-      { value: 5, label: "৳5" },
-      { value: 10, label: "৳10" },
-    ],
-  },
-];
+export const CURRENCY_MODES: CurrencyMode[] = BUSINESS_CURRENCY_MODES.filter(
+  (mode): mode is typeof mode & { id: "usd" | "bdt" } =>
+    mode.id === "usd" || mode.id === "bdt",
+).map((mode) => ({
+  id: mode.id,
+  symbol: mode.symbol,
+  name: mode.name,
+  coins: mode.coins.slice(0, 4),
+}));
 
-export type NeedsWantsItem = {
-  id: string;
-  emoji: string;
-  kind: "need" | "want";
-  label: FullLocalized;
-  why: FullLocalized;
+export {
+  NEEDS_WANTS_ITEMS,
+  SAVING_GOALS,
+  ETHICAL_SCENARIOS,
+  type NeedsWantsItem,
+  type SavingGoal,
+  type EthicalScenario,
 };
-
-export const NEEDS_WANTS_ITEMS: NeedsWantsItem[] = [
-  { id: "nw-water", emoji: "💧", kind: "need", label: { en: "Clean drinking water", bn: "বিশুদ্ধ খাবার পানি", ar: "ماء شرب نظيف", hi: "साफ़ पीने का पानी", ur: "صاف پینے کا پانی", es: "Agua potable", fr: "Eau potable" }, why: { en: "Our body needs water every single day to stay healthy.", bn: "সুস্থ থাকতে শরীরের প্রতিদিন পানি দরকার।", ar: "جسمنا يحتاج للماء كل يوم لنبقى بصحة جيدة.", hi: "स्वस्थ रहने के लिए हर दिन पानी ज़रूरी है।", ur: "صحت مند رہنے کے لیے روزانہ پانی ضروری ہے۔", es: "Nuestro cuerpo necesita agua todos los días.", fr: "Notre corps a besoin d'eau chaque jour." } },
-  { id: "nw-toy", emoji: "🧸", kind: "want", label: { en: "Extra plush toy", bn: "বাড়তি খেলনা", ar: "لعبة إضافية", hi: "अतिरिक्त खिलौना", ur: "اضافی کھلونا", es: "Juguete extra", fr: "Peluche en plus" }, why: { en: "Toys are fun, though we can save up for them after essentials.", bn: "খেলনা মজার, তবে জরুরি জিনিসের পর এটার জন্য জমানো যায়।", ar: "الألعاب ممتعة لكنها رغبة يمكن الادخار لها.", hi: "खिलौने मज़ेदार हैं, पर ये ज़रूरी नहीं हैं।", ur: "کھلونے اچھے ہیں مگر ان کے لیے بچت کی جا سکتی ہے۔", es: "Los juguetes son divertidos, pero son un deseo.", fr: "Les jouets sont sympas, mais c'est une envie." } },
-  { id: "nw-food", emoji: "🍚", kind: "need", label: { en: "Nutritious meal", bn: "পুষ্টিকর খাবার", ar: "وجبة صحية", hi: "पौष्टिक भोजन", ur: "صحت بخش کھانا", es: "Comida nutritiva", fr: "Repas sain" }, why: { en: "Healthy food gives us energy to learn and grow.", bn: "ভালো খাবার আমাদের বেড়ে ওঠা ও শেখার শক্তি দেয়।", ar: "الطعام الصحي يمنحنا الطاقة للنمو والتعلّم.", hi: "पौष्टिक भोजन हमें बढ़ने की ऊर्जा देता है।", ur: "صحت بخش غذا ہمیں بڑھنے کی طاقت دیتی ہے۔", es: "La comida sana nos da energía.", fr: "Une alimentation saine nous donne de l'énergie." } },
-  { id: "nw-shoes", emoji: "👟", kind: "need", label: { en: "Warm school shoes", bn: "স্কুলের জুতা", ar: "حذاء للمدرسة", hi: "स्कूल के जूते", ur: "اسکول کے جوتے", es: "Zapatos escolares", fr: "Chaussures d'école" }, why: { en: "Shoes protect our feet when walking outside.", bn: "বাইরে হাঁটার সময় জুতা আমাদের পা রক্ষা করে।", ar: "الأحذية تحمي أقدامنا عند المشي.", hi: "जूते चलते समय हमारे पैरों की रक्षा करते हैं।", ur: "جوتے چلتے وقت ہمارے پیروں کی حفاظت کرتے ہیں۔", es: "Los zapatos protegen nuestros pies.", fr: "Les chaussures protègent nos pieds." } },
-  { id: "nw-candy", emoji: "🍭", kind: "want", label: { en: "Sparkly lollipop", bn: "রঙিন ললিপপ", ar: "حلوى ملونة", hi: "रंगीन लॉलीपॉप", ur: "رنگین لالی پاپ", es: "Paleta dulce", fr: "Sucette sucrée" }, why: { en: "A sweet treat is a nice occasional want, not a daily need.", bn: "মিষ্টি চকোলেট মাঝে মাঝে শখ হতে পারে, প্রতিদিনের প্রয়োজন নয়।", ar: "الحلوى رغبة لطيفة أحياناً وليست حاجة أساسية.", hi: "मीठी चीज़ कभी-कभार की इच्छा है, ज़रूरत नहीं।", ur: "میٹھی چیز کبھی کبھار کی خواہش ہے، ضرورت نہیں۔", es: "Un dulce es un gusto, no una necesidad.", fr: "Une friandise est une envie, pas un besoin." } },
-  { id: "nw-books", emoji: "📚", kind: "need", label: { en: "School notebook", bn: "পড়ার খাতা", ar: "دفتر مدرسي", hi: "पढ़ने की कॉपी", ur: "اسکول کی کاپی", es: "Cuaderno escolar", fr: "Cahier d'école" }, why: { en: "Notebooks help us practice writing and learning.", bn: "খাতা আমাদের লিখতে ও শিখতে সাহায্য করে।", ar: "الدفاتر تساعدنا على الكتابة والتعلّم.", hi: "कॉपी हमें लिखने और सीखने में मदद करती है।", ur: "کاپی ہمیں لکھنے اور سیکھنے میں مدد دیتی ہے۔", es: "Los cuadernos nos ayudan a aprender.", fr: "Les cahiers nous aident à apprendre." } },
-];
-
-export type SavingGoal = {
-  id: string;
-  emoji: string;
-  target: number;
-  title: FullLocalized;
-};
-
-export const SAVING_GOALS: SavingGoal[] = [
-  { id: "artbox", emoji: "🎨", target: 15, title: { en: "Watercolor Paint Box", bn: "জলরঙের বাক্স", ar: "علبة ألوان مائية", hi: "वॉटरकलर बॉक्स", ur: "واٹر کلر باکس", es: "Caja de acuarelas", fr: "Boîte d'aquarelle" } },
-  { id: "bookset", emoji: "📖", target: 25, title: { en: "Illustrated Story Book", bn: "ছবির গল্পের বই", ar: "كتاب قصص مصورة", hi: "सचित्र कहानी की किताब", ur: "تصویری کہانی کی کتاب", es: "Libro de cuentos", fr: "Livre illustré" } },
-  { id: "sciencekit", emoji: "🔬", target: 40, title: { en: "Junior Explorer Kit", bn: "জুনিয়র বিজ্ঞান কিট", ar: "حقيبة المستكشف الصغير", hi: "जूनियर साइंस किट", ur: "جونیئر سائنس کٹ", es: "Kit de ciencia", fr: "Kit d'explorateur" } },
-];
-
-export type EthicalScenario = {
-  id: string;
-  prompt: FullLocalized;
-  options: { label: FullLocalized; kind: "wise" | "oops"; feedback: FullLocalized }[];
-};
-
-export const ETHICAL_SCENARIOS: EthicalScenario[] = [
-  {
-    id: "eth-1",
-    prompt: {
-      en: "A customer accidentally gives you an extra $5 bill at your lemonade stand. What should you do?",
-      bn: "একজন ক্রেতা ভুল করে তোমাকে ৫ টাকা বেশি দিয়ে ফেলেছেন। তুমি কী করবে?",
-      ar: "أعطاك زبون ٥ دولارات إضافية بالخطأ. ماذا تفعل؟",
-      hi: "एक ग्राहक ने गलती से आपको ₹5 ज़्यादा दे दिए। आप क्या करेंगे?",
-      ur: "ایک گاہک نے غلطی سے آپ کو 5 روپے زیادہ دے دیے۔ آپ کیا کریں گے؟",
-      es: "Un cliente te da $5 extra por error. ¿Qué haces?",
-      fr: "Un client te donne 5 $ de trop par erreur. Que fais-tu ?",
-    },
-    options: [
-      {
-        label: { en: "Politely return the extra $5 right away", bn: "বিনয়ের সাথে বাড়তি টাকাটা ফিরিয়ে দেব", ar: "أعيد المبلغ الزائد بلطف فوراً", hi: "विनम्रता से अतिरिक्त पैसे तुरंत लौटा दें", ur: "نرمی سے اضافی پیسے فوراً واپس کر دیں", es: "Devolver los $5 extra con amabilidad", fr: "Rendre les 5 $ en trop poliment" },
-        kind: "wise",
-        feedback: { en: "Honesty builds lifelong trust! Your customers will always love coming back.", bn: "সততা মানুষের বিশ্বাস গড়ে তোলে! ক্রেতারা বারবার ফিরে আসবে।", ar: "الأمانة تبني الثقة دائماً!", hi: "ईमानदारी हमेशा भरोसा बनाती है!", ur: "ایمانداری ہمیشہ اعتماد بناتی ہے!", es: "¡La honestidad construye confianza!", fr: "L'honnêteté construit la confiance !" },
-      },
-      {
-        label: { en: "Keep it quietly without saying anything", bn: "চুপচাপ নিজের কাছে রেখে দেব", ar: "أحتفظ بها دون أن أقول شيئاً", hi: "चुपचाप अपने पास रख लें", ur: "چپ چاپ اپنے پاس رکھ لیں", es: "Guardarlo en silencio", fr: "Le garder sans rien dire" },
-        kind: "oops",
-        feedback: { en: "Returning a mistake is fair and earns people's respect.", bn: "ভুলটা ধরিয়ে ফিরিয়ে দেওয়াই ন্যায়সংগত ও সম্মানের।", ar: "إعادة الخطأ هي التصرف العادل والمحترم.", hi: "गलती सुधारकर लौटाना ही सही रास्ता है।", ur: "غلطی درست کر کے واپس کرنا ہی بہتر ہے۔", es: "Devolver el error es lo más justo.", fr: "Rendre l'argent est plus juste." },
-      },
-    ],
-  },
-  {
-    id: "eth-2",
-    prompt: {
-      en: "Your craft stand earned $20 profit today! How can you plan wisely?",
-      bn: "আজ তোমার দোকানে ২০ টাকা লাভ হয়েছে! বুদ্ধিমানের মতো কী করবে?",
-      ar: "ربح مشروعك ٢٠ دولاراً اليوم! كيف تخطط بحكمة؟",
-      hi: "आज आपकी दुकान ने ₹20 कमाए! समझदारी से क्या करें?",
-      ur: "آج آپ کی دکان نے 20 روپے کمائے! سمجھداری سے کیا کریں؟",
-      es: "¡Tu puesto ganó $20 hoy! ¿Cómo planear con sabiduría?",
-      fr: "Ton stand a gagné 20 $ aujourd'hui ! Comment bien planifier ?",
-    },
-    options: [
-      {
-        label: { en: "Save part, restock supplies, and share a little kindness", bn: "কিছু জমাব, দোকানের জিনিস কিনব, আর ভালো কাজে ভাগ দেব", ar: "أدّخر جزءاً، أشتري لوازم جديدة، وأساعد غيري", hi: "कुछ बचाएँ, सामान लें और थोड़ा मदद में बाँटें", ur: "کچھ بچائیں، سامان لیں اور کچھ مدد میں دیں", es: "Ahorrar, reponer insumos y compartir un poco", fr: "Épargner, réapprovisionner et partager un peu" },
-        kind: "wise",
-        feedback: { en: "Save · Reinvest · Share is the golden rule of happy entrepreneurs!", bn: "সঞ্চয় · পুনরায় বিনিয়োগ · ভাগাভাগি — এটাই সফল উদ্যোক্তার নিয়ম!", ar: "الادخار وإعادة الاستثمار والمشاركة قاعدة ذهبية!", hi: "बचत, दोबारा निवेश और साझा करना सुनहरा नियम है!", ur: "بچت، دوبارہ سرمایہ کاری اور بانٹنا سنہری اصول ہے!", es: "¡Ahorrar, reinvertir y compartir es la regla de oro!", fr: "Épargner, réinvestir et partager : la règle d'or !" },
-      },
-      {
-        label: { en: "Spend every single coin on candy right now", bn: "সব টাকা এখনই চকোলেট কিনে শেষ করব", ar: "أنفق كل النقود على الحلوى حالاً", hi: "अभी सारी कमाई टॉफ़ी पर खर्च कर दें", ur: "ابھی ساری کمائی ٹافیوں پر خرچ کر دیں", es: "Gastar todo en dulces de inmediato", fr: "Tout dépenser en bonbons tout de suite" },
-        kind: "oops",
-        feedback: { en: "Keeping some savings helps your business stay ready for tomorrow.", bn: "কিছু টাকা জমা রাখলে আগামীকালের জন্য দোকান প্রস্তুত থাকে।", ar: "الادخار يبقي مشروعك جاهزاً للغد.", hi: "कुछ बचत करने से कल के लिए तैयारी रहती है।", ur: "کچھ بچت کل کے لیے تیاری میں مدد دیتی ہے۔", es: "Guardar ahorros prepara tu negocio para mañana.", fr: "Garder de l'épargne prépare demain." },
-      },
-    ],
-  },
-];
 
 // ---------- 5. PRINTABLES DATA ----------
 
