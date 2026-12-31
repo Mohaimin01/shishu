@@ -2,6 +2,18 @@
 
 import type { HubLang, FullLocalized } from "@/lib/hubI18n";
 import {
+  ARTS_PALETTE,
+  COLORING_TEMPLATES,
+  COLOR_MIXES,
+  MELODIES,
+  XYLOPHONE_NOTES,
+  type ColoringTemplateId,
+  type ColoringTemplateMeta,
+  type ColorMixRecipe,
+  type MelodySpec,
+  type XylophoneNote,
+} from "@/lib/artsData";
+import {
   BUSINESS_STANDS,
   CURRENCY_MODES as BUSINESS_CURRENCY_MODES,
   ETHICAL_SCENARIOS,
@@ -257,93 +269,20 @@ export const VOCAB_CARDS: VocabCard[] = [
   { id: "v-goodbye", theme: "greetings", emoji: "🌟", words: { en: "See you soon", bn: "আবার দেখা হবে", ar: "إلى اللقاء", hi: "फिर मिलेंगे", ur: "پھر ملیں گے", es: "Hasta pronto", fr: "À bientôt" } },
 ];
 
-// ---------- 3. ARTS & MUSIC STUDIO ----------
+// ---------- 3. ARTS & MUSIC STUDIO (RE-EXPORTED FROM artsData.ts) ----------
 
-export type ColoringTemplateId = "rocket" | "elephant" | "sun" | "sailboat" | "butterfly" | "garden";
-
-export type ColoringTemplateMeta = {
-  id: ColoringTemplateId;
-  emoji: string;
-  title: FullLocalized;
-  regions: string[];
+export {
+  ARTS_PALETTE,
+  COLORING_TEMPLATES,
+  COLOR_MIXES,
+  MELODIES,
+  XYLOPHONE_NOTES,
+  type ColoringTemplateId,
+  type ColoringTemplateMeta,
+  type ColorMixRecipe,
+  type MelodySpec,
+  type XylophoneNote,
 };
-
-export const COLORING_TEMPLATES: ColoringTemplateMeta[] = [
-  { id: "rocket", emoji: "🚀", title: { en: "Space Rocket", bn: "মহাকাশ রকেট", ar: "صاروخ الفضاء", hi: "अंतरिक्ष रॉकेट", ur: "خلائی راکٹ", es: "Cohete espacial", fr: "Fusée spatiale" }, regions: ["nose", "body", "window", "wingLeft", "wingRight", "flame"] },
-  { id: "elephant", emoji: "🐘", title: { en: "Friendly Elephant", bn: "মিষ্টি হাতি", ar: "فيل لطيف", hi: "प्यारा हाथी", ur: "پیارا ہاتھی", es: "Elefante amigo", fr: "Éléphant gentil" }, regions: ["body", "ear", "head", "trunk", "blanket"] },
-  { id: "sun", emoji: "☀️", title: { en: "Smiling Sun", bn: "হাসিমুখ সূর্য", ar: "شمس مبتسمة", hi: "मुस्कुराता सूरज", ur: "مسکراتا سورج", es: "Sol sonriente", fr: "Soleil souriant" }, regions: ["core", "rays", "cloudLeft", "cloudRight"] },
-  { id: "sailboat", emoji: "⛵", title: { en: "River Sailboat", bn: "নদীর পালতোলা নৌকা", ar: "قارب شراعي", hi: "पाल वाली नाव", ur: "بادبانی کشتی", es: "Velero en el río", fr: "Voilier sur la rivière" }, regions: ["hull", "sailMain", "sailFront", "flag", "wave"] },
-  { id: "butterfly", emoji: "🦋", title: { en: "Garden Butterfly", bn: "বাগানের প্রজাপতি", ar: "فراشة الحديقة", hi: "बगीचे की तितली", ur: "باغ کی تتلی", es: "Mariposa del jardín", fr: "Papillon du jardin" }, regions: ["wingTop", "wingBottom", "spots", "body"] },
-  { id: "garden", emoji: "🌻", title: { en: "Flower Garden", bn: "ফুলের বাগান", ar: "حديقة الزهور", hi: "फूलों का बगीचा", ur: "پھولوں کا باغ", es: "Jardín de flores", fr: "Jardin de fleurs" }, regions: ["petals", "center", "stem", "leafLeft", "leafRight", "pot"] },
-];
-
-export const ARTS_PALETTE = [
-  "#E63946", "#F77F00", "#F4C430", "#3A9D5D", "#2A9D8F",
-  "#2A6F97", "#8338EC", "#EC7D88", "#D4A373", "#FFFFFF",
-];
-
-export type ColorMixRecipe = {
-  id: string;
-  a: { hex: string; name: FullLocalized };
-  b: { hex: string; name: FullLocalized };
-  result: { hex: string; name: FullLocalized };
-  fact: FullLocalized;
-};
-
-export const COLOR_MIXES: ColorMixRecipe[] = [
-  {
-    id: "mix-orange",
-    a: { hex: "#E63946", name: { en: "Red", bn: "লাল", ar: "أحمر", hi: "लाल", ur: "لال", es: "Rojo", fr: "Rouge" } },
-    b: { hex: "#F4C430", name: { en: "Yellow", bn: "হলুদ", ar: "أصفر", hi: "पीला", ur: "پیلا", es: "Amarillo", fr: "Jaune" } },
-    result: { hex: "#F77F00", name: { en: "Orange", bn: "কমলা", ar: "برتقالي", hi: "नारंगी", ur: "نارنجی", es: "Naranja", fr: "Orange" } },
-    fact: { en: "Red + Yellow makes bright sunset Orange!", bn: "লাল + হলুদ মিশিয়ে তৈরি হয় উজ্জ্বল কমলা!", ar: "الأحمر + الأصفر يصنعان البرتقالي!", hi: "लाल + पीला मिलकर नारंगी बनाते हैं!", ur: "لال + پیلا مل کر نارنجی بناتے ہیں!", es: "¡Rojo + Amarillo forman Naranja!", fr: "Rouge + Jaune font Orange !" },
-  },
-  {
-    id: "mix-green",
-    a: { hex: "#2A6F97", name: { en: "Blue", bn: "নীল", ar: "أزرق", hi: "नीला", ur: "نیلا", es: "Azul", fr: "Bleu" } },
-    b: { hex: "#F4C430", name: { en: "Yellow", bn: "হলুদ", ar: "أصفر", hi: "पीला", ur: "پیلا", es: "Amarillo", fr: "Jaune" } },
-    result: { hex: "#3A9D5D", name: { en: "Green", bn: "সবুজ", ar: "أخضر", hi: "हरा", ur: "سبز", es: "Verde", fr: "Vert" } },
-    fact: { en: "Blue + Yellow makes fresh leaf Green!", bn: "নীল + হলুদ মিশিয়ে তৈরি হয় সবুজ!", ar: "الأزرق + الأصفر يصنعان الأخضر!", hi: "नीला + पीला मिलकर हरा बनाते हैं!", ur: "نیلا + پیلا مل کر سبز بناتے ہیں!", es: "¡Azul + Amarillo forman Verde!", fr: "Bleu + Jaune font Vert !" },
-  },
-  {
-    id: "mix-purple",
-    a: { hex: "#E63946", name: { en: "Red", bn: "লাল", ar: "أحمر", hi: "लाल", ur: "لال", es: "Rojo", fr: "Rouge" } },
-    b: { hex: "#2A6F97", name: { en: "Blue", bn: "নীল", ar: "أزرق", hi: "नीला", ur: "نیلا", es: "Azul", fr: "Bleu" } },
-    result: { hex: "#8338EC", name: { en: "Purple", bn: "বেগুনি", ar: "بنفسجي", hi: "बैंगनी", ur: "جامنی", es: "Morado", fr: "Violet" } },
-    fact: { en: "Red + Blue makes royal Purple!", bn: "লাল + নীল মিশিয়ে তৈরি হয় বেগুনি!", ar: "الأحمر + الأزرق يصنعان البنفسجي!", hi: "लाल + नीला मिलकर बैंगनी बनाते हैं!", ur: "لال + نیلا مل کر جامنی بناتے ہیں!", es: "¡Rojo + Azul forman Morado!", fr: "Rouge + Bleu font Violet !" },
-  },
-  {
-    id: "mix-pink",
-    a: { hex: "#E63946", name: { en: "Red", bn: "লাল", ar: "أحمر", hi: "लाल", ur: "لال", es: "Rojo", fr: "Rouge" } },
-    b: { hex: "#FFFFFF", name: { en: "White", bn: "সাদা", ar: "أبيض", hi: "सफ़ेद", ur: "سفید", es: "Blanco", fr: "Blanc" } },
-    result: { hex: "#F29CA3", name: { en: "Pink", bn: "গোলাপি", ar: "وردي", hi: "गुलाबी", ur: "گلابی", es: "Rosa", fr: "Rose" } },
-    fact: { en: "Adding White softens Red into blossom Pink!", bn: "সাদা মেশালে লাল রঙ নরম গোলাপি হয়!", ar: "إضافة الأبيض تجعل الأحمر وردياً!", hi: "सफ़ेद मिलाने से लाल गुलाबी बन जाता है!", ur: "سفید ملانے سے لال گلابی ہو جاتا ہے!", es: "¡El blanco suaviza el rojo en Rosa!", fr: "Le blanc adoucit le rouge en Rose !" },
-  },
-];
-
-export type XylophoneNote = {
-  id: string;
-  note: string;
-  solfege: string;
-  freq: number;
-  color: string;
-};
-
-export const XYLOPHONE_NOTES: XylophoneNote[] = [
-  { id: "C4", note: "C", solfege: "Do / সা", freq: 261.63, color: "#E63946" },
-  { id: "D4", note: "D", solfege: "Re / রে", freq: 293.66, color: "#F77F00" },
-  { id: "E4", note: "E", solfege: "Mi / গা", freq: 329.63, color: "#F4C430" },
-  { id: "F4", note: "F", solfege: "Fa / মা", freq: 349.23, color: "#3A9D5D" },
-  { id: "G4", note: "G", solfege: "So / পা", freq: 392.0, color: "#2A9D8F" },
-  { id: "A4", note: "A", solfege: "La / ধা", freq: 440.0, color: "#2A6F97" },
-  { id: "B4", note: "B", solfege: "Ti / নি", freq: 493.88, color: "#6A4C93" },
-  { id: "C5", note: "C'", solfege: "Do' / সা'", freq: 523.25, color: "#C97A7A" },
-];
-
-export const MELODIES: { id: string; title: FullLocalized; notes: number[] }[] = [
-  { id: "twinkle", title: { en: "Twinkle Star", bn: "তারা ঝিলমিল", ar: "نجمة صغيرة", hi: "ट्विंकल स्टार", ur: "چمکتا ستارہ", es: "Estrellita", fr: "Petite étoile" }, notes: [0, 0, 4, 4, 5, 5, 4] },
-  { id: "scale", title: { en: "Happy Scale", bn: "সুরের সিঁড়ি", ar: "سلم سعيد", hi: "सुरों की सीढ़ी", ur: "سروں کی سیڑھی", es: "Escala alegre", fr: "Gamme joyeuse" }, notes: [0, 1, 2, 3, 4, 5, 6, 7] },
-];
 
 // ---------- 4. KIDS BUSINESS & MONEY ----------
 

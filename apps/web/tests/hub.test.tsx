@@ -30,6 +30,7 @@ import { useGarden } from "@/lib/gardenStore";
 import { useGamify } from "@/lib/gamify";
 import { useHubStore } from "@/lib/hubStore";
 import { useBusinessStore } from "@/lib/businessStore";
+import { useArtsStore } from "@/lib/artsStore";
 import { pickBestVoice, speak } from "@/lib/audio";
 import { HUB_LANGS, HUB_UI, isRtl, tHub, type HubLang, type HubUiKey } from "@/lib/hubI18n";
 import Home from "@/app/page";
@@ -89,6 +90,7 @@ function resetStores() {
     currentStreak: 0,
   });
   useBusinessStore.getState().resetBusinessProfile();
+  useArtsStore.getState().resetArtsProfile();
 }
 
 beforeEach(() => {
