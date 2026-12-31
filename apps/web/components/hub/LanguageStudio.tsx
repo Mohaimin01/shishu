@@ -288,6 +288,19 @@ export default function LanguageStudio() {
             )}
           </section>
         )}
+
+        <section className="rounded-2xl bg-[#EFFAF7] border border-[#2A9D8F]/25 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-sm font-bold text-text">🖨 Printable Script &amp; Word Search Packs (410 sheets)</p>
+            <p className="text-xs text-muted">English A–Z (130), Bangla full alphabet (80), Arabic 28 letters (80), Word Search (120).</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/printables?cat=english-alphabet" className="rounded-full px-3 h-9 bg-surface border border-text/15 text-xs font-bold inline-flex items-center hover:bg-bg">English 130</Link>
+            <Link href="/printables?cat=bangla-script" className="rounded-full px-3 h-9 bg-surface border border-text/15 text-xs font-bold inline-flex items-center hover:bg-bg">বাংলা 80</Link>
+            <Link href="/printables?cat=arabic-script" className="rounded-full px-3 h-9 bg-surface border border-text/15 text-xs font-bold inline-flex items-center hover:bg-bg">العربية 80</Link>
+            <Link href="/printables?cat=word-search" className="rounded-full px-3 h-9 bg-primary text-white text-xs font-bold inline-flex items-center hover:bg-primary-dark">Word Search 120 →</Link>
+          </div>
+        </section>
       </div>
     </main>
   );

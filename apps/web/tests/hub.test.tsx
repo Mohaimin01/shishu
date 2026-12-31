@@ -314,7 +314,6 @@ describe("Subject Studios & Printable Resources", () => {
     { name: "LanguageStudio (/languages)", Component: LanguagesPage, titleKey: "languagesTitle" as HubUiKey, hasInitialSvg: false },
     { name: "ArtsStudio (/arts)", Component: ArtsPage, titleKey: "artsTitle" as HubUiKey, hasInitialSvg: true },
     { name: "BusinessStudio (/business)", Component: BusinessPage, titleKey: "businessTitle" as HubUiKey, hasInitialSvg: false },
-    { name: "PrintablesStudio (/printables)", Component: PrintablesPage, titleKey: "printablesTitle" as HubUiKey, hasInitialSvg: true },
   ];
 
   for (const { name, Component, titleKey, hasInitialSvg } of studios) {
@@ -388,30 +387,36 @@ describe("Subject Studios & Printable Resources", () => {
     expect(screen.getByText(/Clean drinking water/i)).toBeInTheDocument();
   });
 
-  it("PrintablesStudio renders .printable-sheet, print controls, original SVGs, and grapheme-safe Bengali Word Search grids", () => {
+  it("PrintablesStudio renders the 1,050+ Mega Worksheet Library, supports bn/ar/ur RTL, printing, and grapheme-safe Bengali Word Search", () => {
     const printSpy = vi.fn();
     Object.defineProperty(window, "print", { configurable: true, writable: true, value: printSpy });
 
     const { container } = render(<PrintablesPage />);
-    expect(container.querySelector(".printable-sheet")).toBeTruthy();
-    expect(container.querySelectorAll(".printable-sheet svg").length).toBeGreaterThan(0);
+    expect(screen.getByText(/Mega Worksheet Library/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/1,050/i).length).toBeGreaterThanOrEqual(1);
 
-    fireEvent.click(screen.getByRole("button", { name: new RegExp(tHub("printPdf", "en")) }));
-    expect(printSpy).toHaveBeenCalledTimes(1);
+    const langSelect = screen.getByLabelText("Language");
+    fireEvent.change(langSelect, { target: { value: "ar" } });
+    expect(container.querySelector('[dir="rtl"]')).toBeTruthy();
 
-    // Switch to Bengali and open the Word Search worksheet to verify grapheme-safe SVG grid cells
-    fireEvent.change(screen.getByLabelText("Language"), { target: { value: "bn" } });
-    fireEvent.click(screen.getByRole("tab", { name: new RegExp(tHub("packWordSearch", "bn")) }));
+    fireEvent.change(langSelect, { target: { value: "ur" } });
+    expect(container.querySelector('[dir="rtl"]')).toBeTruthy();
 
-    const gridCells = [...container.querySelectorAll('.printable-sheet svg text[font-size="22"]')].map(
-      (el) => (el.textContent ?? "").trim(),
-    );
-    expect(gridCells).toHaveLength(81); // 9x9 grid
-    // No cell should begin with a split Bengali vowel sign, virama, or combining mark
+    // Switch to Bengali and open the Word Search category + preview to verify grapheme-safe SVG grid cells
+    fireEvent.change(langSelect, { target: { value: "bn" } });
+    expect(container.querySelector('[dir="ltr"]')).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /শব্দ খোঁজা/i }));
+    fireEvent.click(screen.getAllByRole("button", { name: /খুলুন/i })[0]);
+
+    const svg = container.querySelector('svg[viewBox="0 0 794 1123"]');
+    expect(svg).toBeTruthy();
     const danglingLeadingMark = /^[\u09BC\u09BE-\u09CC\u09D7\u09CD]/;
-    for (const cell of gridCells) {
-      expect(cell.length).toBeGreaterThan(0);
-      expect(danglingLeadingMark.test(cell)).toBe(false);
+    for (const el of [...(svg?.querySelectorAll("text") ?? [])]) {
+      const txt = (el.textContent ?? "").trim();
+      if (txt) expect(danglingLeadingMark.test(txt)).toBe(false);
     }
+
+    fireEvent.click(screen.getByRole("button", { name: /A4 প্রিন্ট/i }));
+    expect(printSpy).toHaveBeenCalledTimes(1);
   });
 });

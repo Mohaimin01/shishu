@@ -46,6 +46,11 @@ import {
   usePreschoolLang,
   type PreschoolLang,
 } from "@/lib/preschoolI18n";
+import {
+  TOTAL_WORKSHEET_COUNT,
+  WORKSHEET_COUNTS_BY_CATEGORY,
+  type WorksheetCategoryId,
+} from "@/lib/worksheetLibrary";
 import { useSettings } from "@/store";
 
 type LettersSubMode = "explore" | "trace";
@@ -997,6 +1002,53 @@ export default function PreschoolStudio() {
                 />
               </section>
             )}
+
+            {/* Deep link to the matching Mega Worksheet Library category */}
+            {(() => {
+              const linkedCat: WorksheetCategoryId =
+                activeModule === "letters"
+                  ? scriptTab === "bn"
+                    ? "bangla-script"
+                    : scriptTab === "ar"
+                      ? "arabic-script"
+                      : "english-alphabet"
+                  : activeModule === "numbers"
+                    ? "numbers-counting"
+                    : activeModule === "coloring"
+                      ? "drawing-coloring"
+                      : activeModule === "patterns"
+                        ? "patterns-logic"
+                        : activeModule === "wordhunt"
+                          ? "word-search"
+                          : "cut-and-glue";
+              const catCount = WORKSHEET_COUNTS_BY_CATEGORY[linkedCat];
+              return (
+                <div className="print:hidden rounded-2xl bg-gradient-to-r from-[#EFFAF7] via-surface to-[#FFF9EB] border border-primary/20 p-4 flex flex-wrap items-center justify-between gap-3">
+                  <div className="space-y-0.5">
+                    <p className="text-sm font-bold text-text">
+                      📚 More printable practice: {catCount} sheets in this topic
+                    </p>
+                    <p className="text-xs text-muted">
+                      Explore {TOTAL_WORKSHEET_COUNT.toLocaleString()}+ original A4 worksheets across 10 categories &amp; 14 languages.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <Link
+                      href={`/printables?cat=${linkedCat}`}
+                      className="rounded-full px-4 h-9 bg-primary hover:bg-primary-dark text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm transition"
+                    >
+                      Open {catCount} Sheets →
+                    </Link>
+                    <Link
+                      href="/printables"
+                      className="rounded-full px-3.5 h-9 bg-surface hover:bg-bg text-text border border-text/15 text-xs font-bold inline-flex items-center gap-1 transition"
+                    >
+                      All {TOTAL_WORKSHEET_COUNT.toLocaleString()}+
+                    </Link>
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Collapsible Guardian Guidance Card (collapsed by default) */}
             <GuardianGuideCard moduleId={activeModule} lang={lang} />

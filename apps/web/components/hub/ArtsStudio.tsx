@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import HubHeader from "@/components/hub/HubHeader";
 import { ColoringIllustration } from "@/components/art/OriginalIllustrations";
@@ -400,6 +401,18 @@ export default function ArtsStudio() {
             </div>
           </section>
         )}
+
+        <section className="rounded-2xl bg-[#FFF3F4] border border-[#EC7D88]/30 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-sm font-bold text-text">🎨 Printable Art, Coloring &amp; Craft Packs (300 sheets)</p>
+            <p className="text-xs text-muted">Drawing &amp; Coloring (100), Cut &amp; Glue (100), Pre-Writing Lines &amp; Mazes (100).</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/printables?cat=drawing-coloring" className="rounded-full px-3 h-9 bg-surface border border-text/15 text-xs font-bold inline-flex items-center hover:bg-bg">Coloring 100</Link>
+            <Link href="/printables?cat=cut-and-glue" className="rounded-full px-3 h-9 bg-surface border border-text/15 text-xs font-bold inline-flex items-center hover:bg-bg">Cut &amp; Glue 100</Link>
+            <Link href="/printables?cat=fine-motor" className="rounded-full px-3 h-9 bg-primary text-white text-xs font-bold inline-flex items-center hover:bg-primary-dark">Lines &amp; Mazes 100 →</Link>
+          </div>
+        </section>
       </div>
     </main>
   );

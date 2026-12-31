@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import HubHeader from "@/components/hub/HubHeader";
 import { chime, pop } from "@/lib/audio";
@@ -552,6 +553,17 @@ export default function BusinessStudio() {
             </div>
           </section>
         )}
+
+        <section className="rounded-2xl bg-[#F1F9F3] border border-[#2E8B57]/25 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-sm font-bold text-text">🧮 Printable Money, Time &amp; Math Packs (240 sheets)</p>
+            <p className="text-xs text-muted">Science, Coins, Clocks &amp; Habits (80) plus Numbers &amp; Counting (160).</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/printables?cat=everyday-stem" className="rounded-full px-3 h-9 bg-surface border border-text/15 text-xs font-bold inline-flex items-center hover:bg-bg">Money &amp; Time 80</Link>
+            <Link href="/printables?cat=numbers-counting" className="rounded-full px-3 h-9 bg-primary text-white text-xs font-bold inline-flex items-center hover:bg-primary-dark">Numbers &amp; Math 160 →</Link>
+          </div>
+        </section>
       </div>
     </main>
   );
